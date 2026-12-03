@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import { isPreview } from "@/lib/site-mode";
 import "./globals.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/600.css";
@@ -8,8 +9,8 @@ import "@fontsource/cormorant-garamond/400-italic.css";
 export const metadata: Metadata = {
   metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
   title: "Red Socks · Шинэ жилийн баярын урилга",
-  description: "Red Socks хамт олны 2026–2027 оны шинэ жилийн баярын урилга. Туршилтын хувилбар.",
-  robots: { index: false, follow: false },
+  description: `Red Socks хамт олны 2026–2027 оны шинэ жилийн баярын урилга.${isPreview ? " Туршилтын хувилбар." : ""}`,
+  robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
   openGraph: { title: "Red Socks · Шинэ жилийн баярын урилга", description: "Хамт олны шинэ жилийн баяр · 2026–2027", locale: "mn_MN", type: "website" },
   twitter: { card: "summary_large_image" },
 };

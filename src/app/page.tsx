@@ -6,6 +6,7 @@ import { RsvpForm } from "@/components/rsvp-form";
 import { PageEffects } from "@/components/page-effects";
 import { ShareInvitation } from "@/components/share-invitation";
 import { Icon } from "@/components/icon";
+import { isPreview } from "@/lib/site-mode";
 
 export default function Home() {
   return (
@@ -69,7 +70,7 @@ export default function Home() {
         <footer className="footer section">
           <a href="#home" aria-label="Нүүр рүү буцах"><Image src="/images/red-socks-logo.webp" alt="Red Socks" width={240} height={135} sizes="190px" /></a>
           <div><p className="footer-title">Хамтдаа бүтээсэн он.<br /><em>Хамтдаа угтах баяр.</em></p><ShareInvitation /></div>
-          <div className="footer-meta"><span>2026 — 2027</span><p>Ухаа худаг · Цагаан хад</p><p className="preview-note">Туршилтын хувилбар</p></div>
+          <div className="footer-meta"><span>2026 — 2027</span><p>Ухаа худаг · Цагаан хад</p>{isPreview && <p className="preview-note">Туршилтын хувилбар</p>}</div>
         </footer>
       </main>
     </>

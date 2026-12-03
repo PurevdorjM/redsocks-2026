@@ -147,3 +147,14 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("link", { name: "Урилга үзэх" })).toBeVisible();
   });
 });
+
+// Runs against the default (preview) build. For a SITE_MODE=public build, set E2E_SITE_MODE=public.
+test("site mode: robots meta, robots.txt and footer label agree", async ({ page, request }) => {
+  const isPublic = process.env.E2E_SITE_MODE === "public";
+  await mockRsvp(page);
+  await page.goto("/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", isPublic ? "index, follow" : "noindex, nofollow");
+  await expect(page.locator(".preview-note")).toHaveCount(isPublic ? 0 : 1);
+  const txt = await (await request.get("/robots.txt")).text();
+  expect(txt.includes("Disallow: /\n") || txt.trimEnd().endsWith("Disallow: /")).toBe(!isPublic);
+});
