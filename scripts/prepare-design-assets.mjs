@@ -1,0 +1,16 @@
+import sharp from "sharp";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+
+await mkdir("public/images", { recursive: true });
+for (const [source, target, width, quality] of [
+  ["socks.png", "festive-sock.webp", 700, 86],
+  ["dump snow 3.png", "winter-truck.webp", 1200, 86],
+  ["red socks logo wight.png", "brand-white.webp", 720, 88],
+]) {
+  const info = await sharp(`project-docs/Red Socks/${source}`).trim().resize({ width, withoutEnlargement: true }).webp({ quality }).toFile(`public/images/${target}`);
+  console.log(`${target}: ${info.width} × ${info.height}, ${info.size} bytes`);
+}
+await sharp("public/images/brand-white.webp").resize({ width: 500 }).png().toFile("public/images/og-brand.png");
+await sharp("public/images/festive-sock.webp").resize({ width: 350 }).png().toFile("public/images/og-sock.png");
+const licenses = await Promise.all(["manrope", "cormorant-garamond"].map(async name => `${name}\n\n${await readFile(`node_modules/@fontsource/${name}/LICENSE`, "utf8")}`));
+await writeFile("public/font-licenses.txt", licenses.join("\n\n--------------------\n\n"), "utf8");
