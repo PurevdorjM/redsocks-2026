@@ -202,6 +202,11 @@ test("site mode: robots meta, robots.txt and footer label agree", async ({ page,
 });
 
 test.describe("automatic tour", () => {
+  // Automatic reading switched off: the tour is not held back by the voice.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem("red-socks:narration", "off"));
+  });
+
   test("starts after the invitation opens, pauses on touch and stops at the RSVP form", async ({ page }) => {
     test.setTimeout(150000);
     await mockRsvp(page);
@@ -262,6 +267,77 @@ test.describe("automatic tour", () => {
   test("the opening button plays the new soundtrack", async ({ page }) => {
     await mockRsvp(page);
     await page.goto("/");
-    await expect(page.locator("audio")).toHaveAttribute("src", "/media/suld-modnii-duu.mp3");
+    await expect(page.locator('audio[src="/media/suld-modnii-duu.mp3"]')).toHaveCount(1);
   });
+});
+
+// ── Narrated invitation ──────────────────────────────────────────────────────
+const voice = page => page.locator(".narration-control audio");
+const wordsSpoken = page => page.locator('.nw[data-state="past"], .nw[data-state="active"]').count();
+
+test("welcome text is plain readable words before anything happens", async ({ page }) => {
+  await mockRsvp(page);
+  await page.goto("/");
+  await expect(page.locator(".nw")).toHaveCount(89);
+  await expect(page.locator("#welcome h2")).toContainText("Энержи Ресурс компанийн эрхэм хүндэт гишүүн");
+  await expect(page.locator("#welcome h2 em")).toHaveText("Таныг урьж байна!");
+  await expect(page.locator(".nw[data-state]")).toHaveCount(0);
+});
+
+test("opening the gift reads the invitation word by word, then the tour carries on", async ({ page, isMobile }) => {
+  test.setTimeout(60000);
+  if (!isMobile) await page.setViewportSize({ width: 1440, height: 1100 }); // tall enough that the text fits: the page then stays put
+  await mockRsvp(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+  await expect(page.locator("#welcome .narration-control")).toHaveAttribute("data-phase", "playing", { timeout: 15000 });
+  await expect(page.locator('.nw[data-state="active"]')).toHaveCount(1, { timeout: 10000 });
+  // Background music steps aside and the page holds still while the voice reads.
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll("audio")].filter(a => !a.closest(".narration-control") && !a.paused).length), { timeout: 5000 }).toBe(0);
+  if (!isMobile) {
+    await page.waitForTimeout(1500); // the text is first eased into view
+    const y = await page.evaluate(() => scrollY);
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => scrollY)).toBe(y);
+  }
+  // Jump near the end: all words end up read, the tour resumes and the music returns.
+  await voice(page).evaluate(a => { a.currentTime = a.duration - 1.2; });
+  await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "done", { timeout: 10000 });
+  await expect(page.getByRole("button", { name: "Дахин сонсох" })).toBeVisible();
+  await expect(page.locator(".nw[data-state]")).toHaveCount(0);
+  await expect(page.locator(".journey-toggle")).toHaveAttribute("aria-pressed", "true", { timeout: 10000 });
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll("audio")].filter(a => !a.closest(".narration-control") && !a.paused).length), { timeout: 5000 }).toBe(1);
+});
+
+test("highlight follows the audio clock, can pause, skip and replay", async ({ page }) => {
+  test.setTimeout(60000);
+  await mockRsvp(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+  await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "playing", { timeout: 15000 });
+  await page.getByRole("button", { name: "Түр зогсоох", exact: true }).first().click();
+  await expect(page.getByRole("button", { name: "Үргэлжлүүлэх" })).toBeVisible();
+  await voice(page).evaluate(a => { a.currentTime = 25; });
+  await page.waitForTimeout(300);
+  const count = await wordsSpoken(page);
+  expect(count).toBeGreaterThan(30); expect(count).toBeLessThan(60);
+  await page.getByRole("button", { name: "Алгасах" }).click();
+  await expect(page.getByRole("button", { name: "Дахин сонсох" })).toBeVisible();
+  await page.getByRole("button", { name: "Дахин сонсох" }).click();
+  await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "playing");
+});
+
+test("reduced motion never starts the voice by itself", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await mockRsvp(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+  await page.waitForTimeout(2500);
+  await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "idle");
+  await expect(page.getByRole("button", { name: "Урилгыг сонсох" })).toBeVisible();
+});
+
+test("the dev sync page does not exist in production", async ({ request }) => {
+  const response = await request.get("/dev/narration-sync");
+  expect(response.status()).toBe(404);
 });

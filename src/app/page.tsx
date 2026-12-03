@@ -8,9 +8,12 @@ import { ShareInvitation } from "@/components/share-invitation";
 import { Icon } from "@/components/icon";
 import { AutoJourney } from "@/components/auto-journey";
 import { SockCompanion } from "@/components/sock-companion";
+import { NarrationScene } from "@/components/narration-scene";
+import { narratedWelcome } from "@/components/narrated-words";
 import { isPreview } from "@/lib/site-mode";
 
 export default function Home() {
+  const text = narratedWelcome();
   return (
     <>
       <PageEffects />
@@ -20,13 +23,14 @@ export default function Home() {
       <InvitationOpening media={invitation.media} />
       <main id="invitation" tabIndex={-1}>
         <section className="welcome-section section" id="welcome">
-          <div className="welcome-copy" data-reveal>
+          <div className="welcome-copy" data-reveal data-narration="idle">
             <p className="eyebrow"><Icon name="spark" /> {invitation.title}</p>
-            <h2>Энержи Ресурс компанийн эрхэм хүндэт гишүүн<br /><em>Таныг урьж байна!</em></h2>
-            <p className="intro-copy">{invitation.greeting}</p>
-            <p className="intro-copy">{invitation.greetingEvent}</p>
-            <p className="welcome-note">Баярын үдшийн хамгийн сайхан чимэг нь <strong>Таны инээмсэглэл,</strong><br />хамтдаа бүтээх хамгийн нандин дурсамжийн эзэд нь бид бүгд байх болно.</p>
-            <div className="signature"><span>Хүндэтгэсэн,<br />Red Socks шинэ жилийн баярыг зохион байгуулах комисс</span><Image src="/images/red-socks-logo.webp" alt="Red Socks" width={240} height={135} sizes="200px" /></div>
+            <NarrationScene />
+            <h2>{text.title}</h2>
+            <p className="intro-copy">{text.greeting}</p>
+            <p className="intro-copy">{text.event}</p>
+            <p className="welcome-note">{text.note}</p>
+            <div className="signature"><span>{text.signature}</span><Image src="/images/red-socks-logo.webp" alt="Red Socks" width={240} height={135} sizes="200px" /></div>
           </div>
           <div className="winter-scene" data-reveal data-motion-surface>
             <div className="scene-arch"><span className="scene-caption">Бидний өвөл. Бидний баяр.</span><span className="scene-number" aria-hidden="true">27</span><div className="scene-snow" aria-hidden="true" /></div>

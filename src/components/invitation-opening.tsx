@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icon";
 import { INVITATION_OPEN_EVENT } from "@/lib/journey";
+import { narrationOwnsSound, primeNarration, registerMusic } from "@/lib/audio-director";
 
 export function InvitationOpening({ media }: { media: { introVideoSrc: string | null; musicSrc: string | null } }) {
   const [state, setState] = useState<"closed" | "opening" | "opened">("closed");
@@ -26,7 +27,9 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
       else if (resumeMusic.current) { resumeMusic.current = false; void audioElement.play().catch(() => {}); }
     };
     document.addEventListener("visibilitychange", onVisibility);
+    registerMusic(audioElement); // the narration lowers this while the invitation is read aloud
     return () => {
+      registerMusic(null);
       document.removeEventListener("visibilitychange", onVisibility);
       if (timer.current) clearTimeout(timer.current);
       videoElement?.pause(); audioElement?.pause();
@@ -49,6 +52,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
       document.getElementById("invitation")?.scrollIntoView({ behavior: "smooth" });
       return;
     }
+    primeNarration(); // inside the tap, so the voice may start later without another tap
     if (media.musicSrc && audio.current) {
       void audio.current.play().catch(() => setMediaMessage("«Хөгжим тоглуулах» товчийг дарж баярын хөгжмөө сонсоорой."));
     }
@@ -62,6 +66,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
 
   function toggleMusic() {
     if (!audio.current) return;
+    if (narrationOwnsSound()) { setMediaMessage("Урилгыг уншиж байх хооронд хөгжим түр намжсан. Дууссаны дараа буцна."); return; }
     if (musicPlaying) audio.current.pause();
     else void audio.current.play().then(() => setMediaMessage("")).catch(() => setMediaMessage("Хөгжим тоглуулж чадсангүй. Дахин оролдоорой."));
   }

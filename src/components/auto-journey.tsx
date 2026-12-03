@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
 import { INVITATION_OPEN_EVENT, journeySections, useInvitationReady, useReducedMotion } from "@/lib/journey";
+import { narrationHoldsJourney, subscribeNarration } from "@/lib/audio-director";
 
 const SPEED = 100; // px per second
 const START_AFTER = 1000; // ms after the invitation opens
 const RESUME_AFTER = 2500; // ms of quiet after the guest touches the page
 const DWELL = 1400; // ms to rest on each new section so it can be read
+const AFTER_NARRATION = 1600; // ms of stillness after the reading ends, then the tour carries on
 const FORM_SELECTOR = "#rsvp form";
 
 const readY = () => Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0);
@@ -29,6 +31,7 @@ export function AutoJourney() {
     if (reduced) return;
     let isRunning = false, held = false, raf = 0, previous = 0, position = 0, wrote = 0, dwellUntil = 0;
     let stopAtForm = true, resumeTimer = 0, startTimer = 0, lastNudge = -Infinity, scrollFrame = 0;
+    let waitingForNarration = false, wasHeld = narrationHoldsJourney();
     const dwelled = new Set<string>();
 
     const setState = (value: boolean) => { isRunning = value; setRunning(value); };
@@ -64,6 +67,7 @@ export function AutoJourney() {
 
     function begin() {
       if (isRunning || document.hidden) return;
+      if (narrationHoldsJourney()) { waitingForNarration = true; return; } // the invitation is being read aloud
       position = readY(); wrote = position;
       if (position >= maxY() - 1) return;
       stopAtForm = position < targetY() - 2;
@@ -93,6 +97,18 @@ export function AutoJourney() {
 
     controls.current.toggle = () => { if (isRunning) stop(); else begin(); };
 
+    // While the voice reads, the page stays still; when it is done the tour picks up where it left off.
+    const onNarration = () => {
+      const held = narrationHoldsJourney();
+      if (held && !wasHeld && isRunning) { stop(); waitingForNarration = true; }
+      if (!held && wasHeld && waitingForNarration) {
+        waitingForNarration = false;
+        clearTimeout(startTimer); startTimer = window.setTimeout(autoStart, AFTER_NARRATION);
+      }
+      wasHeld = held;
+    };
+    const unsubscribeNarration = subscribeNarration(onNarration);
+
     const onOpen = () => { clearTimeout(startTimer); startTimer = window.setTimeout(autoStart, START_AFTER); };
     const onInteract = (event: Event) => {
       const target = event.target instanceof Element ? event.target : null;
@@ -121,7 +137,7 @@ export function AutoJourney() {
     scrollFrame = requestAnimationFrame(updateIndex);
 
     return () => {
-      stop(); cancelAnimationFrame(scrollFrame);
+      stop(); cancelAnimationFrame(scrollFrame); unsubscribeNarration();
       window.removeEventListener(INVITATION_OPEN_EVENT, onOpen);
       for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) window.removeEventListener(type, onInteract);
       window.removeEventListener("focusin", onFocusIn);
