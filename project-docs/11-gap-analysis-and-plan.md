@@ -13,7 +13,9 @@
 | A2 Хуучин код цэвэрлэх | Хийсэн: `682fef3`. `rsvp.ts`, `sheets-store.ts`, `server/google-sheets.ts`, `google-auth-library` устсан. `RsvpSession` төрлийг `employee-rsvp.ts` руу шилжүүлсэн. Огноо ба ID-ийн шалгалтыг `tests/invitation.test.mjs`-д хадгалсан. Тест, lint, tsc, build PASS. |
 | B Баримт | Хийсэн: README, 07, 08, 10 шинэчилсэн. 09 хэвээр. |
 | C4 `Code.gs` тест | Хийсэн: `tests/apps-script.test.mjs`, 10 тест, нийт 31 PASS. |
-| C5 route тест, C6 хөтчийн e2e | Хийгээгүй. |
+| C5 `/api/rsvp` route тест | Хийсэн: `tests/rsvp-route.test.mjs` (7 тест), `tests/helpers/` дахь тестийн resolver. `npm test` нийт 38 PASS. |
+| C6 Хөтчийн e2e | Хийсэн: Playwright, `npm run test:e2e`, 13 тест × (Pixel 7, Desktop Chrome) = 26 PASS. RSVP API-г хөтөч дотор mock хийдэг тул бодит Sheet-д бичихгүй. Хязгаар: зөвхөн Chromium. iPhone Safari (WebKit), Messenger, сул сүлжээ, дууны бодит тоглуулалтыг **хамаарахгүй**. |
+| Hydration алдаа | Засав: ирцийн хугацааг `Intl mn-MN` биш ISO мөрөөс үүсгэнэ (сервер, хөтчийн locale зөрж байсан). e2e тест хуучин хэлбэрт унаж, шинэд PASS болохыг шалгасан. |
 | E10 Эерэг бүртгэл | Шаардлагагүй, өмнө нь PASS. |
 
 ## 1. Одоогийн бодит төлөв (энэ ажлын үед шалгасан)
