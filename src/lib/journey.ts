@@ -9,7 +9,7 @@ export const journeySections = [
   { id: "event-details", label: "Баярын тов" },
   { id: "dress", label: "Үдшийн өнгө төрх" },
   { id: "programme", label: "Хөтөлбөр" },
-  { id: "rsvp", label: "Ирцээ мэдэгдэх" },
+  { id: "rsvp", label: "Бүртгүүлэх" },
 ] as const;
 
 const reducedQuery = "(prefers-reduced-motion: reduce)";

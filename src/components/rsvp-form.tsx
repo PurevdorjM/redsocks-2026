@@ -12,7 +12,7 @@ const FIELD_ORDER: FormField[] = ["sessionId", "registerLetters", "registerDigit
 const FIELD_IDS: Record<FormField, string> = { sessionId: "rsvp-session", registerLetters: "rsvp-letters", registerDigits: "rsvp-digits", employeeId: "rsvp-employee" };
 const FIELD_NAMES: Record<FormField, string> = { sessionId: "Өдөр, байршил", registerLetters: "Регистрийн үсэг", registerDigits: "Регистрийн цифр", employeeId: "Ажилтны ID" };
 const RATE_LIMIT_SECONDS = 60;
-const MISMATCH_FIELD_NOTE = "Регистр болон ажилтны ID жагсаалттай таарсангүй. Хоёуланг нь шалгаад дахин оролдоно уу.";
+const MISMATCH_FIELD_NOTE = "Регистрийн дугаар, ажилтны ID хоёр ажилтны жагсаалттай таарсангүй. Мэдээллээ шалгаад дахин оролдоорой.";
 const EMPTY_VALUES: FormValues = { registerLetters: "", registerDigits: "", employeeId: "", sessionId: "" };
 
 function FieldError({ id, children }: { id: string; children: string }) {
@@ -53,18 +53,18 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
         const data = await response.json();
         if (!active) return;
         if (Date.now() >= Date.parse(closesAt)) {
-          setStatus("closed"); setMessage("Бүртгэлийн хугацаа дууссан байна.");
+          setStatus("closed"); setMessage("Бүртгэлийн хугацаа дуусжээ. Баярын тов, байршлыг дээрээс хараарай.");
         } else if (data.availability === "closed") {
-          setStatus("closed"); setMessage("Бүртгэл одоогоор хаалттай байна. Нээгдсэний дараа бүртгүүлэх боломжтой.");
+          setStatus("closed"); setMessage("Бүртгэл одоогоор хаалттай байна. Нээгдсэний дараа бүртгүүлээрэй.");
         } else if (data.availability === "unavailable") {
-          setStatus("unavailable"); setMessage("Бүртгэлийн үйлчилгээнд холбогдож чадсангүй. Түр хүлээгээд дахин шалгана уу.");
+          setStatus("unavailable"); setMessage("Бүртгэлийн үйлчилгээнд холбогдож чадсангүй. Түр хүлээгээд дахин шалгаарай.");
         } else if (data.ready !== true) {
           setStatus("unavailable"); setMessage("Бүртгэл хараахан нээгдээгүй байна.");
         } else {
-          setStatus("ready"); setMessage("Өдөр, байршлаа сонгоод регистрийн дугаар, ажилтны ID-гаа оруулна уу.");
+          setStatus("ready"); setMessage("Баяртаа оролцох өдөр, байршлаа сонгоод мэдээллээ оруулаарай.");
         }
       }).catch(() => {
-        if (active) { setStatus("unavailable"); setMessage("Бүртгэлийг шалгаж чадсангүй. Түр хүлээгээд дахин шалгана уу."); }
+        if (active) { setStatus("unavailable"); setMessage("Бүртгэлийг шалгаж чадсангүй. Түр хүлээгээд дахин шалгаарай."); }
       }).finally(() => clearTimeout(timer));
     return () => { active = false; clearTimeout(timer); controller.abort(); };
   }, [closesAt, statusCheck]);
@@ -155,23 +155,23 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
     }
     const candidate = pending.current ?? { employeeId: values.employeeId, registerNumber: values.registerLetters.trim() + values.registerDigits.trim(), sessionId: values.sessionId, submissionId: crypto.randomUUID() };
     const validated = validateEmployeeRsvp(candidate, sessions);
-    if (!validated.ok) { setServerErrors(validated.errors); setShowSummary(true); setTone("error"); setMessage("Талбарын мэдээллээ шалгана уу."); feedback.current?.focus(); return; }
+    if (!validated.ok) { setServerErrors(validated.errors); setShowSummary(true); setTone("error"); setMessage("Оруулсан мэдээллээ шалгаарай."); feedback.current?.focus(); return; }
     const requestPayload = validated.value;
     pending.current = requestPayload; busy.current = true;
-    setStatus("sending"); setServerErrors({}); setShowSummary(false); setTone("info"); setMessage("Мэдээллийг тулгаж, бүртгэж байна…");
+    setStatus("sending"); setServerErrors({}); setShowSummary(false); setTone("info"); setMessage("Таны мэдээллийг шалгаж, бүртгэж байна…");
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), EMPLOYEE_CLIENT_TIMEOUT_MS);
     try {
       const response = await fetch("/api/rsvp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(requestPayload), signal: controller.signal });
       const data = await response.json();
       if (response.ok && data.ok === true && data.code === "saved" && data.submissionId === requestPayload.submissionId) {
-        setStatus("saved"); setReceipt(data.submissionId); setMessage("Таны бүртгэлийг хүлээн авлаа.");
+        setStatus("saved"); setReceipt(data.submissionId); setMessage("Бүртгэл амжилттай боллоо. Баярын үдэш уулзацгаая!");
         pending.current = null; setValues(previous => ({ ...previous, registerLetters: "", registerDigits: "", employeeId: "" })); setTouched({}); setSubmitted(false);
       } else if (data.code === "already_registered") {
-        setStatus("duplicate"); setMessage("Та аль хэдийн бүртгүүлсэн байна."); pending.current = null;
+        setStatus("duplicate"); setMessage("Та өмнө нь бүртгүүлсэн байна. Баярын үдэш уулзацгаая!"); pending.current = null;
         setValues(previous => ({ ...previous, registerLetters: "", registerDigits: "", employeeId: "" })); setTouched({}); setSubmitted(false);
       } else if (data.code === "uncertain" || response.status >= 500) {
-        setStatus("uncertain"); setTone("warning"); setMessage("Бүртгэл хадгалагдсан эсэхийг шалгаж чадсангүй. Мэдээллээ дахин бичих шаардлагагүй — доорх товчоор ижил мэдээллээр дахин шалгана уу.");
+        setStatus("uncertain"); setTone("warning"); setMessage("Бүртгэл хадгалагдсан эсэхийг шалгаж чадсангүй. Мэдээллээ дахин оруулах шаардлагагүй. Доорх «Бүртгэлийг дахин шалгах» товчийг дараарай.");
       } else {
         pending.current = null; setStatus(data.code === "closed" ? "closed" : "ready"); setTone("error");
         const errors: Partial<Record<string, string>> = { ...(data.errors ?? {}) };
@@ -182,9 +182,9 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
         if (data.code === "rate_limited") setCooldown(RATE_LIMIT_SECONDS);
         if (data.code === "conflict") setNeedsReload(true);
         setServerErrors(errors);
-        setMessage(typeof data.message === "string" ? data.message : "Бүртгэж чадсангүй. Дахин оролдоно уу.");
+        setMessage(typeof data.message === "string" ? data.message : "Бүртгэж чадсангүй. Дахин оролдоорой.");
       }
-    } catch { setStatus("uncertain"); setTone("warning"); setMessage("Холболт тасарлаа. Мэдээллээ дахин бичих шаардлагагүй — доорх товчоор ижил мэдээллээр бүртгэлээ дахин шалгана уу."); }
+    } catch { setStatus("uncertain"); setTone("warning"); setMessage("Холболт тасарсан тул бүртгэл хадгалагдсан эсэх нь тодорхойгүй байна. Мэдээллээ дахин оруулах шаардлагагүй. Доорх «Бүртгэлийг дахин шалгах» товчийг дараарай."); }
     finally { clearTimeout(timeout); busy.current = false; if (!focusAfterUnlock.current) feedback.current?.focus(); }
   }
 
@@ -198,15 +198,15 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
     <form className="rsvp-form" action="/api/rsvp" method="post" onSubmit={submit} noValidate aria-busy={status === "sending"}>
       <p ref={feedback} tabIndex={-1} className={`form-feedback feedback-${status} tone-${tone}`} role="status">{message}</p>
       {(status === "unavailable" || status === "closed") && <button className="text-link connection-retry" type="button" onClick={() => { setStatus("loading"); setTone("info"); setMessage("Бүртгэлийн төлөвийг шалгаж байна…"); setStatusCheck(value => value + 1); }}>Төлөв дахин шалгах</button>}
-      <p className="rsvp-deadline">Бүртгэл хаах: {`${closesAt.slice(0, 4)} оны ${Number(closesAt.slice(5, 7))}-р сарын ${Number(closesAt.slice(8, 10))} ${closesAt.slice(11, 16)}`}</p>
+      <p className="rsvp-deadline">Бүртгэлийн эцсийн хугацаа: {`${closesAt.slice(0, 4)} оны ${Number(closesAt.slice(5, 7))} дугаар сарын ${Number(closesAt.slice(8, 10))}-ний ${closesAt.slice(11, 16)}`}</p>
       {summaryFields.length > 0 && (
         <div className="error-summary">
-          <p role="alert"><span className="field-icon" aria-hidden="true">!</span>Доорх талбаруудыг засаад дахин бүртгүүлнэ үү:</p>
+          <p role="alert"><span className="field-icon" aria-hidden="true">!</span>Доорх мэдээллээ засаад «Бүртгүүлэх» товчийг дахин дараарай:</p>
           <ul>{summaryFields.map(field => <li key={field}><a href={`#${FIELD_IDS[field]}`} onClick={event => { event.preventDefault(); focusField(field); }}>{FIELD_NAMES[field]}</a> — {issues[field]}</li>)}</ul>
         </div>
       )}
       <fieldset disabled={locked}>
-        <legend className="sr-only">Ажилтны бүртгэл</legend>
+        <legend className="sr-only">Баярын бүртгэл</legend>
         <label htmlFor="rsvp-session">Өдөр, байршил</label>
         <select id="rsvp-session" ref={element => { fieldRefs.current.sessionId = element; }} required value={values.sessionId} onChange={event => update("sessionId", event.target.value)} onBlur={() => touch("sessionId")} aria-invalid={!!sessionError} aria-describedby={sessionError ? "session-error" : undefined} className={isValid("sessionId") ? "is-valid" : undefined}>
           <option value="">Өдөр, байршлаа сонгоно уу</option>
@@ -219,7 +219,7 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
             <div>
               <div className="label-row"><label htmlFor="rsvp-letters">Эхний 2 кирилл үсэг</label><Counter length={values.registerLetters.length} max={2} valid={isValid("registerLetters")} /></div>
               <input id="rsvp-letters" ref={element => { fieldRefs.current.registerLetters = element; }} autoComplete="off" autoCapitalize="characters" spellCheck={false} required value={values.registerLetters} onChange={event => update("registerLetters", event.target.value)} onBlur={() => touch("registerLetters")} onPaste={paste} aria-invalid={!!lettersError || registerInvalid} aria-describedby={registerDescribedBy(lettersError, "letters-error")} className={isValid("registerLetters") ? "is-valid" : undefined} />
-              {letterNotice && !lettersError && <p className="field-hint field-hint-warn" role="status">Зөвхөн кирилл үсэг авна. Латин үсэг орсонгүй.</p>}
+              {letterNotice && !lettersError && <p className="field-hint field-hint-warn" role="status">Кирилл гарын тохиргоогоор бичээрэй. Кириллээс бусад тэмдэгтийг оруулаагүй.</p>}
               {lettersError && <FieldError id="letters-error">{lettersError}</FieldError>}
             </div>
             <div>
@@ -228,21 +228,21 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
               {digitsError && <FieldError id="digits-error">{digitsError}</FieldError>}
             </div>
           </div>
-          {registerHint && <p id="register-hint" className="field-hint">Жишээ: АБ12345678. Регистрийн дугаараа бүтнээр нь, кирилл үсгээр оруулна уу.</p>}
+          {registerHint && <p id="register-hint" className="field-hint">Жишээ: АБ12345678. Эхний талбарт 2 кирилл үсэг, дараагийн талбарт 8 цифрээ оруулаарай. Дугаараа бүтнээр нь хуулж тавьж болно.</p>}
           {registerServerError && <FieldError id="register-error">{registerServerError}</FieldError>}
         </fieldset>
         <div className="label-row"><label htmlFor="rsvp-employee">Ажилтны ID (6 цифр)</label><Counter length={values.employeeId.length} max={6} valid={isValid("employeeId")} /></div>
         <input id="rsvp-employee" ref={element => { fieldRefs.current.employeeId = element; }} inputMode="numeric" autoComplete="off" required value={values.employeeId} onChange={event => update("employeeId", event.target.value)} onBlur={() => touch("employeeId")} aria-invalid={!!employeeError || mismatch} aria-describedby={employeeError ? "employee-error" : mismatch ? "register-error employee-hint" : "employee-hint"} className={isValid("employeeId") ? "is-valid" : undefined} />
-        {employeeError ? <FieldError id="employee-error">{employeeError}</FieldError> : <p id="employee-hint" className="field-hint">Зөвхөн 6 цифр. Эхний тэг байвал тэгийг нь оруулна.</p>}
+        {employeeError ? <FieldError id="employee-error">{employeeError}</FieldError> : <p id="employee-hint" className="field-hint">6 цифрээ бүтнээр нь оруулаарай. Эхэнд нь тэг байвал орхиж болохгүй.</p>}
       </fieldset>
-      <p className="privacy-copy">Регистр болон ID-г ажилтны жагсаалттай тулгана. Нэр, алба, албан тушаалыг жагсаалтаас авч, сонгосон арга хэмжээнд нэг удаа бүртгэнэ. Бүртгэлийн мөрөнд бүтэн регистрийг дахин хадгалахгүй.</p>
+      <p className="privacy-copy">Таны регистрийн дугаар, ажилтны ID-г ажилтны жагсаалттай тулгаж шалгана. Нэр, алба, албан тушаалыг уг жагсаалтаас авч, сонгосон баярт бүртгэнэ. Та зөвхөн нэг арга хэмжээнд нэг удаа бүртгүүлэх боломжтой. Регистрийн бүтэн дугаарыг баярын бүртгэлд хадгалахгүй.</p>
       {serverErrors.submissionId && <FieldError id="submission-error">{serverErrors.submissionId}</FieldError>}
       {needsReload && <button className="text-link" type="button" onClick={() => window.location.reload()}>Хуудсыг дахин ачаалах</button>}
       <button className="button button-cream" type="submit" disabled={!canSubmit}>
-        {cooldown > 0 ? `Дахин оролдох: ${cooldown} сек` : status === "sending" ? "Бүртгэж байна…" : status === "uncertain" ? "Бүртгэлийг дахин шалгах" : status === "saved" ? "Бүртгэгдсэн" : status === "duplicate" ? "Өмнө бүртгүүлсэн" : status === "unavailable" ? "Бүртгэл нээгдээгүй" : status === "closed" ? "Бүртгэл хаалттай" : status === "loading" ? "Бүртгэл шалгаж байна…" : "Бүртгүүлэх"}
+        {cooldown > 0 ? `Дахин оролдох: ${cooldown} секунд` : status === "sending" ? "Бүртгэж байна…" : status === "uncertain" ? "Бүртгэлийг дахин шалгах" : status === "saved" ? "Бүртгэл амжилттай" : status === "duplicate" ? "Өмнө бүртгүүлсэн" : status === "unavailable" ? "Холбогдож чадсангүй" : status === "closed" ? "Бүртгэл хаалттай" : status === "loading" ? "Бүртгэлийг шалгаж байна…" : "Бүртгүүлэх"}
       </button>
       {receipt && <p className="rsvp-receipt">Бүртгэлийн дугаар: {receipt}</p>}
-      <noscript><p>Бүртгүүлэхийн тулд хөтчийн JavaScript тохиргоог асаана уу.</p></noscript>
+      <noscript><p>Бүртгүүлэхийн тулд хөтчийн тохиргооноос JavaScript-ийг идэвхжүүлээрэй.</p></noscript>
     </form>
   );
 }

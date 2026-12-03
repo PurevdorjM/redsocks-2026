@@ -20,13 +20,13 @@ export async function GET() {
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if ((origin && origin !== new URL(request.url).origin) || request.headers.get("sec-fetch-site") === "cross-site") {
-    return Response.json({ ok: false, code: "forbidden", message: "Хүсэлтийг зөвшөөрөхгүй байна." }, { status: 403, headers });
+    return Response.json({ ok: false, code: "forbidden", message: "Бүртгүүлэх хүсэлтийг зөвшөөрсөнгүй. Урилгын хуудсыг дахин нээгээд оролдоорой." }, { status: 403, headers });
   }
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
-    return Response.json({ ok: false, code: "invalid", message: "Хүсэлтийн хэлбэр буруу байна." }, { status: 415, headers });
+    return Response.json({ ok: false, code: "invalid", message: "Бүртгэлийн мэдээллийг хүлээн авч чадсангүй. Хуудсыг дахин ачаалаад оролдоорой." }, { status: 415, headers });
   }
   const settings = getEmployeeSettings();
-  if (!settings) return Response.json({ ok: false, code: "unavailable", message: "Ирцийн бүртгэл хараахан нээгдээгүй байна." }, { status: 503, headers });
+  if (!settings) return Response.json({ ok: false, code: "unavailable", message: "Баярын бүртгэл хараахан нээгдээгүй байна." }, { status: 503, headers });
   let input: unknown;
   try {
     // Read a bounded stream rather than trusting the caller's Content-Length.
@@ -40,21 +40,21 @@ export async function POST(request: Request) {
       size += value.byteLength;
       if (size > 4096) {
         await reader.cancel();
-        return Response.json({ ok: false, code: "invalid", message: "Хүсэлтийн хэмжээ хэтэрсэн байна." }, { status: 413, headers });
+        return Response.json({ ok: false, code: "invalid", message: "Илгээсэн мэдээллийн хэмжээ хэтэрсэн байна. Хуудсыг дахин ачаалаад мэдээллээ оруулаарай." }, { status: 413, headers });
       }
       chunks.push(value);
     }
     input = JSON.parse(Buffer.concat(chunks).toString("utf8"));
   } catch {
-    return Response.json({ ok: false, code: "invalid", message: "Хүсэлтийн мэдээлэл буруу байна." }, { status: 400, headers });
+    return Response.json({ ok: false, code: "invalid", message: "Илгээсэн мэдээллийг уншиж чадсангүй. Хуудсыг дахин ачаалаад оролдоорой." }, { status: 400, headers });
   }
   const parsed = validateEmployeeRsvp(input, invitation.sessions);
-  if (!parsed.ok) return Response.json({ ok: false, code: "invalid", message: "Талбарын мэдээллээ шалгана уу.", errors: parsed.errors }, { status: 400, headers });
+  if (!parsed.ok) return Response.json({ ok: false, code: "invalid", message: "Оруулсан мэдээллээ шалгаарай.", errors: parsed.errors }, { status: 400, headers });
   try {
     const body = await callEmployeeSheet(settings, "register", parsed.value);
     if (!("code" in body)) throw new Error("Invalid reply");
     return Response.json(body, { status: replyStatus[body.code] ?? 503, headers });
   } catch {
-    return Response.json({ ok: false, code: "uncertain", message: "Бүртгэл хадгалагдсан эсэхийг шалгаж чадсангүй. Ижил мэдээллээр дахин шалгана уу." }, { status: 503, headers });
+    return Response.json({ ok: false, code: "uncertain", message: "Бүртгэл хадгалагдсан эсэхийг шалгаж чадсангүй. «Бүртгэлийг дахин шалгах» товчийг дараарай." }, { status: 503, headers });
   }
 }

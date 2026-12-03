@@ -50,7 +50,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
       return;
     }
     if (media.musicSrc && audio.current) {
-      void audio.current.play().catch(() => setMediaMessage("Дууг асаах товчоор хөгжмөө тоглуулж болно."));
+      void audio.current.play().catch(() => setMediaMessage("«Хөгжим тоглуулах» товчийг дарж баярын хөгжмөө сонсоорой."));
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showInvitation(); return; }
     setState("opening");
@@ -63,7 +63,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
   function toggleMusic() {
     if (!audio.current) return;
     if (musicPlaying) audio.current.pause();
-    else void audio.current.play().then(() => setMediaMessage("")).catch(() => setMediaMessage("Хөгжим тоглосонгүй. Дахин оролдоно уу."));
+    else void audio.current.play().then(() => setMediaMessage("")).catch(() => setMediaMessage("Хөгжим тоглуулж чадсангүй. Дахин оролдоорой."));
   }
 
   return (
@@ -77,16 +77,16 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
           <a href="#home" className="brand-link" aria-label="Red Socks нүүр">
             <Image src="/images/brand-white.webp" alt="Red Socks" width={240} height={92} sizes="160px" />
           </a>
-          <div className="nav-links"><a href="#event-details">Хэзээ, хаана</a><a href="#rsvp" className="nav-rsvp">Ирцээ мэдэгдэх <Icon name="arrow" /></a></div>
+          <div className="nav-links"><a href="#event-details">Хэзээ, хаана</a><a href="#rsvp" className="nav-rsvp">Бүртгүүлэх <Icon name="arrow" /></a></div>
         </nav>
         <div className="hero-layout">
           <div className="hero-copy">
             <p className="eyebrow"><span className="tiny-star">✦</span> Шинэ жилийн баяр · 2026 / 27</p>
             <h1 id="cover-title">Хамтдаа<br /><em>гэрэлтэх</em><br />үдэш<span className="gold-dot">.</span></h1>
-            <p className="hero-description">Бүтээсэн бүхнээ дурсаж,<br />ирэх оноо хамтдаа угтъя.</p>
+            <p className="hero-description">Хамтдаа бүтээсэн бүхнээ дурсаж,<br />ирэх оноо хамтдаа угтъя.</p>
             <div className="hero-actions">
               <button className="button button-cream" onClick={openGift} disabled={state === "opening"}>{state === "opening" ? "Урилга нээгдэж байна…" : "Бэлгээ нээх"}<Icon name="arrow" /></button>
-              <a className="cover-skip" href="#invitation" onClick={event => { event.preventDefault(); showInvitation(); }}>Урилга үзэх <Icon name="down" /></a>
+              <a className="cover-skip" href="#invitation" onClick={event => { event.preventDefault(); showInvitation(); }}>Урилгыг үзэх <Icon name="down" /></a>
             </div>
             <span className="sr-only" role="status">{state === "opening" ? "Урилгыг нээж байна…" : ""}</span>
           </div>
@@ -103,8 +103,8 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
         {media.introVideoSrc && <video ref={video} className="intro-video" src={media.introVideoSrc} preload="none" muted playsInline aria-hidden="true" onEnded={showInvitation} onError={() => { if (state === "opening") showInvitation(); }} />}
       </section>
       {media.musicSrc && <>
-        <audio ref={audio} src={media.musicSrc} preload="none" loop onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} onError={() => { setMusicPlaying(false); setMediaMessage("Хөгжим одоогоор тоглохгүй байна."); }} />
-        <div className="music-control"><button type="button" className="music-toggle" onClick={toggleMusic} aria-label={musicPlaying ? "Дуу хаах" : "Дуу асаах"} aria-pressed={musicPlaying}><Icon name={musicPlaying ? "sound" : "muted"} /><span>{musicPlaying ? "Дуу хаах" : "Дуу асаах"}</span>{musicPlaying && <i className="equalizer" aria-hidden="true"><b /><b /><b /></i>}</button>{mediaMessage && <p className="media-message" role="status">{mediaMessage}</p>}</div>
+        <audio ref={audio} src={media.musicSrc} preload="none" loop onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} onError={() => { setMusicPlaying(false); setMediaMessage("Хөгжмийг одоогоор тоглуулах боломжгүй байна."); }} />
+        <div className="music-control"><button type="button" className="music-toggle" onClick={toggleMusic} aria-label={musicPlaying ? "Хөгжим түр зогсоох" : "Хөгжим тоглуулах"} aria-pressed={musicPlaying}><Icon name={musicPlaying ? "sound" : "muted"} /><span>{musicPlaying ? "Хөгжим түр зогсоох" : "Хөгжим тоглуулах"}</span>{musicPlaying && <i className="equalizer" aria-hidden="true"><b /><b /><b /></i>}</button>{mediaMessage && <p className="media-message" role="status">{mediaMessage}</p>}</div>
       </>}
     </>
   );

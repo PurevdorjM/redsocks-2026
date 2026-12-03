@@ -18,12 +18,12 @@ function fold(line: string) {
 
 export function buildCalendar(event: CalendarEvent, generatedAt: string, dressCode: string | null = null) {
   const provisional = event.mapStatus === "provisional";
-  const location = `${event.location}, ${event.venue ?? ""}${provisional ? " (Түр байршил, дараа шинэчилнэ)" : ""}`;
+  const location = `${event.location}, ${event.venue ?? ""}${provisional ? " (Түр байршил, дараа нь шинэчилнэ)" : ""}`;
   return [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Red Socks//New Year Invitation//MN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT", `UID:${event.id}@red-socks-invitation`, `DTSTAMP:${stamp(generatedAt)}`, `DTSTART:${stamp(event.startsAt)}`,
     `SUMMARY:${escape("Red Socks · Шинэ жилийн баяр")}`, `LOCATION:${escape(location)}`,
-    `DESCRIPTION:${escape(`Хамт олны шинэ жилийн баяр.${dressCode ? ` Хувцаслалт: ${dressCode}.` : ""}${provisional ? " Цагаан хадны байршил түр бөгөөд дараа шинэчлэгдэнэ." : ""} Эхлэх цаг Улаанбаатарын цагаар ${event.startsAt.slice(11, 16)}. Дуусах цаг тогтоогоогүй.`)}`,
+    `DESCRIPTION:${escape(`Хамт олны шинэ жилийн баяртаа хүрэлцэн ирээрэй!${dressCode ? ` Хувцаслалт: ${dressCode}.` : ""}${provisional ? " Цагаан хадны байршил түр бөгөөд дараа шинэчлэгдэнэ." : ""} Эхлэх цаг Улаанбаатарын цагаар ${event.startsAt.slice(11, 16)}. Дуусах цаг хараахан товлогдоогүй байна.`)}`,
     "END:VEVENT", "END:VCALENDAR", "",
   ].map(fold).join("\r\n");
 }

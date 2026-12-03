@@ -17,5 +17,5 @@ export function ShareInvitation() {
       if (!(error instanceof DOMException && error.name === "AbortError")) setMessage("Хөтчийн хаягийн мөрөөс урилгын холбоосыг хуулж болно.");
     }
   }
-  return <div className="share-invitation"><button type="button" className="text-link" onClick={share}>Урилга хуваалцах <Icon name="share" /></button><span role="status">{message}</span></div>;
+  return <div className="share-invitation"><button type="button" className="text-link" onClick={share}>Урилгыг хуваалцах <Icon name="share" /></button><span role="status">{message}</span></div>;
 }

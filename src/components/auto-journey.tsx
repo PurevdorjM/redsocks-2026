@@ -136,9 +136,9 @@ export function AutoJourney() {
     <div className="journey-control" data-running={running}>
       {where && <p className="journey-where"><span aria-hidden="true">✦</span> {where}</p>}
       <button type="button" className="journey-toggle" aria-pressed={running} onClick={() => controls.current.toggle()}>
-        <Icon name={running ? "pause" : "play"} /><span>{running ? "Түр зогсоох" : "Авто гүйлгэх"}</span>
+        <Icon name={running ? "pause" : "play"} /><span>{running ? "Түр зогсоох" : "Автоматаар үзэх"}</span>
       </button>
-      <span className="sr-only" role="status">{running ? "Урилга автоматаар гүйлгэгдэж байна. Хуудсанд хүрвэл түр зогсоно." : ""}</span>
+      <span className="sr-only" role="status">{running ? "Урилгыг автоматаар гүйлгэж байна. Хуудсанд хүрэхэд түр зогсоно." : ""}</span>
     </div>
   );
 }

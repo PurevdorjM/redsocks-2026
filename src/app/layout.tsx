@@ -9,9 +9,9 @@ import "@fontsource/cormorant-garamond/400-italic.css";
 export const metadata: Metadata = {
   metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
   title: "Red Socks · Шинэ жилийн баярын урилга",
-  description: `Red Socks хамт олны 2026–2027 оны шинэ жилийн баярын урилга.${isPreview ? " Туршилтын хувилбар." : ""}`,
+  description: `Red Socks · 2026–2027 оны шинэ жилийн баярт хүрэлцэн ирээрэй. Хамтдаа бүтээсэн бүхнээ дурсаж, ирэх оноо хамтдаа угтъя.${isPreview ? " Туршилтын хувилбар." : ""}`,
   robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
-  openGraph: { title: "Red Socks · Шинэ жилийн баярын урилга", description: "Хамт олны шинэ жилийн баяр · 2026–2027", locale: "mn_MN", type: "website" },
+  openGraph: { title: "Red Socks · Шинэ жилийн баярын урилга", description: "Хамтдаа бүтээсэн бүхнээ дурсаж, ирэх оноо хамтдаа угтъя. Red Socks · 2026–2027", locale: "mn_MN", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

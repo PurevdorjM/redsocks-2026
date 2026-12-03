@@ -34,7 +34,7 @@ test("loads without console errors or hydration mismatches", async ({ page }) =>
   await mockRsvp(page);
   await page.goto("/");
   await expect(page.locator("#rsvp-session")).toBeVisible();
-  await expect(page.locator(".rsvp-deadline")).toHaveText("Бүртгэл хаах: 2026 оны 12-р сарын 24 16:00");
+  await expect(page.locator(".rsvp-deadline")).toHaveText("Бүртгэлийн эцсийн хугацаа: 2026 оны 12 дугаар сарын 24-ний 16:00");
   expect(problems).toEqual([]);
 });
 
@@ -45,10 +45,10 @@ test("page has no horizontal overflow", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-test("'Урилга үзэх' skips the opening and focuses the invitation", async ({ page }) => {
+test("'Урилгыг үзэх' skips the opening and focuses the invitation", async ({ page }) => {
   await mockRsvp(page);
   await page.goto("/");
-  await page.getByRole("link", { name: "Урилга үзэх" }).click();
+  await page.getByRole("link", { name: "Урилгыг үзэх" }).click();
   await expect(page.locator("#invitation")).toBeFocused();
 });
 
@@ -79,7 +79,7 @@ test("music is not requested until the guest acts", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   expect(audio).toEqual([]);
-  await expect(page.getByRole("button", { name: "Дуу асаах" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Хөгжим тоглуулах" })).toBeVisible();
 });
 
 test("invalid form shows field errors and sends nothing", async ({ page }) => {
@@ -100,12 +100,14 @@ test("errors are specific, appear after blur and clear live", async ({ page }) =
   await expect(page.locator("#employee-error")).toHaveCount(0);
   await id.blur();
   await expect(id).toHaveValue("123");
-  await expect(page.locator("#employee-error")).toContainText("6 цифр байх ёстой (одоо 3, 3 дутуу)");
+  await expect(page.locator("#employee-error")).toContainText("6 цифр оруулна. Одоогоор 3 цифр байна. 3 цифр дутуу байна.");
   await id.fill("000123");
   await expect(page.locator("#employee-error")).toHaveCount(0);
   await page.getByLabel("Эхний 2 кирилл үсэг").fill("ab");
   await expect(page.getByLabel("Эхний 2 кирилл үсэг")).toHaveValue("");
-  await expect(page.getByText("Латин үсэг орсонгүй")).toBeVisible();
+  await expect(page.getByText("Кириллээс бусад тэмдэгтийг оруулаагүй")).toBeVisible();
+  await page.getByLabel("Эхний 2 кирилл үсэг").blur();
+  await expect(page.locator("#letters-error")).toBeVisible();
   await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
   await expect(page.locator(".error-summary li")).toHaveCount(3);
   expect(posted).toEqual([]);
@@ -136,12 +138,12 @@ test("successful registration sends a UUID, shows the receipt and clears sensiti
   await page.goto("/");
   await fill(page);
   await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
-  await expect(page.locator(".form-feedback")).toHaveText("Таны бүртгэлийг хүлээн авлаа.");
+  await expect(page.locator(".form-feedback")).toHaveText("Бүртгэл амжилттай боллоо. Баярын үдэш уулзацгаая!");
   expect(posted).toHaveLength(1);
   expect(posted[0]).toMatchObject({ employeeId: "000123", registerNumber: "АБ12345678", sessionId: "ukhaa-khudag-24" });
   expect(posted[0].submissionId).toMatch(UUID);
   await expect(page.getByLabel("Ажилтны ID (6 цифр)")).toHaveValue("");
-  await expect(page.getByRole("button", { name: "Бүртгэгдсэн" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Бүртгэл амжилттай" })).toBeDisabled();
 });
 
 test("uncertain result keeps the values and retries with the same UUID", async ({ page }) => {
@@ -152,7 +154,7 @@ test("uncertain result keeps the values and retries with the same UUID", async (
   await expect(page.getByRole("button", { name: "Бүртгэлийг дахин шалгах" })).toBeEnabled();
   await expect(page.getByLabel("Ажилтны ID (6 цифр)")).toHaveValue("000123");
   await page.getByRole("button", { name: "Бүртгэлийг дахин шалгах" }).click();
-  await expect(page.locator(".form-feedback")).toHaveText("Таны бүртгэлийг хүлээн авлаа.");
+  await expect(page.locator(".form-feedback")).toHaveText("Бүртгэл амжилттай боллоо. Баярын үдэш уулзацгаая!");
   expect(posted).toHaveLength(2);
   expect(posted[1].submissionId).toBe(posted[0].submissionId);
 });
@@ -162,7 +164,7 @@ test("already registered and closed states are explained", async ({ page }) => {
   await page.goto("/");
   await fill(page);
   await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
-  await expect(page.locator(".form-feedback")).toHaveText("Та аль хэдийн бүртгүүлсэн байна.");
+  await expect(page.locator(".form-feedback")).toHaveText("Та өмнө нь бүртгүүлсэн байна. Баярын үдэш уулзацгаая!");
 });
 
 test("closed registration disables the form without an error tone", async ({ page }) => {
@@ -184,7 +186,7 @@ test.describe("without JavaScript", () => {
     await page.goto("/");
     await expect(page.locator(".detail-card")).toHaveCount(3);
     await expect(page.locator(".detail-card").first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "Урилга үзэх" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Урилгыг үзэх" })).toBeVisible();
   });
 });
 
@@ -204,8 +206,8 @@ test.describe("automatic tour", () => {
     test.setTimeout(150000);
     await mockRsvp(page);
     await page.goto("/");
-    await expect(page.getByRole("button", { name: "Авто гүйлгэх" })).toHaveCount(0);
-    await page.getByRole("link", { name: "Урилга үзэх" }).click();
+    await expect(page.getByRole("button", { name: "Автоматаар үзэх" })).toHaveCount(0);
+    await page.getByRole("link", { name: "Урилгыг үзэх" }).click();
     const toggle = page.locator(".journey-toggle");
     await expect(toggle).toBeVisible();
     await expect(toggle).toHaveAttribute("aria-pressed", "true", { timeout: 5000 });
@@ -229,7 +231,7 @@ test.describe("automatic tour", () => {
   test("manual pause button stops the tour", async ({ page }) => {
     await mockRsvp(page);
     await page.goto("/");
-    await page.getByRole("link", { name: "Урилга үзэх" }).click();
+    await page.getByRole("link", { name: "Урилгыг үзэх" }).click();
     const toggle = page.locator(".journey-toggle");
     await expect(toggle).toHaveAttribute("aria-pressed", "true", { timeout: 5000 });
     await toggle.click();
@@ -253,7 +255,7 @@ test.describe("automatic tour", () => {
     await mockRsvp(page);
     await page.goto("/");
     await expect(page.locator(".sock-companion")).toHaveCount(0);
-    await page.getByRole("link", { name: "Урилга үзэх" }).click();
+    await page.getByRole("link", { name: "Урилгыг үзэх" }).click();
     await expect(page.locator(".sock-companion")).toBeVisible();
   });
 
