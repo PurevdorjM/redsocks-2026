@@ -62,7 +62,7 @@ export default function Home() {
 
         <section className="attendance-section" id="rsvp" aria-labelledby="attendance-title">
           <div className="section attendance-layout">
-            <div className="attendance-copy" data-reveal><p className="eyebrow">04 / Уулзах мөч ойртсоор</p><h2 id="attendance-title">Таны орон зай<br /><em>энд бий.</em></h2><p>Өдөр, байршлаа сонгож,<br />ажилтны мэдээллээрээ бүртгүүлээрэй.</p><div className="deadline-badge"><Icon name="calendar" /><div><span>Ирц авах хугацаа</span><strong>{Number(invitation.rsvp.closesAt.slice(5, 7))} сарын {Number(invitation.rsvp.closesAt.slice(8, 10))} · {invitation.rsvp.closesAt.slice(11, 16)} хүртэл</strong></div></div><Image className="rsvp-sock" src="/images/festive-sock.webp" alt="" width={700} height={1025} sizes="160px" /></div>
+            <div className="attendance-copy" data-reveal><p className="eyebrow">04 / Уулзах мөч ойртсоор</p><h2 id="attendance-title">Таны орон зай<br /><em>энд бий.</em></h2><p>Өдөр, байршлаа сонгож,<br />ажилтны мэдээллээрээ бүртгүүлээрэй.</p><div className="deadline-badge"><Icon name="calendar" /><div><span>Ирц авах хугацаа</span><strong>{Number(invitation.rsvp.closesAt.slice(5, 7))} сарын {Number(invitation.rsvp.closesAt.slice(8, 10))} · {invitation.rsvp.closesAt.slice(11, 16)} хүртэл</strong></div></div><Image className="rsvp-sock" src="/images/festive-sock.webp" alt="" loading="eager" width={700} height={1025} sizes="160px" /></div>
             <div className="rsvp-panel" data-reveal><div className="rsvp-panel-heading"><span>Ажилтны бүртгэл</span><Icon name="spark" /></div><RsvpForm sessions={invitation.sessions} closesAt={invitation.rsvp.closesAt} /></div>
           </div>
         </section>

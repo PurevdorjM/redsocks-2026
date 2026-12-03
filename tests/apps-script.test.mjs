@@ -32,7 +32,6 @@ function makeSheet(headers, rows) {
 const NOW = Date.parse("2026-12-10T12:00:00+08:00");
 const U1 = "74037bb4-48aa-428b-869d-7607112c98b2";
 const U2 = "5b0e6a64-0e5c-4c3b-9a57-0f7a9d5d3b11";
-const U3 = "c2f1a0d4-7d52-4a5b-8f2e-1a2b3c4d5e6f";
 
 function fixture({ open = true, closes = "2026-12-24T16:00:00+08:00", employees } = {}) {
   const { rsProcess, RS_HEADERS } = load();

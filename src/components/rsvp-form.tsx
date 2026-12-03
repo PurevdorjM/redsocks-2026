@@ -86,7 +86,7 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
     <form className="rsvp-form" action="/api/rsvp" method="post" onSubmit={submit} noValidate aria-busy={status === "sending"}>
       <p ref={feedback} tabIndex={-1} className={`form-feedback feedback-${status}`} role="status">{message}</p>
       {(status === "unavailable" || status === "closed") && <button className="text-link connection-retry" type="button" onClick={() => { setStatus("loading"); setMessage("Бүртгэлийн төлөвийг шалгаж байна…"); setStatusCheck(value => value + 1); }}>Төлөв дахин шалгах</button>}
-      <p className="rsvp-deadline">Бүртгэл хаах: {new Intl.DateTimeFormat("mn-MN", { timeZone: "Asia/Ulaanbaatar", dateStyle: "medium", timeStyle: "short" }).format(new Date(closesAt))}</p>
+      <p className="rsvp-deadline">Бүртгэл хаах: {`${closesAt.slice(0, 4)} оны ${Number(closesAt.slice(5, 7))}-р сарын ${Number(closesAt.slice(8, 10))} ${closesAt.slice(11, 16)}`}</p>
       <fieldset disabled={locked}>
         <legend className="sr-only">Ажилтны бүртгэл</legend>
         <label htmlFor="rsvp-session">Өдөр, байршил</label>
