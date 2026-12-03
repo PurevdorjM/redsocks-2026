@@ -204,3 +204,26 @@ em { font-weight: 400; }
 @keyframes journey-in { from { opacity: 0; transform: translateY(10px); } }
 @media (max-width: 700px) { .journey-control { left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); } .journey-toggle { padding: 12px 15px; } .journey-toggle > span { font-size: 10px; } }
 @media print { .journey-control, .sock-companion { display: none; } }
+
+/* RSVP form: clear errors, hints, counters and valid states */
+.rsvp-form .label-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+.rsvp-form .label-row label { margin-right: 0; }
+.rsvp-form .field-counter { font-size: 11px; margin: 0 2px 9px 0; color: #7a685f; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rsvp-form .field-counter.is-valid { color: #2f6b45; font-weight: 600; }
+.rsvp-form .field-hint { font-size: 12px; line-height: 1.6; color: #7a685f; margin: 8px 0 0; }
+.rsvp-form .field-hint-warn { color: #8a5a12; }
+.rsvp-form .field-error { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; font-weight: 500; color: #9a2236; margin: 8px 0 0; }
+.rsvp-form .field-icon { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: #9a2236; color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
+.rsvp-form [aria-invalid=true] { border: 2px solid #b4545a !important; background: #fbeeee !important; }
+.rsvp-form input.is-valid, .rsvp-form select.is-valid { border-color: #5f9a73; }
+.rsvp-form .error-summary { margin: 16px 0 0; padding: 12px 14px; border: 1px solid #d9a3a8; border-left: 4px solid #9a2236; border-radius: 6px; background: #fbeeee; color: #6b1f2b; font-size: 13px; line-height: 1.6; }
+.rsvp-form .error-summary p { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 6px; font-weight: 600; }
+.rsvp-form .error-summary ul { margin: 0; padding-left: 24px; }
+.rsvp-form .error-summary a { color: #6b1f2b; font-weight: 600; text-decoration: underline; }
+.rsvp-form .form-feedback { font-size: 13px; color: #6d5238; }
+.rsvp-form .form-feedback.tone-error { background: #fbeeee; color: #7d1c2d; border-color: #d9a3a8; }
+.rsvp-form .form-feedback.tone-warning { background: #fdf3dc; color: #6e4a0c; border-color: #e3c47a; }
+.rsvp-form .feedback-saved { background: #e9f0e6; color: #2f5a3b; }
+.rsvp-form .rsvp-form .text-link { margin-top: 8px; }
+.privacy-copy, .rsvp-deadline, .rsvp-receipt { font-size: 12px; color: #7a685f; }
+.rsvp-form input:focus-visible, .rsvp-form select:focus-visible { outline: 2px solid #7a5a2c; outline-offset: 2px; }

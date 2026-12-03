@@ -5,15 +5,54 @@ export const EMPLOYEE_CLIENT_TIMEOUT_MS = 60000;
 export type EmployeeField = "employeeId" | "registerNumber" | "sessionId" | "submissionId";
 export type EmployeeReply = { ok: boolean; code: string; message: string; submissionId?: string; errors?: Partial<Record<EmployeeField, string>> };
 
+export type FormValues = { sessionId: string; registerLetters: string; registerDigits: string; employeeId: string };
+export type FormField = keyof FormValues;
+export type FormIssues = Partial<Record<FormField, string>>;
+
+const LATIN = /[A-Za-z]/;
+const countMessage = (needed: number, length: number) =>
+  length < needed ? `${needed} цифр байх ёстой (одоо ${length}, ${needed - length} дутуу).` : `${needed} цифр байх ёстой (одоо ${length}, ${length - needed} илүү).`;
+
+export function registerLettersIssue(letters: string): string | undefined {
+  if (!letters) return "Регистрийн эхний 2 үсгийг оруулна уу.";
+  if (LATIN.test(letters)) return "Латин үсэг байна. Кирилл гарнаар бичнэ үү (жишээ нь: У, Б, Ө).";
+  if (!/^[А-ЯӨҮ]+$/.test(letters)) return "Зөвхөн кирилл үсэг оруулна уу.";
+  if (letters.length !== 2) return `2 үсэг байх ёстой (одоо ${letters.length}).`;
+}
+export function registerDigitsIssue(digits: string): string | undefined {
+  if (!digits) return "Регистрийн 8 цифрийг оруулна уу.";
+  if (!/^[0-9]+$/.test(digits)) return "Зөвхөн цифр оруулна уу.";
+  if (digits.length !== 8) return countMessage(8, digits.length);
+}
+export function employeeIdIssue(id: string): string | undefined {
+  if (!id) return "Ажилтны ID-г оруулна уу.";
+  if (!/^[0-9]+$/.test(id)) return "Зөвхөн цифр оруулна уу.";
+  if (id.length !== 6) return countMessage(6, id.length);
+}
+
+/** Per-field issues for live form feedback. Never echoes the entered values. */
+export function fieldIssues(values: FormValues, sessions: readonly { id: string }[]): FormIssues {
+  const issues: FormIssues = {};
+  if (!sessions.some(s => s.id === values.sessionId)) issues.sessionId = "Өдөр, байршлаа сонгоно уу.";
+  const letters = registerLettersIssue(values.registerLetters.trim().toUpperCase());
+  const digits = registerDigitsIssue(values.registerDigits.trim());
+  if (letters) issues.registerLetters = letters;
+  if (digits) issues.registerDigits = digits;
+  const id = employeeIdIssue(values.employeeId.trim());
+  if (id) issues.employeeId = id;
+  return issues;
+}
+
 export function validateEmployeeRsvp(input: unknown, sessions: readonly { id: string }[]):
   { ok: true; value: EmployeeRsvp } | { ok: false; errors: Partial<Record<EmployeeField, string>> } {
   const data = input && typeof input === "object" && !Array.isArray(input) ? input as Record<string, unknown> : {};
   const text = (v: unknown) => typeof v === "string" ? v.trim().normalize("NFC") : "";
   const value = { submissionId: text(data.submissionId), employeeId: text(data.employeeId), registerNumber: text(data.registerNumber).toUpperCase(), sessionId: text(data.sessionId) };
   const errors: Partial<Record<EmployeeField, string>> = {};
-  if (!/^[0-9]{6}$/.test(value.employeeId)) errors.employeeId = "Ажилтны ID-г 6 цифрээр оруулна уу.";
-  if (!/^[А-ЯӨҮ]{2}[0-9]{8}$/.test(value.registerNumber)) errors.registerNumber = "Регистрийн 2 кирилл үсэг, 8 цифрийг бүрэн оруулна уу.";
-  if (!sessions.some(s => s.id === value.sessionId)) errors.sessionId = "Өдөр, байршлаа сонгоно уу.";
+  const issues = fieldIssues({ sessionId: value.sessionId, registerLetters: value.registerNumber.slice(0, 2), registerDigits: value.registerNumber.slice(2), employeeId: value.employeeId }, sessions);
+  if (issues.employeeId) errors.employeeId = issues.employeeId;
+  if (issues.registerLetters || issues.registerDigits) errors.registerNumber = issues.registerLetters ?? issues.registerDigits;
+  if (issues.sessionId) errors.sessionId = issues.sessionId;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.submissionId)) errors.submissionId = "Хуудсыг дахин нээгээд оролдоно уу.";
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value };
 }

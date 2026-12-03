@@ -91,6 +91,46 @@ test("invalid form shows field errors and sends nothing", async ({ page }) => {
   expect(posted).toEqual([]);
 });
 
+test("errors are specific, appear after blur and clear live", async ({ page }) => {
+  const posted = await mockRsvp(page);
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Бүртгүүлэх" })).toBeEnabled();
+  const id = page.getByLabel("Ажилтны ID (6 цифр)");
+  await id.fill("12a3");
+  await expect(page.locator("#employee-error")).toHaveCount(0);
+  await id.blur();
+  await expect(id).toHaveValue("123");
+  await expect(page.locator("#employee-error")).toContainText("6 цифр байх ёстой (одоо 3, 3 дутуу)");
+  await id.fill("000123");
+  await expect(page.locator("#employee-error")).toHaveCount(0);
+  await page.getByLabel("Эхний 2 кирилл үсэг").fill("ab");
+  await expect(page.getByLabel("Эхний 2 кирилл үсэг")).toHaveValue("");
+  await expect(page.getByText("Латин үсэг орсонгүй")).toBeVisible();
+  await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
+  await expect(page.locator(".error-summary li")).toHaveCount(3);
+  expect(posted).toEqual([]);
+});
+
+test("mismatch marks the register fields and keeps focus on them", async ({ page }) => {
+  await mockRsvp(page, { post: () => ({ status: 400, json: { ok: false, code: "mismatch", message: "Регистрийн дугаар эсвэл ажилтны ID тохирохгүй байна. Мэдээллээ шалгана уу." } }) });
+  await page.goto("/");
+  await fill(page);
+  await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
+  await expect(page.locator("#register-error")).toContainText("таарсангүй");
+  await expect(page.getByLabel("Ажилтны ID (6 цифр)")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByLabel("Эхний 2 кирилл үсэг")).toBeFocused();
+  await page.getByLabel("Ажилтны ID (6 цифр)").fill("000124");
+  await expect(page.locator("#register-error")).toHaveCount(0);
+});
+
+test("rate limit disables the button with a countdown", async ({ page }) => {
+  await mockRsvp(page, { post: () => ({ status: 429, json: { ok: false, code: "rate_limited", message: "Олон удаа оролдсон байна. Нэг минутын дараа дахин оролдоно уу." } }) });
+  await page.goto("/");
+  await fill(page);
+  await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
+  await expect(page.getByRole("button", { name: /Дахин оролдох: \d+ сек/ })).toBeDisabled();
+});
+
 test("successful registration sends a UUID, shows the receipt and clears sensitive fields", async ({ page }) => {
   const posted = await mockRsvp(page);
   await page.goto("/");
