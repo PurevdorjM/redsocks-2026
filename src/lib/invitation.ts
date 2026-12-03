@@ -13,7 +13,7 @@ export const invitation: {
   greeting: "Эрхэм хүндэт хамт олон та бүхнийг Red Socks шинэ жилийн баярт хүрэлцэн ирэхийг урьж байна.",
   dressCode: "Ёслолын хувцас",
   timeZone: "Asia/Ulaanbaatar",
-  media: { introVideoSrc: null, musicSrc: "/media/winter-lights.mp3" },
+  media: { introVideoSrc: null, musicSrc: "/media/suld-modnii-duu.mp3" },
   rsvp: { closesAt: "2026-12-24T16:00:00+08:00" },
   programme: [],
   sessions: [

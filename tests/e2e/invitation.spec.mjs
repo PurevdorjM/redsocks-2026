@@ -158,3 +158,68 @@ test("site mode: robots meta, robots.txt and footer label agree", async ({ page,
   const txt = await (await request.get("/robots.txt")).text();
   expect(txt.includes("Disallow: /\n") || txt.trimEnd().endsWith("Disallow: /")).toBe(!isPublic);
 });
+
+test.describe("automatic tour", () => {
+  test("starts after the invitation opens, pauses on touch and stops at the RSVP form", async ({ page }) => {
+    test.setTimeout(150000);
+    await mockRsvp(page);
+    await page.goto("/");
+    await expect(page.getByRole("button", { name: "Авто гүйлгэх" })).toHaveCount(0);
+    await page.getByRole("link", { name: "Урилга үзэх" }).click();
+    const toggle = page.locator(".journey-toggle");
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true", { timeout: 5000 });
+    const before = await page.evaluate(() => scrollY);
+    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 5000 }).toBeGreaterThan(before + 20);
+    await expect(page.locator(".journey-where")).toContainText("/5");
+    // The guest takes over: the tour holds still.
+    await page.mouse.move(100, 300);
+    await page.mouse.wheel(0, -200);
+    await page.waitForTimeout(400);
+    const held = await page.evaluate(() => scrollY);
+    await page.waitForTimeout(800);
+    expect(Math.abs((await page.evaluate(() => scrollY)) - held)).toBeLessThanOrEqual(3);
+    // Reaches the form and stops there.
+    await expect(toggle).toHaveAttribute("aria-pressed", "false", { timeout: 90000 });
+    const top = await page.locator("#rsvp").evaluate(element => element.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(400);
+  });
+
+  test("manual pause button stops the tour", async ({ page }) => {
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.getByRole("link", { name: "Урилга үзэх" }).click();
+    const toggle = page.locator(".journey-toggle");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true", { timeout: 5000 });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    const y = await page.evaluate(() => scrollY);
+    await page.waitForTimeout(800);
+    expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThanOrEqual(2);
+  });
+
+  test("reduced motion shows no tour button and no moving sock", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+    await expect(page.locator("#invitation")).toBeFocused();
+    await expect(page.locator(".journey-toggle")).toHaveCount(0);
+    await expect(page.locator(".sock-companion")).toHaveCount(0);
+  });
+
+  test("sock companion appears once the invitation is open", async ({ page }) => {
+    await mockRsvp(page);
+    await page.goto("/");
+    await expect(page.locator(".sock-companion")).toHaveCount(0);
+    await page.getByRole("link", { name: "Урилга үзэх" }).click();
+    await expect(page.locator(".sock-companion")).toBeVisible();
+  });
+
+  test("the opening button plays the new soundtrack", async ({ page }) => {
+    await mockRsvp(page);
+    await page.goto("/");
+    await expect(page.locator("audio")).toHaveAttribute("src", "/media/suld-modnii-duu.mp3");
+  });
+});

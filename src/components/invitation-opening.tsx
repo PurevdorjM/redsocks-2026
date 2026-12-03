@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icon";
+import { INVITATION_OPEN_EVENT } from "@/lib/journey";
 
 export function InvitationOpening({ media }: { media: { introVideoSrc: string | null; musicSrc: string | null } }) {
   const [state, setState] = useState<"closed" | "opening" | "opened">("closed");
@@ -13,11 +14,20 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
   const video = useRef<HTMLVideoElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const finished = useRef(false);
+  const resumeMusic = useRef(false);
 
   useEffect(() => {
     const videoElement = video.current;
     const audioElement = audio.current;
+    // Hold the music while the tab is hidden and bring it back when the guest returns.
+    const onVisibility = () => {
+      if (!audioElement) return;
+      if (document.hidden) { resumeMusic.current = !audioElement.paused; audioElement.pause(); }
+      else if (resumeMusic.current) { resumeMusic.current = false; void audioElement.play().catch(() => {}); }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
       if (timer.current) clearTimeout(timer.current);
       videoElement?.pause(); audioElement?.pause();
     };
@@ -30,6 +40,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
     const target = document.getElementById("invitation");
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ behavior: "instant" });
+    window.dispatchEvent(new Event(INVITATION_OPEN_EVENT));
   }
 
   function openGift() {

@@ -6,16 +6,20 @@ import { RsvpForm } from "@/components/rsvp-form";
 import { PageEffects } from "@/components/page-effects";
 import { ShareInvitation } from "@/components/share-invitation";
 import { Icon } from "@/components/icon";
+import { AutoJourney } from "@/components/auto-journey";
+import { SockCompanion } from "@/components/sock-companion";
 import { isPreview } from "@/lib/site-mode";
 
 export default function Home() {
   return (
     <>
       <PageEffects />
+      <SockCompanion />
+      <AutoJourney />
       <a className="skip-link" href="#invitation">Үндсэн мэдээлэл рүү очих</a>
       <InvitationOpening media={invitation.media} />
       <main id="invitation" tabIndex={-1}>
-        <section className="welcome-section section">
+        <section className="welcome-section section" id="welcome">
           <div className="welcome-copy" data-reveal>
             <p className="eyebrow"><Icon name="spark" /> {invitation.title}</p>
             <h2>Эрхэм хамт олон,<br /><em>та урилгатай.</em></h2>
@@ -48,7 +52,7 @@ export default function Home() {
           <p className="timezone-note"><span /> Бүх цаг Улаанбаатарын цагаар · UTC+08:00</p>
         </section>
 
-        <section className="dress-section" aria-labelledby="dress-title" data-motion-surface>
+        <section className="dress-section" id="dress" aria-labelledby="dress-title" data-motion-surface>
           <div className="dress-orbit" aria-hidden="true" />
           <div className="section dress-layout">
             <div data-reveal><p className="eyebrow">02 / Үдшийн өнгө төрх</p><h2 id="dress-title">Гялалзах<br /><em>шалтгаан бий.</em></h2><p className="dress-description">Баярын үдшээ өөрийн өнгө төрхөөр чимээрэй.</p></div>
@@ -56,7 +60,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section programme-section" aria-labelledby="programme-title">
+        <section className="section programme-section" id="programme" aria-labelledby="programme-title">
           <div className="programme-heading" data-reveal><p className="eyebrow">03 / Үдшийн хөтөлбөр</p><h2 id="programme-title">Дурсамж болох<br /><em>мөч бүр.</em></h2></div>
           {invitation.programme.length > 0 ? <ol className="programme-list">{invitation.programme.map(item => <li key={item.time + item.title} data-reveal><span>{item.time}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol> : <div className="programme-pending" data-reveal><Icon name="spark" /><p>Үдшийн хөтөлбөрийг<br /><strong>удахгүй танилцуулна.</strong></p><span>Сайхан мөчүүд биднийг хүлээж байна.</span></div>}
         </section>

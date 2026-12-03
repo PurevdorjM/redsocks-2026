@@ -39,8 +39,8 @@ for (const event of invitation.sessions) {
   assert.equal(unfolded.includes("Түр байршил"), event.mapStatus === "provisional");
 }
 assert.equal((await fetch(`${base}/api/calendar/not-a-session`)).status, 404);
-for (const file of ["/media/winter-lights.mp3", "/images/brand-white.webp", "/images/festive-sock.webp", "/images/winter-truck.webp", "/icon.svg", "/font-licenses.txt", "/_next/image?url=%2Fimages%2Ffestive-sock.webp&w=640&q=75"]) assert.equal((await fetch(base + file)).status, 200, file);
-const ranged = await fetch(`${base}/media/winter-lights.mp3`, { headers: { Range: "bytes=0-127" } });
+for (const file of ["/media/suld-modnii-duu.mp3", "/images/brand-white.webp", "/images/festive-sock.webp", "/images/winter-truck.webp", "/icon.svg", "/font-licenses.txt", "/_next/image?url=%2Fimages%2Ffestive-sock.webp&w=640&q=75"]) assert.equal((await fetch(base + file)).status, 200, file);
+const ranged = await fetch(`${base}/media/suld-modnii-duu.mp3`, { headers: { Range: "bytes=0-127" } });
 assert.equal(ranged.status, 206);
 assert.equal((await ranged.arrayBuffer()).byteLength, 128);
 
