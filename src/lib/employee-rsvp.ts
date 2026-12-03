@@ -1,4 +1,5 @@
 export type EmployeeRsvp = { submissionId: string; employeeId: string; registerNumber: string; sessionId: string };
+export type RsvpSession = { id: string; startsAt: string; location: string; venue: string | null };
 export const EMPLOYEE_SERVICE_TIMEOUT_MS = 45000;
 export const EMPLOYEE_CLIENT_TIMEOUT_MS = 60000;
 export type EmployeeField = "employeeId" | "registerNumber" | "sessionId" | "submissionId";

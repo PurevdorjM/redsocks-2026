@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { validateEmployeeRsvp, EMPLOYEE_CLIENT_TIMEOUT_MS } from "@/lib/employee-rsvp";
-import type { EmployeeRsvp, EmployeeField } from "@/lib/employee-rsvp";
-import type { RsvpSession } from "@/lib/rsvp";
+import type { EmployeeRsvp, EmployeeField, RsvpSession } from "@/lib/employee-rsvp";
 
 type Status = "loading" | "unavailable" | "ready" | "sending" | "uncertain" | "saved" | "duplicate" | "closed";
 

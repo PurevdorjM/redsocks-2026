@@ -17,7 +17,6 @@
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/manrope": "^5.3.0",
-    "google-auth-library": "^11.3.4",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
