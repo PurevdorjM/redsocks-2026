@@ -1,16 +1,15 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import { InvitationOpening } from "@/components/invitation-opening";
 import { invitation } from "@/lib/invitation";
 import { EventCountdown } from "@/components/event-countdown";
 import { RsvpForm } from "@/components/rsvp-form";
 import { PageEffects } from "@/components/page-effects";
-import { ShareInvitation } from "@/components/share-invitation";
+import { SiteFooter } from "@/components/site-footer";
 import { Icon } from "@/components/icon";
 import { AutoJourney } from "@/components/auto-journey";
 import { SockCompanion } from "@/components/sock-companion";
 import { NarrationScene } from "@/components/narration-scene";
 import { narratedWelcome } from "@/components/narrated-words";
-import { isPreview } from "@/lib/site-mode";
 
 export default function Home() {
   const text = narratedWelcome();
@@ -76,12 +75,8 @@ export default function Home() {
             <div className="rsvp-panel" data-reveal><div className="rsvp-panel-heading"><span>Баярын бүртгэл</span><Icon name="spark" /></div><RsvpForm sessions={invitation.sessions} closesAt={invitation.rsvp.closesAt} /></div>
           </div>
         </section>
-        <footer className="footer section">
-          <a href="#home" aria-label="Нүүр рүү буцах"><Image src="/images/red-socks-logo.webp" alt="Red Socks" width={240} height={135} sizes="190px" /></a>
-          <div><p className="footer-title">Амжилт дүүрэн оноо үдэж,<br /><em>шинэ оноо инээд хөөрөөр угтъя!</em></p><ShareInvitation /></div>
-          <div className="footer-meta"><span>2026 — 2027</span><p>Ухаа худаг · Цагаан хад</p>{isPreview && <p className="preview-note">Туршилтын хувилбар</p>}</div>
-        </footer>
       </main>
+      <SiteFooter />
     </>
   );
 }
