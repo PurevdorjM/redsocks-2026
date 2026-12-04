@@ -231,7 +231,7 @@ test.describe("automatic tour", () => {
   });
 
   test("starts after the invitation opens, pauses on touch and stops at the RSVP form", async ({ page }) => {
-    test.setTimeout(150000);
+    test.setTimeout(240000);
     await mockRsvp(page);
     await page.goto("/");
     await expect(page.getByRole("button", { name: "Автоматаар үзэх" })).toHaveCount(0);
@@ -241,7 +241,7 @@ test.describe("automatic tour", () => {
     await expect(toggle).toHaveAttribute("aria-pressed", "true", { timeout: 5000 });
     const before = await page.evaluate(() => scrollY);
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 5000 }).toBeGreaterThan(before + 20);
-    await expect(page.locator(".journey-where")).toContainText("/5");
+    await expect(page.locator(".journey-where")).toContainText("/6");
     // The guest takes over: the tour holds still.
     await page.mouse.move(100, 300);
     await page.mouse.wheel(0, -200);
@@ -250,7 +250,7 @@ test.describe("automatic tour", () => {
     await page.waitForTimeout(800);
     expect(Math.abs((await page.evaluate(() => scrollY)) - held)).toBeLessThanOrEqual(3);
     // Reaches the form and stops there.
-    await expect(toggle).toHaveAttribute("aria-pressed", "false", { timeout: 90000 });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false", { timeout: 180000 });
     const top = await page.locator("#rsvp").evaluate(element => element.getBoundingClientRect().top);
     expect(top).toBeGreaterThanOrEqual(0);
     expect(top).toBeLessThan(400);
@@ -364,3 +364,16 @@ test("the dev sync page does not exist in production", async ({ request }) => {
   const response = await request.get("/dev/narration-sync");
   expect(response.status()).toBe(404);
 });
+
+test("safety guidelines sit between the programme and the RSVP, and the footer links to them", async ({ page }) => {
+  await mockRsvp(page);
+  await page.goto("/");
+  const section = page.locator("#safety");
+  await expect(section.getByRole("heading", { level: 2 })).toContainText("Баярыг аюулгүй");
+  await expect(section.getByRole("heading", { level: 3 })).toHaveCount(8);
+  const order = await page.evaluate(() => ["programme", "safety", "rsvp"].map(id => document.getElementById(id).getBoundingClientRect().top + scrollY));
+  expect(order[0]).toBeLessThan(order[1]);
+  expect(order[1]).toBeLessThan(order[2]);
+  await expect(page.locator('footer a[href="#safety"]')).toHaveCount(1);
+});
+

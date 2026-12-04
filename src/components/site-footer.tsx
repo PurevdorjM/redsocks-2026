@@ -15,6 +15,7 @@ const quickLinks = [
   { href: "#location", label: "Байршил" },
   { href: "#dress", label: "Хувцаслалт" },
   ...(invitation.programme.length > 0 ? [{ href: "#programme", label: "Хөтөлбөр" }] : []),
+  { href: "#safety", label: "Дэг журам" },
   { href: "#rsvp", label: "Бүртгэл" },
 ];
 

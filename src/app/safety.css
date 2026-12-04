@@ -1,0 +1,42 @@
+/* Safety and conduct section: light paper cards under a ribbon, between the programme and the wish sock.
+   Additive to globals.css. Decoration is aria-hidden and honours prefers-reduced-motion. */
+
+.safety-section { position: relative; overflow: clip; background: linear-gradient(180deg, var(--sand-50), var(--cream) 40%, var(--cream)); border-top: 1px solid #bba18c30; }
+.safety-section::before { content: ""; position: absolute; inset: 0 0 auto; height: 16px; z-index: 2; background: url("/images/deco/ribbon.webp") center / auto 100% repeat-x; opacity: .9; pointer-events: none; }
+.safety-section > .section { position: relative; z-index: 1; padding-block: 104px; }
+.safety-section .section-heading { align-items: end; }
+.safety-section .section-heading em { color: var(--red-600); }
+.safety-section .section-description { max-width: 440px; line-height: 1.9; }
+.safety-deco { position: absolute; right: clamp(12px, 4vw, 64px); top: 34px; width: clamp(40px, 4.6vw, 64px); height: auto; max-width: none; pointer-events: none; animation: ornament-float 7s ease-in-out infinite; filter: drop-shadow(0 8px 10px #19040a50); }
+
+.safety-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.safety-card { position: relative; display: grid; grid-template-columns: 48px 1fr; column-gap: 18px; align-content: start; padding: 28px 28px 26px; border-radius: 20px; background: var(--paper); border: 1px solid #a8876c30; box-shadow: 0 20px 44px -28px #5f1a2870; }
+.safety-icon { grid-row: 1 / span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--ivory-100), var(--blush-50)); border: 1px solid #b58d5040; color: var(--wine-700); }
+.safety-card h3 { margin: 4px 0 0; font: 400 clamp(22px, 2.2vw, 27px)/1.15 var(--serif); color: var(--wine-800); }
+.safety-card ul { grid-column: 2; list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.safety-card ul li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.8; color: var(--ink-soft); }
+.safety-card ul li::before { content: ""; position: absolute; left: 0; top: .8em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-600); }
+
+/* the two rules that matter most: wine and gold trim */
+.safety-card[data-emphasis="true"] { background: linear-gradient(145deg, var(--wine-700), var(--wine-900)); border-color: #e4bd8355; box-shadow: 0 30px 60px -28px #3d101d90, inset 0 0 0 5px #3d101d, inset 0 0 0 6px #e4bd8340; }
+.safety-card[data-emphasis="true"] .safety-icon { background: linear-gradient(135deg, var(--gold-400), var(--gold-600)); border-color: transparent; color: var(--wine-900); }
+.safety-card[data-emphasis="true"] h3 { color: var(--gold-200); }
+.safety-card[data-emphasis="true"] ul li { color: #ecd9db; }
+.safety-card[data-emphasis="true"] ul li::before { background: var(--gold-400); }
+
+.safety-closing { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 52px 0 0; text-align: center; font: italic 400 clamp(24px, 3vw, 34px)/1.25 var(--serif); color: var(--red-600); }
+.safety-closing svg { flex: none; color: var(--gold-700); }
+
+@media (max-width: 900px) {
+  .safety-section .section-description { max-width: none; }
+}
+@media (max-width: 700px) {
+  .safety-section > .section { padding-block: 72px; }
+  .safety-grid { grid-template-columns: 1fr; gap: 16px; }
+  .safety-card { padding: 22px 20px; column-gap: 14px; grid-template-columns: 42px 1fr; }
+  .safety-icon { width: 42px; height: 42px; }
+  .safety-deco { display: none; }
+  .safety-closing { margin-top: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .safety-deco { animation: none; } }
+@media (forced-colors: active) { .safety-card { border: 1px solid CanvasText; } }

@@ -26,6 +26,14 @@ const paths = {
   truck: <><path d="M2 7h11v9H2ZM13 10h4l3 3v3h-7" /><circle cx="6.5" cy="18" r="1.8" /><circle cx="16.5" cy="18" r="1.8" /></>,
   tree: <path d="M12 3 6 11h3l-4 6h5v4h4v-4h5l-4-6h3L12 3Z" />,
   copy: <><rect x="8" y="8" width="13" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></>,
+  mic: <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" />,
+  shield: <path d="M12 3 5 6v5.5c0 4.4 2.9 8 7 9.5 4.1-1.5 7-5.1 7-9.5V6l-7-3ZM9 12l2.2 2.2L15.5 10" />,
+  glass: <path d="M6 3h12l-1.2 8a4.8 4.8 0 0 1-9.6 0L6 3ZM12 15.8V21M8.5 21h7M6.4 8h11.2" />,
+  soap: <path d="M12 3c2.6 3.2 5 5.7 5 9a5 5 0 0 1-10 0c0-3.3 2.4-5.8 5-9ZM9.8 13.5a2.4 2.4 0 0 0 1.7 2" />,
+  car: <><path d="M4 16v-4l2-5h12l2 5v4ZM4 12h16" /><circle cx="7.5" cy="16.5" r="1.7" /><circle cx="16.5" cy="16.5" r="1.7" /></>,
+  tent: <path d="M12 4 2.5 20h19L12 4ZM12 11l-3.2 9M12 11l3.2 9" />,
+  recycle: <path d="M7 4h10l3 5-3 5M17 20H7l-3-5 3-5M9 7 7 4l3-2M15 17l2 3-3 2" />,
+  heart: <path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20Z" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 } satisfies Record<string, ReactNode>;
 

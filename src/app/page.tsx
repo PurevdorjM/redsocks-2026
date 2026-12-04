@@ -12,6 +12,7 @@ import { NarrationScene } from "@/components/narration-scene";
 import { narratedWelcome } from "@/components/narrated-words";
 import { WishSock } from "@/components/wish-sock";
 import { Marquee } from "@/components/marquee";
+import { SafetyGuidelines } from "@/components/safety-guidelines";
 import { VenueMap } from "@/components/venue-map";
 
 export default function Home() {
@@ -90,11 +91,13 @@ export default function Home() {
         </section>
         </div>
 
+        <SafetyGuidelines />
+
         <WishSock />
 
         <section className="attendance-section" id="rsvp" aria-labelledby="attendance-title">
           <div className="section attendance-layout">
-            <div className="attendance-copy" data-reveal><p className="eyebrow">05 / Уулзах мөч ойртсоор</p><h2 id="attendance-title">Баяртаа ирээрэй,<br /><em>таныг хүлээж байна!</em></h2><p>Оролцох өдөр, байршлаа сонгоод<br />регистрийн дугаар, ажилтны ID-гаа оруулж бүртгүүлээрэй.</p><div className="deadline-badge"><Icon name="calendar" /><div><span>Бүртгэлийн эцсийн хугацаа</span><strong>{Number(invitation.rsvp.closesAt.slice(5, 7))} дугаар сарын {Number(invitation.rsvp.closesAt.slice(8, 10))} · {invitation.rsvp.closesAt.slice(11, 16)} хүртэл</strong></div></div><Image className="rsvp-sock" src="/images/festive-sock.webp" alt="" loading="eager" width={700} height={1025} sizes="160px" /></div>
+            <div className="attendance-copy" data-reveal><p className="eyebrow">06 / Уулзах мөч ойртсоор</p><h2 id="attendance-title">Баяртаа ирээрэй,<br /><em>таныг хүлээж байна!</em></h2><p>Оролцох өдөр, байршлаа сонгоод<br />регистрийн дугаар, ажилтны ID-гаа оруулж бүртгүүлээрэй.</p><div className="deadline-badge"><Icon name="calendar" /><div><span>Бүртгэлийн эцсийн хугацаа</span><strong>{Number(invitation.rsvp.closesAt.slice(5, 7))} дугаар сарын {Number(invitation.rsvp.closesAt.slice(8, 10))} · {invitation.rsvp.closesAt.slice(11, 16)} хүртэл</strong></div></div><Image className="rsvp-sock" src="/images/festive-sock.webp" alt="" loading="eager" width={700} height={1025} sizes="160px" /></div>
             <div className="rsvp-panel" data-reveal><div className="rsvp-panel-heading"><span>Баярын бүртгэл</span><Icon name="spark" /></div><RsvpForm sessions={invitation.sessions} closesAt={invitation.rsvp.closesAt} /></div>
           </div>
         </section>

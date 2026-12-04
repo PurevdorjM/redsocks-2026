@@ -9,6 +9,7 @@ export const journeySections = [
   { id: "event-details", label: "Баярын тов" },
   { id: "dress", label: "Үдшийн өнгө төрх" },
   { id: "programme", label: "Хөтөлбөр" },
+  { id: "safety", label: "Дэг журам" },
   { id: "rsvp", label: "Бүртгүүлэх" },
 ] as const;
 
