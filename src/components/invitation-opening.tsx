@@ -118,7 +118,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
           <div className="hero-art" aria-hidden="true">
             <div className="art-halo" /><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
             <span className="art-year">2027</span>
-            <Image className="hero-sock" src="/images/festive-sock.webp" alt="" width={700} height={1025} sizes="(max-width: 700px) 65vw, 420px" preload />
+            <Image className="hero-sock" src="/images/festive-sock.webp" alt="" width={700} height={1025} sizes="(max-width: 700px) 65vw, 420px" preload loading="eager" fetchPriority="high" />
             <Icon className="art-spark spark-one" name="spark" size={46} /><Icon className="art-spark spark-two" name="spark" size={74} /><Icon className="art-spark spark-three" name="spark" size={23} />
             <div className="gift-tag"><span>Танд</span><strong>ЗОРИУЛАВ</strong><Icon name="spark" /></div>
           </div>
