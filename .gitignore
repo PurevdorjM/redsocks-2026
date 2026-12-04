@@ -46,3 +46,6 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# design source files (huge, not for the repo)
+/project-docs/Red Socks/*.psd

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { playSfx } from "@/lib/sfx";
 import { useEffect, useRef } from "react";
 import { journeySections, useInvitationReady, useReducedMotion } from "@/lib/journey";
 
@@ -59,7 +60,7 @@ export function SockCompanion() {
         const next = currentSection();
         if (next !== section) {
           if (section !== -1 && next !== -1) {
-            hopper!.classList.remove("is-hop"); void hopper!.offsetWidth; hopper!.classList.add("is-hop"); sparkle(hopper!);
+            hopper!.classList.remove("is-hop"); void hopper!.offsetWidth; hopper!.classList.add("is-hop"); sparkle(hopper!); playSfx("hop");
             clearTimeout(hopTimer); hopTimer = window.setTimeout(() => hopper!.classList.remove("is-hop"), 900);
           }
           section = next;

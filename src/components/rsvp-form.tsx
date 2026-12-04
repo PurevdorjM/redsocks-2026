@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useRef, useState, ViewTransition } from "react";
 import type { ClipboardEvent, FormEvent } from "react";
 import { validateEmployeeRsvp, fieldIssues, EMPLOYEE_CLIENT_TIMEOUT_MS } from "@/lib/employee-rsvp";
+import { playSfx } from "@/lib/sfx";
 import type { EmployeeRsvp, FormField, FormValues, RsvpSession } from "@/lib/employee-rsvp";
 
 type Status = "loading" | "unavailable" | "ready" | "sending" | "uncertain" | "saved" | "duplicate" | "closed";
@@ -165,10 +166,10 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
       const response = await fetch("/api/rsvp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(requestPayload), signal: controller.signal });
       const data = await response.json();
       if (response.ok && data.ok === true && data.code === "saved" && data.submissionId === requestPayload.submissionId) {
-        setStatus("saved"); setReceipt(data.submissionId); setMessage("Бүртгэл амжилттай боллоо. Баярын үдэш уулзацгаая!");
+        setStatus("saved"); playSfx("success"); setReceipt(data.submissionId); setMessage("Бүртгэл амжилттай боллоо. Баярын үдэш уулзацгаая!");
         pending.current = null; setValues(previous => ({ ...previous, registerLetters: "", registerDigits: "", employeeId: "" })); setTouched({}); setSubmitted(false);
       } else if (data.code === "already_registered") {
-        setStatus("duplicate"); setMessage("Та өмнө нь бүртгүүлсэн байна. Баярын үдэш уулзацгаая!"); pending.current = null;
+        setStatus("duplicate"); playSfx("jingle"); setMessage("Та өмнө нь бүртгүүлсэн байна. Баярын үдэш уулзацгаая!"); pending.current = null;
         setValues(previous => ({ ...previous, registerLetters: "", registerDigits: "", employeeId: "" })); setTouched({}); setSubmitted(false);
       } else if (data.code === "uncertain" || response.status >= 500) {
         setStatus("uncertain"); setTone("warning"); setMessage("Бүртгэл хадгалагдсан эсэхийг шалгаж чадсангүй. Мэдээллээ дахин оруулах шаардлагагүй. Доорх «Бүртгэлийг дахин шалгах» товчийг дараарай.");
@@ -193,10 +194,12 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
   const canSubmit = ["ready", "uncertain"].includes(status) && cooldown === 0;
   const registerHint = !lettersError && !digitsError && !registerServerError && !mismatch;
   const registerInvalid = !!registerServerError || mismatch;
+  // Deferred copies let <ViewTransition> cross-fade the status line and pop the receipt in, without remounting the focusable element.
+  const shownStatus = useDeferredValue(status), shownTone = useDeferredValue(tone), shownMessage = useDeferredValue(message), shownReceipt = useDeferredValue(receipt);
 
   return (
     <form className="rsvp-form" action="/api/rsvp" method="post" onSubmit={submit} noValidate aria-busy={status === "sending"}>
-      <p ref={feedback} tabIndex={-1} className={`form-feedback feedback-${status} tone-${tone}`} role="status">{message}</p>
+      <ViewTransition default="rsvp-swap"><p ref={feedback} tabIndex={-1} className={`form-feedback feedback-${shownStatus} tone-${shownTone}`} role="status">{shownMessage}</p></ViewTransition>
       {(status === "unavailable" || status === "closed") && <button className="text-link connection-retry" type="button" onClick={() => { setStatus("loading"); setTone("info"); setMessage("Бүртгэлийн төлөвийг шалгаж байна…"); setStatusCheck(value => value + 1); }}>Төлөв дахин шалгах</button>}
       <p className="rsvp-deadline">Бүртгэлийн эцсийн хугацаа: {`${closesAt.slice(0, 4)} оны ${Number(closesAt.slice(5, 7))} дугаар сарын ${Number(closesAt.slice(8, 10))}-ний ${closesAt.slice(11, 16)}`}</p>
       {summaryFields.length > 0 && (
@@ -215,24 +218,25 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
         {sessionError && <FieldError id="session-error">{sessionError}</FieldError>}
         <fieldset>
           <legend>Регистрийн дугаар</legend>
-          <div className="form-fields">
-            <div>
-              <div className="label-row"><label htmlFor="rsvp-letters">Эхний 2 кирилл үсэг</label><Counter length={values.registerLetters.length} max={2} valid={isValid("registerLetters")} /></div>
-              <input id="rsvp-letters" ref={element => { fieldRefs.current.registerLetters = element; }} autoComplete="off" autoCapitalize="characters" spellCheck={false} required value={values.registerLetters} onChange={event => update("registerLetters", event.target.value)} onBlur={() => touch("registerLetters")} onPaste={paste} aria-invalid={!!lettersError || registerInvalid} aria-describedby={registerDescribedBy(lettersError, "letters-error")} className={isValid("registerLetters") ? "is-valid" : undefined} />
-              {letterNotice && !lettersError && <p className="field-hint field-hint-warn" role="status">Кирилл гарын тохиргоогоор бичээрэй. Кириллээс бусад тэмдэгтийг оруулаагүй.</p>}
-              {lettersError && <FieldError id="letters-error">{lettersError}</FieldError>}
-            </div>
-            <div>
-              <div className="label-row"><label htmlFor="rsvp-digits">Дараагийн 8 цифр</label><Counter length={values.registerDigits.length} max={8} valid={isValid("registerDigits")} /></div>
-              <input id="rsvp-digits" ref={element => { fieldRefs.current.registerDigits = element; }} inputMode="numeric" autoComplete="off" required value={values.registerDigits} onChange={event => update("registerDigits", event.target.value)} onBlur={() => touch("registerDigits")} onPaste={paste} aria-invalid={!!digitsError || registerInvalid} aria-describedby={registerDescribedBy(digitsError, "digits-error")} className={isValid("registerDigits") ? "is-valid" : undefined} />
-              {digitsError && <FieldError id="digits-error">{digitsError}</FieldError>}
-            </div>
+          <div className={`field-shell reg-group${registerInvalid || lettersError || digitsError ? " is-invalid" : isValid("registerLetters") && isValid("registerDigits") ? " is-valid" : ""}`}>
+            <label className="sr-only" htmlFor="rsvp-letters">Эхний 2 кирилл үсэг</label>
+            <input className="reg-letters" id="rsvp-letters" ref={element => { fieldRefs.current.registerLetters = element; }} placeholder="АБ" autoComplete="off" autoCapitalize="characters" spellCheck={false} required value={values.registerLetters} onChange={event => update("registerLetters", event.target.value)} onBlur={() => touch("registerLetters")} onPaste={paste} aria-invalid={!!lettersError || registerInvalid} aria-describedby={registerDescribedBy(lettersError, "letters-error")} />
+            <label className="sr-only" htmlFor="rsvp-digits">Дараагийн 8 цифр</label>
+            <input className="reg-digits" id="rsvp-digits" ref={element => { fieldRefs.current.registerDigits = element; }} placeholder="12345678" inputMode="numeric" autoComplete="off" required value={values.registerDigits} onChange={event => update("registerDigits", event.target.value)} onBlur={() => touch("registerDigits")} onPaste={paste} aria-invalid={!!digitsError || registerInvalid} aria-describedby={registerDescribedBy(digitsError, "digits-error")} />
+            <Counter length={values.registerLetters.length + values.registerDigits.length} max={10} valid={isValid("registerLetters") && isValid("registerDigits")} />
           </div>
-          {registerHint && <p id="register-hint" className="field-hint">Жишээ: АБ12345678. Эхний талбарт 2 кирилл үсэг, дараагийн талбарт 8 цифрээ оруулаарай. Дугаараа бүтнээр нь хуулж тавьж болно.</p>}
+          {letterNotice && !lettersError && <p className="field-hint field-hint-warn" role="status">Кирилл гарын тохиргоогоор бичээрэй. Кириллээс бусад тэмдэгтийг оруулаагүй.</p>}
+          {lettersError && <FieldError id="letters-error">{lettersError}</FieldError>}
+          {digitsError && <FieldError id="digits-error">{digitsError}</FieldError>}
+          {registerHint && <p id="register-hint" className="field-hint">Жишээ: АБ12345678 · бүтнээр нь хуулж тавьж болно.</p>}
           {registerServerError && <FieldError id="register-error">{registerServerError}</FieldError>}
         </fieldset>
-        <div className="label-row"><label htmlFor="rsvp-employee">Ажилтны ID (6 цифр)</label><Counter length={values.employeeId.length} max={6} valid={isValid("employeeId")} /></div>
-        <input id="rsvp-employee" ref={element => { fieldRefs.current.employeeId = element; }} inputMode="numeric" autoComplete="off" required value={values.employeeId} onChange={event => update("employeeId", event.target.value)} onBlur={() => touch("employeeId")} aria-invalid={!!employeeError || mismatch} aria-describedby={employeeError ? "employee-error" : mismatch ? "register-error employee-hint" : "employee-hint"} className={isValid("employeeId") ? "is-valid" : undefined} />
+        <label htmlFor="rsvp-employee">Ажилтны ID</label>
+        <div className={`field-shell${employeeError || mismatch ? " is-invalid" : isValid("employeeId") ? " is-valid" : ""}`}>
+          <svg className="field-icon-lead" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><circle cx="9" cy="11" r="2" /><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M15 10h3M15 13.5h3" /></svg>
+          <input id="rsvp-employee" ref={element => { fieldRefs.current.employeeId = element; }} placeholder="6 оронтой ID" inputMode="numeric" autoComplete="off" required value={values.employeeId} onChange={event => update("employeeId", event.target.value)} onBlur={() => touch("employeeId")} aria-invalid={!!employeeError || mismatch} aria-describedby={employeeError ? "employee-error" : mismatch ? "register-error employee-hint" : "employee-hint"} />
+          <Counter length={values.employeeId.length} max={6} valid={isValid("employeeId")} />
+        </div>
         {employeeError ? <FieldError id="employee-error">{employeeError}</FieldError> : <p id="employee-hint" className="field-hint">6 цифрээ бүтнээр нь оруулаарай. Эхэнд нь тэг байвал орхиж болохгүй.</p>}
       </fieldset>
       <p className="privacy-copy">Таны регистрийн дугаар, ажилтны ID-г ажилтны жагсаалттай тулгаж шалгана. Нэр, алба, албан тушаалыг уг жагсаалтаас авч, сонгосон баярт бүртгэнэ. Та зөвхөн нэг арга хэмжээнд нэг удаа бүртгүүлэх боломжтой. Регистрийн бүтэн дугаарыг баярын бүртгэлд хадгалахгүй.</p>
@@ -241,7 +245,7 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
       <button className="button button-cream" type="submit" disabled={!canSubmit}>
         {cooldown > 0 ? `Дахин оролдох: ${cooldown} секунд` : status === "sending" ? "Бүртгэж байна…" : status === "uncertain" ? "Бүртгэлийг дахин шалгах" : status === "saved" ? "Бүртгэл амжилттай" : status === "duplicate" ? "Өмнө бүртгүүлсэн" : status === "unavailable" ? "Холбогдож чадсангүй" : status === "closed" ? "Бүртгэл хаалттай" : status === "loading" ? "Бүртгэлийг шалгаж байна…" : "Бүртгүүлэх"}
       </button>
-      {receipt && <p className="rsvp-receipt">Бүртгэлийн дугаар: {receipt}</p>}
+      {shownReceipt && <ViewTransition enter="rsvp-pop" exit="rsvp-out" default="none"><p className="rsvp-receipt">Бүртгэлийн дугаар: {shownReceipt}</p></ViewTransition>}
       <noscript><p>Бүртгүүлэхийн тулд хөтчийн тохиргооноос JavaScript-ийг идэвхжүүлээрэй.</p></noscript>
     </form>
   );

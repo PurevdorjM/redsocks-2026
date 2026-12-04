@@ -10,6 +10,7 @@
     "test:e2e": "playwright test",
     "test": "node --import ./tests/helpers/register.mjs --test tests/*.test.mjs",
     "assets:design": "node scripts/prepare-design-assets.mjs",
+    "assets:deco": "node scripts/prepare-deco-assets.mjs",
     "assets:music": "node scripts/create-soundtrack.mjs",
     "package:release": "node scripts/package-release.mjs",
     "check:release": "node scripts/check-release.mjs",

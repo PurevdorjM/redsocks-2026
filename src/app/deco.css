@@ -1,0 +1,182 @@
+/* Festive decoration layer: brand garlands, ornaments, ribbon, marquee, wish sock.
+   Additive to globals.css. Everything here is decorative (aria-hidden) and respects prefers-reduced-motion. */
+
+
+.deco { position: absolute; pointer-events: none; user-select: none; height: auto; max-width: none; }
+
+/* ── hero ─────────────────────────────────────────────────────────── */
+.cover-deco { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: clip; }
+.deco-garland { top: 104px; right: 0; width: clamp(104px, 13vw, 200px); transform-origin: 50% 0; filter: drop-shadow(0 12px 14px #19040a55); animation: garland-sway 7s ease-in-out infinite; }
+.deco-ornament { filter: drop-shadow(0 10px 12px #19040a66); animation: ornament-float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite; }
+.orn-gold { width: clamp(46px, 5.2vw, 78px); top: 56%; left: 3%; --dur: 6.5s; }
+.orn-silver { width: clamp(30px, 3.4vw, 52px); top: 13%; left: 46%; --dur: 7.5s; --delay: -2s; opacity: .95; }
+.orn-ribbon { width: clamp(52px, 6vw, 92px); bottom: 12%; right: 5%; --dur: 8s; --delay: -3.5s; }
+.deco-stars { width: clamp(70px, 9vw, 130px); top: 21%; left: 36%; animation: stars-twinkle 4.5s ease-in-out infinite; opacity: .9; }
+
+/* ── welcome / programme corners ──────────────────────────────────── */
+.deco-band { position: relative; }
+.deco-layer { position: absolute; inset: 0; overflow: clip; pointer-events: none; z-index: 0; }
+.deco-band > :not(.deco-layer) { position: relative; z-index: 1; }
+.deco-layer > .deco-berries { top: 0; right: 0; width: clamp(110px, 14vw, 190px); transform: scaleX(-1); transform-origin: 50% 0; animation: garland-sway 8s ease-in-out infinite; filter: drop-shadow(0 10px 14px #3b1b1c33); z-index: 0; }
+.deco-layer > .deco-frost { top: 0; left: -34px; width: clamp(96px, 9vw, 130px); transform: scaleX(-1); transform-origin: 50% 0; animation: garland-sway 9s ease-in-out infinite reverse; filter: drop-shadow(0 10px 14px #3b1b1c26); z-index: 0; }
+
+/* ── ribbon divider + marquee ─────────────────────────────────────── */
+.celebration-ribbon { position: relative; display: block; padding: 0; }
+.marquee { display: flex; width: max-content; padding: 22px 0; animation: marquee 34s linear infinite; }
+.marquee-group { display: flex; align-items: center; flex-shrink: 0; gap: 34px; padding-right: 34px; }
+.marquee-item { display: inline-flex; align-items: center; gap: 34px; }
+.marquee-group svg { width: 18px; height: 18px; color: var(--gold-600); }
+.celebration-ribbon::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px; background: url("/images/deco/ribbon.webp") center / auto 100% repeat-x; opacity: .85; pointer-events: none; }
+
+/* ── gold bokeh ───────────────────────────────────────────────────── */
+.tiny-star-icon { color: var(--gold); display: inline-block; }
+
+/* ── event card detail icons ──────────────────────────────────────── */
+.event-time-icon { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; color: var(--gold-600); }
+
+/* ── dress ────────────────────────────────────────────────────────── */
+.dress-deco { position: absolute; pointer-events: none; }
+.dress-helmet { width: clamp(64px, 8vw, 110px); right: 9%; top: 12%; transform: rotate(-12deg); filter: drop-shadow(0 12px 14px #10030866); animation: ornament-float 7s ease-in-out infinite; }
+.dress-ornament { width: clamp(40px, 5vw, 72px); left: 6%; bottom: 10%; filter: drop-shadow(0 8px 12px #10030866); animation: ornament-float 8s ease-in-out -3s infinite; }
+.dress-icons { display: flex; justify-content: center; gap: 14px; margin: 18px 0 4px; color: var(--gold-400); }
+.dress-icons svg { width: 22px; height: 22px; }
+
+/* ── programme bell ───────────────────────────────────────────────── */
+.programme-pending > svg.bell-swing { transform-origin: 50% 0; animation: bell-ring 3.4s ease-in-out infinite; }
+
+/* ── wish sock ────────────────────────────────────────────────────── */
+.wish-section { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0, #6b1425, #310a17 75%); color: var(--cream); text-align: center; padding: 96px 24px 104px; }
+.wish-inner { position: relative; z-index: 2; max-width: 560px; margin: 0 auto; display: grid; justify-items: center; gap: 22px; }
+.wish-inner .eyebrow { justify-content: center; color: var(--gold-400); }
+.wish-inner h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 62px); line-height: 1; letter-spacing: -.03em; }
+.wish-inner h2 em { color: var(--gold-400); }
+.wish-lead { font-size: 13px; line-height: 1.9; color: #dbc4c6; }
+.wish-sock { position: relative; width: 150px; min-height: 44px; border: 0; background: none; padding: 6px; border-radius: 24px; color: inherit; }
+.wish-sock img { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 24px #19040a80); transform-origin: 50% 0; animation: sock-sway 4.6s ease-in-out infinite; transition: transform .5s var(--ease-spring); }
+.wish-sock:hover img { transform: scale(1.06) rotate(-4deg); }
+.wish-sock:active img { transform: scale(.95); }
+.wish-card { min-height: 128px; width: 100%; display: grid; place-items: center; padding: 26px 24px; border: 1px solid #ead1a838; border-radius: 22px; background: #ffffff0a; font-family: var(--serif); font-size: clamp(24px, 4vw, 32px); line-height: 1.25; font-style: italic; color: #f7ead3; }
+.wish-card[data-state="empty"] { font-size: 15px; font-family: var(--sans); font-style: normal; color: #c9aeb1; letter-spacing: .02em; }
+.wish-card[data-state="shown"] { animation: wish-in .7s var(--ease-spring); }
+.wish-burst { position: absolute; left: 50%; top: 40%; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.wish-burst i { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px; background: var(--gold-200); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: wish-spark .9s var(--ease-out) forwards; }
+.wish-section .deco-berries { top: 0; left: 0; width: clamp(100px, 14vw, 180px); transform: none; transform-origin: 50% 0; animation: garland-sway 9s ease-in-out infinite; opacity: .95; }
+.wish-section .deco-stars { top: 10%; right: 8%; width: clamp(70px, 9vw, 120px); }
+.wish-section .deco-garland { top: 0; right: 0; width: clamp(90px, 11vw, 160px); }
+.wish-days { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border: 1px solid #ead1a82e; border-radius: 100px; font-size: 12px; color: var(--gold-200); letter-spacing: .04em; }
+.wish-days strong { font-family: var(--serif); font-size: 26px; font-weight: 400; color: #fff4dd; line-height: 1; }
+.wish-days svg { width: 16px; height: 16px; }
+
+/* ── rsvp success burst ───────────────────────────────────────────── */
+
+/* ── motion ───────────────────────────────────────────────────────── */
+@keyframes garland-sway { 0%, 100% { rotate: 0deg; } 50% { rotate: 1.6deg; } }
+@keyframes ornament-float { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -12px; rotate: 4deg; } }
+@keyframes stars-twinkle { 0%, 100% { opacity: .55; scale: .96; } 50% { opacity: 1; scale: 1.04; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes bell-ring { 0%, 62%, 100% { rotate: 0deg; } 68% { rotate: 14deg; } 74% { rotate: -11deg; } 80% { rotate: 7deg; } 86% { rotate: -4deg; } }
+@keyframes wish-in { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+@keyframes wish-spark { 0% { opacity: 1; transform: translate(0, 0) scale(.4) rotate(0); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(160deg); } }
+
+/* ── opening: ribbon unwraps across the screen ────────────────────── */
+.opening-veil .opening-ribbon { position: absolute; left: 50%; top: 50%; width: min(130vw, 1400px); height: auto; transform: translate(-50%, -50%) rotate(-8deg) scaleX(0); transform-origin: 0 50%; animation: ribbon-unwrap 1.5s var(--ease-out) .7s both; filter: drop-shadow(0 10px 16px #1a05098a); }
+.opening-ray { position: absolute; inset: -20%; background: conic-gradient(from 0deg, transparent 0 8%, #fff2c855 10% 12%, transparent 14% 28%, #fff2c844 30% 32%, transparent 34% 50%, #fff2c855 52% 54%, transparent 56% 78%, #fff2c844 80% 82%, transparent 84%); mix-blend-mode: screen; opacity: 0; animation: ray-turn 2.6s ease-in forwards; }
+@keyframes ribbon-unwrap { 0% { transform: translate(-50%, -50%) rotate(-8deg) scaleX(0); opacity: 1; } 55% { opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(-8deg) scaleX(1); opacity: .0; } }
+@keyframes ray-turn { 0%, 25% { opacity: 0; transform: rotate(0) scale(.6); } 65% { opacity: .9; } 100% { opacity: 0; transform: rotate(60deg) scale(1.4); } }
+
+/* ── view transitions (cover → invitation, rsvp states) ───────────── */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; animation-timing-function: var(--ease-out); }
+
+@media (max-width: 700px) {
+  .deco-garland { top: 100px; width: 72px; }
+  .orn-gold { top: 62%; left: 2%; }
+  .orn-silver { top: 9%; left: auto; right: 24%; }
+  .orn-ribbon { bottom: 4%; right: 2%; }
+  .deco-stars { top: 26%; left: auto; right: 6%; width: 64px; }
+  .deco-layer > .deco-berries { width: 96px; right: 0; }
+  .deco-layer > .deco-frost { width: 80px; left: -30px; }
+  .dress-helmet { right: 4%; top: 3%; width: 58px; }
+  .dress-ornament { display: none; }
+  .wish-section { padding-block: 72px 80px; }
+  .marquee { animation-duration: 26s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  .marquee-group[data-dup] { display: none; }
+  .celebration-ribbon { overflow-x: auto; }
+  .opening-veil .opening-ribbon, .opening-ray, .wish-burst { display: none; }
+}
+
+.cover-bottom p { display: flex; align-items: center; gap: 18px; }
+.cover-bottom p svg { width: 12px; height: 12px; color: var(--gold); }
+
+/* React <ViewTransition> classes used by the RSVP form (status line cross-fade, receipt pop). */
+::view-transition-old(.rsvp-swap) { animation: 160ms ease-in both vt-fade reverse; }
+::view-transition-new(.rsvp-swap) { animation: 260ms var(--ease-out) 120ms both vt-fade, 380ms var(--ease-out) both vt-rise; }
+::view-transition-new(.rsvp-pop) { animation: 420ms var(--ease-spring) both vt-pop; }
+::view-transition-old(.rsvp-out) { animation: 160ms ease-in both vt-fade reverse; }
+@keyframes vt-fade { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+@keyframes vt-rise { from { translate: 0 8px; } to { translate: 0 0; } }
+@keyframes vt-pop { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* sparkle video: black background disappears with screen blending */
+.hero-particles { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+.hero-particles.is-ready { opacity: .55; }
+
+/* ── scroll-driven animation ──────────────────────────────────────────
+   Progressive enhancement: browsers without animation-timeline just skip this block and keep the static layout.
+   Everything here is decorative; reduced motion disables animations globally (globals.css) and again below. */
+@property --drift { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.scroll-progress { display: none; }
+
+@supports (animation-timeline: view()) {
+  /* gold reading-progress line along the top edge */
+  .scroll-progress { display: block; position: fixed; z-index: 160; inset: 0 0 auto; height: 3px; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--gold-600), var(--gold-200), var(--gold-600)); box-shadow: 0 0 10px #e4bd8388; animation: progress-grow linear both; animation-timeline: scroll(root); }
+
+  /* garlands and branches lag behind the page, so they feel hung in front of it */
+  .deco-layer, .wish-section > .deco-layer { animation: drift-layer linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .cover-deco { animation: drift-hero linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  .deco-layer .deco-berries, .deco-layer .deco-frost, .deco-layer .deco-garland, .deco-layer .deco-stars, .cover-deco .deco-garland, .cover-deco .deco-stars { translate: 0 var(--drift); }
+
+  /* hero lifts and softens while the cover leaves */
+  .hero-art { animation: hero-leave linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
+  .hero-copy { animation: copy-leave linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
+
+  /* the truck rolls into its arch as the scene arrives */
+  .winter-truck { animation: truck-roll linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+
+  /* the dress card straightens as it reaches the middle of the screen */
+  .dress-card { animation: card-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+}
+
+@keyframes progress-grow { to { transform: scaleX(1); } }
+@keyframes drift-layer { from { --drift: -26px; } to { --drift: 54px; } }
+@keyframes drift-hero { from { --drift: 0px; } to { --drift: 90px; } }
+@keyframes hero-leave { to { translate: 0 -48px; opacity: .25; } }
+@keyframes copy-leave { to { translate: 0 -28px; opacity: .2; } }
+@keyframes truck-roll { from { translate: -9% 0; } to { translate: 0 0; } }
+@keyframes card-settle { from { rotate: 3deg; translate: 0 36px; opacity: .35; } to { rotate: 0deg; translate: 0 0; opacity: 1; } }
+
+/* ── pointer / tilt depth (--px, --py from hero-parallax.tsx, -1 to 1) ──
+   `translate` for layers whose animation uses `transform`, `transform` for layers whose animation uses `translate`. */
+.cover { --px: 0; --py: 0; }
+.hero-sock { translate: calc(var(--px) * 16px) calc(var(--py) * 12px); }
+.art-halo { translate: calc(var(--px) * -10px) calc(var(--py) * -8px); }
+.orbit-one { translate: calc(var(--px) * -14px) calc(var(--py) * -10px); }
+.orbit-two { translate: calc(var(--px) * 9px) calc(var(--py) * 7px); }
+.art-year { translate: calc(var(--px) * -8px) calc(var(--py) * -6px); }
+.gift-tag { translate: calc(var(--px) * 26px) calc(var(--py) * 20px); }
+.art-spark { translate: calc(var(--px) * 30px) calc(var(--py) * 24px); }
+.cover-deco .deco-garland { transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -6px), 0); }
+.cover-deco .deco-stars { transform: translate3d(calc(var(--px) * 22px), calc(var(--py) * 16px), 0); }
+.cover-deco .deco-ornament { transform: translate3d(calc(var(--px) * var(--depth, 30px)), calc(var(--py) * var(--depth, 30px) * .7), 0); }
+.orn-gold { --depth: 38px; } .orn-silver { --depth: -18px; } .orn-ribbon { --depth: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  .deco-layer, .cover-deco, .hero-art, .hero-copy, .winter-truck, .dress-card { animation: none; }
+}

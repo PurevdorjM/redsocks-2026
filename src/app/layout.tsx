@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { isPreview } from "@/lib/site-mode";
 import "./globals.css";
+import "./deco.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/cormorant-garamond/400.css";

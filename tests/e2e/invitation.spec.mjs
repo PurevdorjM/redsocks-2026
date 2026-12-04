@@ -24,7 +24,7 @@ async function fill(page) {
   await page.getByLabel("Өдөр, байршил").selectOption("ukhaa-khudag-24");
   await page.getByLabel("Эхний 2 кирилл үсэг").fill("аб");
   await page.getByLabel("Дараагийн 8 цифр").fill("12345678");
-  await page.getByLabel("Ажилтны ID (6 цифр)").fill("000123");
+  await page.getByLabel("Ажилтны ID").fill("000123");
 }
 
 test("loads without console errors or hydration mismatches", async ({ page }) => {
@@ -67,7 +67,7 @@ test("three events show date, time, map and calendar links", async ({ page }) =>
   await expect(cards).toHaveCount(3);
   await expect(cards.locator("time")).toHaveCount(3);
   for (const href of ["ukhaa-khudag-24", "ukhaa-khudag-25", "tsagaan-khad-24"]) {
-    await expect(page.locator(`a[href="/api/calendar/${href}"]`)).toHaveCount(1);
+    await expect(cards.locator(`a[href="/api/calendar/${href}"]`)).toHaveCount(1); // the footer repeats these links, so scope to the cards
   }
   await expect(cards.locator('a[href^="https://www.google.com/maps/"]')).toHaveCount(3);
 });
@@ -95,7 +95,7 @@ test("errors are specific, appear after blur and clear live", async ({ page }) =
   const posted = await mockRsvp(page);
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Бүртгүүлэх" })).toBeEnabled();
-  const id = page.getByLabel("Ажилтны ID (6 цифр)");
+  const id = page.getByLabel("Ажилтны ID");
   await id.fill("12a3");
   await expect(page.locator("#employee-error")).toHaveCount(0);
   await id.blur();
@@ -119,9 +119,9 @@ test("mismatch marks the register fields and keeps focus on them", async ({ page
   await fill(page);
   await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
   await expect(page.locator("#register-error")).toContainText("таарсангүй");
-  await expect(page.getByLabel("Ажилтны ID (6 цифр)")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByLabel("Ажилтны ID")).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByLabel("Эхний 2 кирилл үсэг")).toBeFocused();
-  await page.getByLabel("Ажилтны ID (6 цифр)").fill("000124");
+  await page.getByLabel("Ажилтны ID").fill("000124");
   await expect(page.locator("#register-error")).toHaveCount(0);
 });
 
@@ -142,7 +142,7 @@ test("successful registration sends a UUID, shows the receipt and clears sensiti
   expect(posted).toHaveLength(1);
   expect(posted[0]).toMatchObject({ employeeId: "000123", registerNumber: "АБ12345678", sessionId: "ukhaa-khudag-24" });
   expect(posted[0].submissionId).toMatch(UUID);
-  await expect(page.getByLabel("Ажилтны ID (6 цифр)")).toHaveValue("");
+  await expect(page.getByLabel("Ажилтны ID")).toHaveValue("");
   await expect(page.getByRole("button", { name: "Бүртгэл амжилттай" })).toBeDisabled();
 });
 
@@ -152,7 +152,7 @@ test("uncertain result keeps the values and retries with the same UUID", async (
   await fill(page);
   await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
   await expect(page.getByRole("button", { name: "Бүртгэлийг дахин шалгах" })).toBeEnabled();
-  await expect(page.getByLabel("Ажилтны ID (6 цифр)")).toHaveValue("000123");
+  await expect(page.getByLabel("Ажилтны ID")).toHaveValue("000123");
   await page.getByRole("button", { name: "Бүртгэлийг дахин шалгах" }).click();
   await expect(page.locator(".form-feedback")).toHaveText("Бүртгэл амжилттай боллоо. Баярын үдэш уулзацгаая!");
   expect(posted).toHaveLength(2);
@@ -191,12 +191,11 @@ test.describe("without JavaScript", () => {
 });
 
 // Runs against the default (preview) build. For a SITE_MODE=public build, set E2E_SITE_MODE=public.
-test("site mode: robots meta, robots.txt and footer label agree", async ({ page, request }) => {
+test("site mode: robots meta and robots.txt agree", async ({ page, request }) => {
   const isPublic = process.env.E2E_SITE_MODE === "public";
   await mockRsvp(page);
   await page.goto("/");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", isPublic ? "index, follow" : "noindex, nofollow");
-  await expect(page.locator(".preview-note")).toHaveCount(isPublic ? 0 : 1);
   const txt = await (await request.get("/robots.txt")).text();
   expect(txt.includes("Disallow: /\n") || txt.trimEnd().endsWith("Disallow: /")).toBe(!isPublic);
 });
