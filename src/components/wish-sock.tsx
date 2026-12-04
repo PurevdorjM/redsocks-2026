@@ -43,15 +43,15 @@ export function WishSock() {
         <Image className="deco deco-stars" src="/images/deco/stars.webp" alt="" width={640} height={300} sizes="120px" />
       </div>
       <div className="wish-inner">
-        <p className="eyebrow"><Icon name="gift" size={16} /> Оймсон доторх бэлэг</p>
-        <h2 id="wish-title">Шинэ жилийн<br /><em>хүслээ сонго.</em></h2>
+        <p className="eyebrow"><Icon name="gift" size={16} /> Оймс дүүрэн ерөөл</p>
+        <h2 id="wish-title">Шинэ жилийн<br /><em>ерөөлөө нээ</em></h2>
         {days && !days.started && <p className="wish-days"><Icon name="snowflake" /> Шинэ жил хүртэл <strong>{days.days}</strong> хоног</p>}
-        <p className="wish-lead">Оймсыг товшиж, танд зориулсан жижигхэн хүслийг гаргаж аваарай.</p>
-        <button type="button" className="wish-sock" onClick={draw} aria-label="Оймсыг нээж шинэ жилийн хүсэл гаргах">
+        <p className="wish-lead">Оймсыг товшоод Red Socks-ийн баярын ерөөлөөс нэгийг нээгээрэй.</p>
+        <button type="button" className="wish-sock" onClick={draw} aria-label="Оймсноос шинэ жилийн ерөөл нээх">
           <Image src="/images/festive-sock.webp" alt="" width={700} height={1025} sizes="150px" />
         </button>
         {burst > 0 && <span className="wish-burst" key={burst} aria-hidden="true">{BURST.map((style, index) => <i key={index} style={style} />)}</span>}
-        <p className="wish-card" role="status" aria-live="polite" data-state={wish ? "shown" : "empty"} key={wish ?? "empty"}>{wish ?? "Хүсэл энд гарч ирнэ"}</p>
+        <p className="wish-card" role="status" aria-live="polite" data-state={wish ? "shown" : "empty"} key={wish ?? "empty"}>{wish ?? "Танд зориулсан ерөөл энд гарна"}</p>
       </div>
     </section>
   );
