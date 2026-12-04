@@ -2,11 +2,12 @@
    Additive to globals.css. Decoration is aria-hidden and honours prefers-reduced-motion. */
 
 .location-section { position: relative; overflow: clip; background: linear-gradient(180deg, var(--cream), var(--sand-50) 55%, var(--cream)); }
+.location-section::before { content: ""; position: absolute; inset: 0 0 auto; height: 16px; z-index: 2; background: url("/images/deco/ribbon.webp") center / auto 100% repeat-x; opacity: .9; pointer-events: none; }
 .location-section > .section { position: relative; z-index: 1; padding-block: 104px; }
 .location-section .section-heading em { color: var(--red-600); }
 .location-deco { position: absolute; pointer-events: none; user-select: none; height: auto; max-width: none; }
-.location-garland { top: 0; right: 38%; width: clamp(72px, 8vw, 120px); transform-origin: 50% 0; animation: garland-sway 8s ease-in-out infinite; filter: drop-shadow(0 10px 12px #19040a40); }
-.location-ornament { right: clamp(8px, 5vw, 80px); top: 46px; width: clamp(40px, 4.6vw, 70px); animation: ornament-float 7s ease-in-out infinite; filter: drop-shadow(0 8px 10px #19040a50); }
+.location-garland { top: 6px; z-index: 1; right: 0; width: clamp(80px, 10vw, 160px); transform-origin: 50% 0; animation: garland-sway 8s ease-in-out infinite; filter: drop-shadow(0 10px 12px #19040a40); }
+.location-ornament { left: clamp(8px, 3vw, 56px); top: 40px; width: clamp(40px, 4.6vw, 70px); animation: ornament-float 7s ease-in-out infinite; filter: drop-shadow(0 8px 10px #19040a50); }
 
 .venue-map { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); grid-template-areas: "tabs tabs" "frame info"; gap: 22px 36px; align-items: stretch; }
 .venue-tabs { grid-area: tabs; display: inline-flex; justify-self: start; gap: 4px; padding: 5px; background: var(--paper); border: 1px solid #a8876c40; border-radius: var(--radius-pill); box-shadow: 0 8px 24px #5f1a281a; }
@@ -91,7 +92,7 @@ a.venue-btn:hover svg { transform: translateX(3px); }
   .location-section > .section { padding-block: 72px; }
   .venue-stage { aspect-ratio: 1 / 1; flex: none; min-height: 300px; }
   .venue-frame { padding: 10px; border-radius: 18px; }
-  .location-garland { right: 4%; width: 64px; }
+  .location-garland { width: 68px; }
   .location-ornament { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
