@@ -49,3 +49,19 @@ next-env.d.ts
 
 # design source files (huge, not for the repo)
 /project-docs/Red Socks/*.psd
+/project-docs/Red Socks/*.ai
+
+# raw design sources: keep only what the asset scripts and narration tooling read
+/project-docs/Red Socks/*
+!/project-docs/Red Socks/Branch_corner.png
+!/project-docs/Red Socks/Branch 01.png
+!/project-docs/Red Socks/Branch 03.png
+!/project-docs/Red Socks/ornament-*.png
+!/project-docs/Red Socks/ribbon.png
+!/project-docs/Red Socks/3d stars.png
+!/project-docs/Red Socks/snow.png
+!/project-docs/Red Socks/helmet.png
+!/project-docs/Red Socks/socks.png
+!/project-docs/Red Socks/dump snow 3.png
+!/project-docs/Red Socks/red socks logo wight.png
+!/project-docs/Red Socks/audio/
