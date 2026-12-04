@@ -12,6 +12,7 @@ import { NarrationScene } from "@/components/narration-scene";
 import { narratedWelcome } from "@/components/narrated-words";
 import { WishSock } from "@/components/wish-sock";
 import { Marquee } from "@/components/marquee";
+import { VenueMap } from "@/components/venue-map";
 
 export default function Home() {
   const text = narratedWelcome();
@@ -55,11 +56,20 @@ export default function Home() {
                 <div className="event-date"><span className="event-month">{Number(session.startsAt.slice(5, 7))} дугаар сар</span><time dateTime={session.startsAt}><span className="event-day">{session.startsAt.slice(8, 10)}</span><span className="event-time"><Icon className="event-time-icon" name="clock" size={15} />{session.startsAt.slice(11, 16)} <span>цагт</span></span></time></div>
                 <div className="event-venue"><Icon name="map" /><div><h3>{session.venue}</h3>{session.mapStatus === "provisional" && <p className="provisional-label">Түр байршил · Дараа нь шинэчилнэ</p>}</div></div>
                 <EventCountdown startsAt={session.startsAt} />
-                <div className="event-card-actions"><a className="text-link" href={session.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`${session.location}, ${session.venue}${session.mapStatus === "provisional" ? ", түр байршил" : ""} газрын зураг нээх`}>Байршил харах <Icon name="arrow" /></a><a className="calendar-link" href={`/api/calendar/${session.id}`} aria-label={`${session.location} ${session.startsAt.slice(0, 10)} арга хэмжээг хуанлид нэмэх`}><Icon name="calendar" /></a></div>
+                <div className="event-card-actions"><a className="text-link" href={`#location-${session.venueId}`} aria-label={`${session.location}, ${session.venue}${session.mapStatus === "provisional" ? ", түр байршил" : ""} газрын зургийг доор харах`}>Байршил харах <Icon name="arrow" /></a><a className="calendar-link" href={`/api/calendar/${session.id}`} aria-label={`${session.location} ${session.startsAt.slice(0, 10)} арга хэмжээг хуанлид нэмэх`}><Icon name="calendar" /></a></div>
               </article>
             ))}
           </div>
           <p className="timezone-note"><span /> Цагийг Улаанбаатарын цагаар харуулав · UTC+08:00</p>
+        </section>
+
+        <section className="location-section" id="location" aria-labelledby="location-title">
+          <Image className="location-deco location-garland" src="/images/deco/garland.webp" alt="" width={520} height={740} sizes="170px" />
+          <Image className="location-deco location-ornament" src="/images/deco/ornament-gold.webp" alt="" width={300} height={202} sizes="70px" />
+          <div className="section">
+            <div className="section-heading" data-reveal><div><p className="eyebrow">02 / Байршил</p><h2 id="location-title">Баярын үдэш<br /><em>хаана болох вэ?</em></h2></div><p className="section-description">Байршлаа сонгоод, газрын зургаас<br />замаа урьдчилан хараарай.</p></div>
+            <VenueMap venues={invitation.venues.map(v => ({ ...v, provisional: invitation.sessions.some(s => s.venueId === v.id && s.mapStatus === "provisional"), sessions: invitation.sessions.filter(s => s.venueId === v.id).map(s => ({ id: s.id, startsAt: s.startsAt })) }))} />
+          </div>
         </section>
 
         <section className="dress-section" id="dress" aria-labelledby="dress-title" data-motion-surface>
@@ -67,7 +77,7 @@ export default function Home() {
           <Image className="dress-deco dress-helmet" src="/images/deco/helmet.webp" alt="" width={360} height={243} sizes="110px" />
           <Image className="dress-deco dress-ornament" src="/images/deco/ornament-gold.webp" alt="" width={300} height={202} sizes="72px" />
           <div className="section dress-layout">
-            <div data-reveal><p className="eyebrow">02 / Үдшийн өнгө төрх</p><h2 id="dress-title">Баярын гоёлоо<br /><em>өмсөөрэй.</em></h2><p className="dress-description">Ёслолын хувцсаа өмсөж, өөрийн хэв маягаар баярын үдшээ чимээрэй.</p></div>
+            <div data-reveal><p className="eyebrow">03 / Үдшийн өнгө төрх</p><h2 id="dress-title">Баярын гоёлоо<br /><em>өмсөөрэй.</em></h2><p className="dress-description">Ёслолын хувцсаа өмсөж, өөрийн хэв маягаар баярын үдшээ чимээрэй.</p></div>
             <div className="dress-card" data-reveal><div className="bow-tie" aria-hidden="true"><i /><span /><i /></div><p className="eyebrow">Хувцаслалт</p><h3>{invitation.dressCode}</h3><span className="dress-card-line" /><p>Өөрийнхөөрөө гоёж,<br />инээмсэглэлээ авчраарай.</p><div className="dress-icons" aria-hidden="true"><Icon name="hanger" /><Icon name="bowtie" /><Icon name="star" /></div></div>
           </div>
         </section>
@@ -75,7 +85,7 @@ export default function Home() {
         <div className="deco-band">
         <div className="deco-layer" aria-hidden="true"><Image className="deco deco-frost" src="/images/deco/branch-frost.webp" alt="" width={480} height={508} sizes="180px" /></div>
         <section className="section programme-section" id="programme" aria-labelledby="programme-title">
-          <div className="programme-heading" data-reveal><p className="eyebrow">03 / Үдшийн хөтөлбөр</p><h2 id="programme-title">Хамтдаа бүтээх<br /><em>сайхан дурсамж.</em></h2></div>
+          <div className="programme-heading" data-reveal><p className="eyebrow">04 / Үдшийн хөтөлбөр</p><h2 id="programme-title">Хамтдаа бүтээх<br /><em>сайхан дурсамж.</em></h2></div>
           {invitation.programme.length > 0 ? <ol className="programme-list">{invitation.programme.map(item => <li key={item.time + item.title} data-reveal><span>{item.time}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol> : <div className="programme-pending" data-reveal><Icon className="bell-swing" name="bell" size={30} /><p>Үдшийн хөтөлбөрийг<br /><strong>удахгүй танилцуулна.</strong></p><span>Сайхан мөчүүд биднийг хүлээж байна.</span></div>}
         </section>
         </div>
@@ -84,7 +94,7 @@ export default function Home() {
 
         <section className="attendance-section" id="rsvp" aria-labelledby="attendance-title">
           <div className="section attendance-layout">
-            <div className="attendance-copy" data-reveal><p className="eyebrow">04 / Уулзах мөч ойртсоор</p><h2 id="attendance-title">Баяртаа ирээрэй,<br /><em>таныг хүлээж байна!</em></h2><p>Оролцох өдөр, байршлаа сонгоод<br />регистрийн дугаар, ажилтны ID-гаа оруулж бүртгүүлээрэй.</p><div className="deadline-badge"><Icon name="calendar" /><div><span>Бүртгэлийн эцсийн хугацаа</span><strong>{Number(invitation.rsvp.closesAt.slice(5, 7))} дугаар сарын {Number(invitation.rsvp.closesAt.slice(8, 10))} · {invitation.rsvp.closesAt.slice(11, 16)} хүртэл</strong></div></div><Image className="rsvp-sock" src="/images/festive-sock.webp" alt="" loading="eager" width={700} height={1025} sizes="160px" /></div>
+            <div className="attendance-copy" data-reveal><p className="eyebrow">05 / Уулзах мөч ойртсоор</p><h2 id="attendance-title">Баяртаа ирээрэй,<br /><em>таныг хүлээж байна!</em></h2><p>Оролцох өдөр, байршлаа сонгоод<br />регистрийн дугаар, ажилтны ID-гаа оруулж бүртгүүлээрэй.</p><div className="deadline-badge"><Icon name="calendar" /><div><span>Бүртгэлийн эцсийн хугацаа</span><strong>{Number(invitation.rsvp.closesAt.slice(5, 7))} дугаар сарын {Number(invitation.rsvp.closesAt.slice(8, 10))} · {invitation.rsvp.closesAt.slice(11, 16)} хүртэл</strong></div></div><Image className="rsvp-sock" src="/images/festive-sock.webp" alt="" loading="eager" width={700} height={1025} sizes="160px" /></div>
             <div className="rsvp-panel" data-reveal><div className="rsvp-panel-heading"><span>Баярын бүртгэл</span><Icon name="spark" /></div><RsvpForm sessions={invitation.sessions} closesAt={invitation.rsvp.closesAt} /></div>
           </div>
         </section>

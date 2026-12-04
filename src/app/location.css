@@ -1,0 +1,104 @@
+/* Venue map section: a wine-and-gold frame around Google Maps, with tabs, a tap-to-load poster and festive trim.
+   Additive to globals.css. Decoration is aria-hidden and honours prefers-reduced-motion. */
+
+.location-section { position: relative; overflow: clip; background: linear-gradient(180deg, var(--cream), var(--sand-50) 55%, var(--cream)); }
+.location-section > .section { position: relative; z-index: 1; padding-block: 104px; }
+.location-section .section-heading em { color: var(--red-600); }
+.location-deco { position: absolute; pointer-events: none; user-select: none; height: auto; max-width: none; }
+.location-garland { top: 0; right: 38%; width: clamp(72px, 8vw, 120px); transform-origin: 50% 0; animation: garland-sway 8s ease-in-out infinite; filter: drop-shadow(0 10px 12px #19040a40); }
+.location-ornament { right: clamp(8px, 5vw, 80px); top: 46px; width: clamp(40px, 4.6vw, 70px); animation: ornament-float 7s ease-in-out infinite; filter: drop-shadow(0 8px 10px #19040a50); }
+
+.venue-map { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); grid-template-areas: "tabs tabs" "frame info"; gap: 22px 36px; align-items: stretch; }
+.venue-tabs { grid-area: tabs; display: inline-flex; justify-self: start; gap: 4px; padding: 5px; background: var(--paper); border: 1px solid #a8876c40; border-radius: var(--radius-pill); box-shadow: 0 8px 24px #5f1a281a; }
+.venue-tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--wine-700); font: 600 13px/1 var(--sans); letter-spacing: .04em; cursor: pointer; transition: background .25s, color .25s, box-shadow .25s; }
+.venue-tabs button:hover { background: var(--blush-50); }
+.venue-tabs button[aria-selected="true"] { background: linear-gradient(135deg, var(--wine-700), var(--wine-900)); color: var(--gold-200); box-shadow: 0 6px 16px #3d101d50; }
+.venue-tabs svg { flex: none; }
+
+.venue-frame { grid-area: frame; position: relative; display: flex; padding: 14px; border-radius: 22px; background: linear-gradient(145deg, var(--wine-700), var(--wine-900)); box-shadow: 0 30px 60px -24px #3d101d90, inset 0 0 0 1px #e4bd8355; }
+.venue-frame::before { content: ""; position: absolute; inset: 6px; border: 1px dashed #e4bd8370; border-radius: 17px; pointer-events: none; z-index: 2; }
+.venue-frame::after { content: ""; position: absolute; left: 50%; top: -9px; width: 120px; height: 18px; transform: translateX(-50%); background: url("/images/deco/ribbon.webp") center / auto 100% repeat-x; opacity: .9; z-index: 3; pointer-events: none; }
+.venue-snow { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; border-radius: 22px;
+  background-image: radial-gradient(circle, #fff 0 1.6px, transparent 2.4px), radial-gradient(circle, #fff 0 1.1px, transparent 1.8px), radial-gradient(circle, #fff 0 2px, transparent 2.8px);
+  background-size: 170px 190px, 110px 130px, 230px 250px; background-position: 0 0, 40px 60px, 90px 20px; opacity: .55; animation: venue-snow 16s linear infinite; }
+@keyframes venue-snow { to { background-position: 18px 190px, 4px 190px, 70px 250px; } }
+
+.venue-stage { position: relative; flex: 1; width: 100%; min-height: 380px; border-radius: 14px; overflow: hidden; background: var(--sand-100); isolation: isolate; }
+.venue-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .6s ease; filter: sepia(.32) saturate(.82) hue-rotate(-12deg) contrast(1.03); }
+.venue-iframe[data-loaded="true"] { opacity: 1; }
+.venue-iframe.is-satellite { filter: sepia(.12) saturate(.9) contrast(1.02); }
+.venue-tint { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #9a223622, transparent 35%, #5f1a2830); mix-blend-mode: multiply; }
+
+.venue-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--sand-50); color: var(--wine-700); font-size: 13px; }
+.venue-loading i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #b58d5040; border-top-color: var(--red-600); animation: venue-spin 1s linear infinite; }
+@keyframes venue-spin { to { transform: rotate(360deg); } }
+.venue-fallback { position: absolute; inset: auto 12px 12px; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 16px; border-radius: 12px; background: #fff8eaf2; border: 1px solid #b58d5060; color: var(--wine-800); font-size: 13px; box-shadow: 0 12px 30px #3d101d40; }
+.venue-fallback p { margin: 0; }
+.venue-engage { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 18px; border: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.venue-engage span { padding: 10px 18px; border-radius: var(--radius-pill); background: #3d101dd9; color: var(--gold-200); font: 600 12px/1.4 var(--sans); opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; backdrop-filter: blur(6px); }
+.venue-engage:hover span, .venue-engage:focus-visible span { opacity: 1; transform: none; }
+@media (hover: none) { .venue-engage span { opacity: 1; transform: none; } }
+.venue-kind { position: absolute; top: 12px; right: 12px; z-index: 3; display: inline-flex; padding: 3px; border-radius: var(--radius-pill); background: #fff8eae6; box-shadow: 0 6px 16px #3d101d40; }
+.venue-kind button { min-height: 36px; min-width: 56px; padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--wine-700); font: 600 12px/1 var(--sans); cursor: pointer; }
+.venue-kind button[aria-pressed="true"] { background: var(--wine-700); color: var(--gold-200); }
+
+/* tap-to-load poster */
+.venue-poster { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; background: radial-gradient(120% 90% at 50% 20%, var(--ivory-100), var(--sand-100)); }
+.venue-contours { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--gold-600); opacity: .38; }
+.venue-pin { position: relative; z-index: 1; display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: linear-gradient(135deg, var(--red-600), var(--wine-800)); color: var(--gold-200); box-shadow: 0 14px 22px #5f1a2860, 0 0 0 6px #9a223622; animation: venue-bob 2.8s ease-in-out infinite; }
+.venue-pin svg { transform: rotate(45deg); }
+@keyframes venue-bob { 50% { translate: 0 -7px; } }
+.venue-poster-copy { position: relative; z-index: 1; display: grid; justify-items: center; }
+.venue-poster-name { margin: 0; font: 400 clamp(32px, 4vw, 46px)/1.05 var(--serif); color: var(--wine-800); }
+.venue-poster-venue { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
+.venue-poster-coords { margin: 8px 0 20px; font-size: 11px; letter-spacing: .14em; color: var(--gold-700); font-variant-numeric: tabular-nums; }
+
+/* buttons */
+.venue-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: var(--radius-pill); border: 1px solid transparent; font: 600 13px/1.2 var(--sans); letter-spacing: .03em; text-decoration: none; cursor: pointer; transition: transform .25s var(--ease-out), box-shadow .25s, background .25s, color .25s; }
+.venue-btn:hover { transform: translateY(-2px); }
+.venue-btn svg { flex: none; transition: transform .25s; }
+a.venue-btn:hover svg { transform: translateX(3px); }
+.venue-btn.is-wine { background: linear-gradient(135deg, var(--red-600), var(--wine-800)); color: var(--gold-200); box-shadow: 0 10px 22px #5f1a2845; }
+.venue-btn.is-gold { background: linear-gradient(135deg, var(--gold-400), var(--gold-600)); color: var(--wine-900); box-shadow: 0 10px 22px #aa7a3f45; }
+.venue-btn.is-ghost { background: transparent; color: var(--wine-700); border-color: #6b1f2b40; }
+.venue-btn.is-ghost:hover { background: var(--blush-50); border-color: var(--wine-700); }
+
+/* info panel */
+.venue-info { grid-area: info; display: flex; flex-direction: column; justify-content: center; padding: 34px 32px; border-radius: 22px; background: var(--paper); border: 1px solid #a8876c30; box-shadow: 0 20px 44px -26px #5f1a2870; }
+.venue-info .eyebrow { margin-bottom: 14px; color: var(--gold-700); }
+.venue-info h3 { margin: 0; font: 400 clamp(36px, 4vw, 52px)/1.05 var(--serif); color: var(--wine-800); }
+.venue-venue { margin: 8px 0 0; font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
+.venue-sessions { list-style: none; display: grid; gap: 10px; margin: 24px 0; padding: 0; }
+.venue-sessions li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 12px 18px; border-radius: 14px; background: linear-gradient(135deg, var(--ivory-100), var(--blush-50)); border: 1px solid #b58d5035; }
+.venue-sessions time { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.venue-sessions strong { font: 600 22px/1 var(--sans); letter-spacing: .02em; color: var(--wine-800); font-variant-numeric: tabular-nums; }
+.venue-sessions time span { font-size: 13px; color: var(--ink-soft); }
+.venue-sessions a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--wine-700); transition: background .25s; }
+.venue-sessions a:hover { background: #fff; }
+.venue-actions { display: grid; gap: 10px; }
+.venue-coords { margin: 18px 0 0; font-size: 11px; letter-spacing: .12em; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.venue-status { min-height: 20px; margin: 6px 0 0; font-size: 12px; color: var(--red-600); }
+
+.venue-tabs button:focus-visible, .venue-btn:focus-visible, .venue-engage:focus-visible, .venue-kind button:focus-visible, .venue-sessions a:focus-visible { outline: 3px solid var(--gold-600); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .venue-map { grid-template-columns: 1fr; grid-template-areas: "tabs" "frame" "info"; gap: 20px; }
+  .venue-tabs { justify-self: stretch; }
+  .venue-tabs button { flex: 1; justify-content: center; padding: 0 12px; }
+  .venue-info { padding: 26px 22px; }
+}
+@media (max-width: 700px) {
+  .location-section > .section { padding-block: 72px; }
+  .venue-stage { aspect-ratio: 1 / 1; flex: none; min-height: 300px; }
+  .venue-frame { padding: 10px; border-radius: 18px; }
+  .location-garland { right: 4%; width: 64px; }
+  .location-ornament { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .venue-snow, .venue-pin, .location-garland, .location-ornament, .venue-loading i { animation: none; }
+  .venue-btn, .venue-iframe, .venue-engage span { transition: none; }
+}
+@media (forced-colors: active) {
+  .venue-tabs button[aria-selected="true"], .venue-kind button[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
+@media print { .location-section { display: none; } }

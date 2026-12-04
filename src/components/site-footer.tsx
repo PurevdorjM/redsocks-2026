@@ -12,12 +12,13 @@ const flakes = Array.from({ length: 14 }, (_, i) => ({
 
 const quickLinks = [
   { href: "#event-details", label: "Баярын тов" },
+  { href: "#location", label: "Байршил" },
   { href: "#dress", label: "Хувцаслалт" },
   ...(invitation.programme.length > 0 ? [{ href: "#programme", label: "Хөтөлбөр" }] : []),
   { href: "#rsvp", label: "Бүртгэл" },
 ];
 
-const places = Array.from(new Map(invitation.sessions.map(s => [s.location, s])).values());
+const places = invitation.venues;
 
 export function SiteFooter() {
   return (
@@ -61,8 +62,8 @@ export function SiteFooter() {
             <h2>Байршил</h2>
             <ul>
               {places.map(s => (
-                <li key={s.location}>
-                  <a href={s.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`${s.location} газрын зураг нээх`}>{s.location} <Icon name="map" /></a>
+                <li key={s.id}>
+                  <a href={`#location-${s.id}`} aria-label={`${s.name} газрын зургийг сайтаас харах`}>{s.name} <Icon name="map" /></a>
                 </li>
               ))}
             </ul>

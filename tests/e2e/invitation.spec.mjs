@@ -69,7 +69,31 @@ test("three events show date, time, map and calendar links", async ({ page }) =>
   for (const href of ["ukhaa-khudag-24", "ukhaa-khudag-25", "tsagaan-khad-24"]) {
     await expect(cards.locator(`a[href="/api/calendar/${href}"]`)).toHaveCount(1); // the footer repeats these links, so scope to the cards
   }
-  await expect(cards.locator('a[href^="https://www.google.com/maps/"]')).toHaveCount(3);
+  await expect(cards.locator('a[href^="#location-"]')).toHaveCount(3); // cards open the on-page map, not a new tab
+});
+
+test("venue map: tap-to-load, tabs, hash links, copy and fallback", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+  await mockRsvp(page);
+  const googleRequests = [];
+  page.on("request", r => { if (r.url().includes("google.com/maps")) googleRequests.push(r.url()); });
+  await page.route("https://www.google.com/maps?**", route => route.fulfill({ contentType: "text/html", body: "<title>map</title>" }));
+  await page.goto("/#location-tsagaan-khad");
+  const tab = name => page.getByRole("tab", { name });
+  await expect(tab("Цагаан хад")).toHaveAttribute("aria-selected", "true"); // hash picks the tab
+  expect(googleRequests).toEqual([]); // nothing is fetched from Google until the guest asks
+  await page.getByRole("button", { name: "Газрын зургийг нээх" }).click();
+  await expect(page.locator(".venue-iframe")).toHaveAttribute("src", /q=42\.58748/);
+  await page.getByRole("button", { name: "Дагуул" }).click();
+  await expect(page.locator(".venue-iframe")).toHaveAttribute("src", /t=k/);
+  await tab("Ухаа худаг").click();
+  await expect(page.locator(".venue-sessions li")).toHaveCount(2);
+  await expect(page.getByRole("link", { name: "Чиглэл авах" })).toHaveAttribute("href", /dir\/\?api=1&destination=43\.717/);
+  await expect(page.getByRole("button", { name: "Газрын зургийг нээх" })).toBeVisible(); // each place loads on its own tap
+  await tab("Ухаа худаг").press("ArrowRight");
+  await expect(tab("Цагаан хад")).toBeFocused();
+  await page.getByRole("button", { name: "Координат хуулах" }).click();
+  await expect(page.locator(".venue-status")).toContainText("42.58748");
 });
 
 test("music is not requested until the guest acts", async ({ page }) => {
