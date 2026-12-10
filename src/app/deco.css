@@ -9,9 +9,9 @@
 .deco-garland { top: 104px; right: 0; width: clamp(104px, 13vw, 200px); transform-origin: 50% 0; filter: drop-shadow(0 12px 14px #19040a55); animation: garland-sway 7s ease-in-out infinite; }
 .deco-ornament { filter: drop-shadow(0 10px 12px #19040a66); animation: ornament-float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite; }
 .orn-gold { width: clamp(46px, 5.2vw, 78px); top: 56%; left: 3%; --dur: 6.5s; }
-.orn-silver { width: clamp(30px, 3.4vw, 52px); top: 13%; left: 46%; --dur: 7.5s; --delay: -2s; opacity: .95; }
+.orn-silver { width: clamp(30px, 3.4vw, 52px); top: 19%; left: 13%; --dur: 7.5s; --delay: -2s; opacity: .95; }
 .orn-ribbon { width: clamp(52px, 6vw, 92px); bottom: 12%; right: 5%; --dur: 8s; --delay: -3.5s; }
-.deco-stars { width: clamp(70px, 9vw, 130px); top: 21%; left: 36%; animation: stars-twinkle 4.5s ease-in-out infinite; opacity: .9; }
+.deco-stars { width: clamp(70px, 9vw, 130px); top: 31%; left: 6%; animation: stars-twinkle 4.5s ease-in-out infinite; opacity: .9; }
 
 /* ── welcome / programme corners ──────────────────────────────────── */
 .deco-band { position: relative; }
@@ -90,7 +90,7 @@
 @media (max-width: 700px) {
   .deco-garland { top: 100px; width: 72px; }
   .orn-gold { top: 62%; left: 2%; }
-  .orn-silver { top: 9%; left: auto; right: 24%; }
+  .orn-silver { top: 13%; left: auto; right: 24%; }
   .orn-ribbon { bottom: 4%; right: 2%; }
   .deco-stars { top: 26%; left: auto; right: 6%; width: 64px; }
   .deco-layer > .deco-berries { width: 96px; right: 0; }
@@ -143,7 +143,6 @@
   .deco-layer .deco-berries, .deco-layer .deco-frost, .deco-layer .deco-garland, .deco-layer .deco-stars, .cover-deco .deco-garland, .cover-deco .deco-stars { translate: 0 var(--drift); }
 
   /* hero lifts and softens while the cover leaves */
-  .hero-art { animation: hero-leave linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
   .hero-copy { animation: copy-leave linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
 
   /* the truck rolls into its arch as the scene arrives */
@@ -156,7 +155,6 @@
 @keyframes progress-grow { to { transform: scaleX(1); } }
 @keyframes drift-layer { from { --drift: -26px; } to { --drift: 54px; } }
 @keyframes drift-hero { from { --drift: 0px; } to { --drift: 90px; } }
-@keyframes hero-leave { to { translate: 0 -48px; opacity: .25; } }
 @keyframes copy-leave { to { translate: 0 -28px; opacity: .2; } }
 @keyframes truck-roll { from { translate: -9% 0; } to { translate: 0 0; } }
 @keyframes card-settle { from { rotate: 3deg; translate: 0 36px; opacity: .35; } to { rotate: 0deg; translate: 0 0; opacity: 1; } }
@@ -164,12 +162,7 @@
 /* ── pointer / tilt depth (--px, --py from hero-parallax.tsx, -1 to 1) ──
    `translate` for layers whose animation uses `transform`, `transform` for layers whose animation uses `translate`. */
 .cover { --px: 0; --py: 0; }
-.hero-sock { translate: calc(var(--px) * 16px) calc(var(--py) * 12px); }
-.art-halo { translate: calc(var(--px) * -10px) calc(var(--py) * -8px); }
-.orbit-one { translate: calc(var(--px) * -14px) calc(var(--py) * -10px); }
-.orbit-two { translate: calc(var(--px) * 9px) calc(var(--py) * 7px); }
-.art-year { translate: calc(var(--px) * -8px) calc(var(--py) * -6px); }
-.gift-tag { translate: calc(var(--px) * 26px) calc(var(--py) * 20px); }
+.hero-logo { translate: calc(var(--px) * 12px) calc(var(--py) * 8px); }
 .art-spark { translate: calc(var(--px) * 30px) calc(var(--py) * 24px); }
 .cover-deco .deco-garland { transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -6px), 0); }
 .cover-deco .deco-stars { transform: translate3d(calc(var(--px) * 22px), calc(var(--py) * 16px), 0); }
@@ -178,5 +171,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display: none; }
-  .deco-layer, .cover-deco, .hero-art, .hero-copy, .winter-truck, .dress-card { animation: none; }
+  .deco-layer, .cover-deco, .hero-copy, .winter-truck, .dress-card { animation: none; }
 }

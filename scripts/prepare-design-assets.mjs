@@ -5,7 +5,8 @@ await mkdir("public/images", { recursive: true });
 for (const [source, target, width, quality] of [
   ["socks.png", "festive-sock.webp", 700, 86],
   ["dump snow 3.png", "winter-truck.webp", 1200, 86],
-  ["red socks logo wight.png", "brand-white.webp", 720, 88],
+  ["red socks logo wight.png", "brand-white.webp", 1600, 88],
+  ["logo.png", "company-white.webp", 480, 100], // company logo, white; the source is only 466px wide, so it is never enlarged
 ]) {
   const info = await sharp(`project-docs/Red Socks/${source}`).trim().resize({ width, withoutEnlargement: true }).webp({ quality }).toFile(`public/images/${target}`);
   console.log(`${target}: ${info.width} × ${info.height}, ${info.size} bytes`);

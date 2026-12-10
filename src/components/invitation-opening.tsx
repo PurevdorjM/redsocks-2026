@@ -99,28 +99,31 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
           <Image className="deco deco-stars" src="/images/deco/stars.webp" alt="" width={640} height={300} sizes="130px" />
         </div>
         <nav className="topbar" aria-label="Урилгын цэс">
-          <a href="#home" className="brand-link" aria-label="Red Socks нүүр">
-            <Image src="/images/brand-white.webp" alt="Red Socks" width={240} height={92} sizes="160px" />
+          <a href="#home" className="brand-link" aria-label="Energy Resources · нүүр">
+            <Image src="/images/company-white.webp" alt="Energy Resources" width={428} height={89} sizes="170px" />
           </a>
           <div className="nav-links"><a href="#event-details">Хэзээ, хаана</a><a href="#rsvp" className="nav-rsvp">Бүртгүүлэх <Icon name="arrow" /></a></div>
         </nav>
         <div className="hero-layout">
           <div className="hero-copy">
             <p className="eyebrow"><Icon className="tiny-star-icon" name="spark" size={16} /> Шинэ жилийн баяр · 2026 / 27</p>
-            <h1 id="cover-title">Хамтдаа<br /><em>гэрэлтэх</em><br />үдэш<span className="gold-dot">.</span></h1>
+            <div className="hero-mark">
+              <h1 id="cover-title" className="hero-logo">
+                <span className="hero-logo-float">
+                  {/* unoptimized: the shine below masks itself with the very same file, so it downloads once */}
+                  <Image src="/images/brand-white.webp" alt="Red Socks" width={1600} height={613} unoptimized preload loading="eager" fetchPriority="high" />
+                  <span className="hero-logo-shine" aria-hidden="true" />
+                </span>
+              </h1>
+              <Icon className="art-spark spark-one" name="spark" size={34} /><Icon className="art-spark spark-two" name="spark" size={54} /><Icon className="art-spark spark-three" name="spark" size={22} />
+            </div>
+            <p className="hero-tagline">Хамтдаа <em>гэрэлтэх</em> үдэш<span className="gold-dot">.</span></p>
             <p className="hero-description">Хамтдаа бүтээсэн бүхнээ дурсаж,<br />ирэх оноо хамтдаа угтъя.</p>
             <div className="hero-actions">
               <button className="button button-cream" onClick={openGift} disabled={state === "opening"}>{state === "opening" ? "Урилга нээгдэж байна…" : "Бэлгээ нээх"}<Icon name="arrow" /></button>
               <a className="cover-skip" href="#invitation" onClick={event => { event.preventDefault(); showInvitation(); }}>Урилгыг үзэх <Icon name="down" /></a>
             </div>
             <span className="sr-only" role="status">{state === "opening" ? "Урилгыг нээж байна…" : ""}</span>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-halo" /><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-            <span className="art-year">2027</span>
-            <Image className="hero-sock" src="/images/festive-sock.webp" alt="" width={700} height={1025} sizes="(max-width: 700px) 65vw, 420px" preload loading="eager" fetchPriority="high" />
-            <Icon className="art-spark spark-one" name="spark" size={46} /><Icon className="art-spark spark-two" name="spark" size={74} /><Icon className="art-spark spark-three" name="spark" size={23} />
-            <div className="gift-tag"><span>Танд</span><strong>ЗОРИУЛАВ</strong><Icon name="spark" /></div>
           </div>
         </div>
         <div className="cover-bottom"><p>Ухаа худаг <Icon name="spark" size={12} /> Цагаан хад</p><a href="#event-details">12.24 — 12.25 <Icon name="down" /></a></div>
