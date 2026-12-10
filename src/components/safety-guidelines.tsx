@@ -9,7 +9,7 @@ export function SafetyGuidelines() {
       <Image className="safety-deco" src="/images/deco/ornament-silver.webp" alt="" width={300} height={202} sizes="64px" />
       <div className="section">
         <div className="section-heading" data-reveal>
-          <div><p className="eyebrow">05 / Баярын дэг журам</p><h2 id="safety-title">Баярыг аюулгүй,<br /><em>дурсамж дүүрэн.</em></h2></div>
+          <div><p className="eyebrow">06 / Баярын дэг журам</p><h2 id="safety-title">Баярыг аюулгүй,<br /><em>дурсамж дүүрэн.</em></h2></div>
           <p className="section-description">{safety.lead}</p>
         </div>
         <ul className="safety-grid">

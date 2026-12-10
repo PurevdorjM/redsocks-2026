@@ -241,7 +241,7 @@ test.describe("automatic tour", () => {
     await expect(toggle).toHaveAttribute("aria-pressed", "true", { timeout: 5000 });
     const before = await page.evaluate(() => scrollY);
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 5000 }).toBeGreaterThan(before + 20);
-    await expect(page.locator(".journey-where")).toContainText("/6");
+    await expect(page.locator(".journey-where")).toContainText("/7");
     // The guest takes over: the tour holds still.
     await page.mouse.move(100, 300);
     await page.mouse.wheel(0, -200);
@@ -377,3 +377,15 @@ test("safety guidelines sit between the programme and the RSVP, and the footer l
   await expect(page.locator('footer a[href="#safety"]')).toHaveCount(1);
 });
 
+test("the raffle notice sits between the programme and the safety notes, and the footer links to it", async ({ page }) => {
+  await mockRsvp(page);
+  await page.goto("/");
+  const section = page.locator("#lottery");
+  await expect(section.getByRole("heading", { level: 2 })).toContainText("Сугалаанд");
+  await expect(section.locator("time")).toHaveText(["17:30", "20:00"]);
+  await expect(section.getByRole("listitem")).toHaveCount(6);
+  const order = await page.evaluate(() => ["programme", "lottery", "safety"].map(id => document.getElementById(id).getBoundingClientRect().top + scrollY));
+  expect(order[0]).toBeLessThan(order[1]);
+  expect(order[1]).toBeLessThan(order[2]);
+  await expect(page.locator('footer a[href="#lottery"]')).toHaveCount(1);
+});
