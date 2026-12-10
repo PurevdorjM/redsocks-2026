@@ -117,8 +117,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
               </h1>
               <Icon className="art-spark spark-one" name="spark" size={34} /><Icon className="art-spark spark-two" name="spark" size={54} /><Icon className="art-spark spark-three" name="spark" size={22} />
             </div>
-            <p className="hero-tagline">Хамтдаа <em>гэрэлтэх</em> үдэш<span className="gold-dot">.</span></p>
-            <p className="hero-description">Хамтдаа бүтээсэн бүхнээ дурсаж,<br />ирэх оноо хамтдаа угтъя.</p>
+            <p className="hero-description">Хамтдаа бүтээсэн бүхнээ дурсаж, ирэх оноо хамтдаа угтъя.</p>
             <div className="hero-actions">
               <button className="button button-cream" onClick={openGift} disabled={state === "opening"}>{state === "opening" ? "Урилга нээгдэж байна…" : "Бэлгээ нээх"}<Icon name="arrow" /></button>
               <a className="cover-skip" href="#invitation" onClick={event => { event.preventDefault(); showInvitation(); }}>Урилгыг үзэх <Icon name="down" /></a>
