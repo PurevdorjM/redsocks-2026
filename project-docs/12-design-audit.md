@@ -112,3 +112,7 @@ Lighthouse mobile (4 ажиллуулалт): Performance **92 / 98 / 95 / 98** 
 ## Update 8 — Token consolidation
 
 `polish.css`-ийн hardcode өнгө/хэмжээг `globals.css :root` дахь нэрлэсэн токен болгон нэгтгэсэн: `--muted` (#645458, override устсан), `--gold-text`, `--gold-text-soft`, `--gold-text-on-dark`, `--ink-warm`, `--ink-deep-warm`, `--ink-copy`, `--ink-coords`, `--focus-ring`, `--tap-min`. Давхардсан `.intro-copy` override-г устгасан. Харагдах өөрчлөлтгүй: axe 0 зөрчил, пиксел контраст 0, lint 0 алдаа. Шинэ өнгө нэмэхдээ эдгээр токеныг ашиглана.
+
+## Update 9 — Keyboard script + manual checklist
+
+`npm run check:keyboard` (`scripts/check-keyboard.mjs`) Tab-аар хуудсыг бүтнээр туулж, нуугдсан элемент дээр фокус орох, фокусын индикаторгүй элемент, урхи, scroll-д ороогүй фокусыг шалгана. Үр дүн: mobile 44, desktop 45 зогсоц, 0 асуудал. NVDA/гар шалгалтын жагсаалт: [13-a11y-manual-checklist.md](13-a11y-manual-checklist.md).
