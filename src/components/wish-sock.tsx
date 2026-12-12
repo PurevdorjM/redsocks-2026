@@ -43,7 +43,7 @@ export function WishSock() {
         <Image className="deco deco-stars" src="/images/deco/stars.webp" alt="" width={640} height={300} sizes="120px" />
       </div>
       <div className="wish-inner">
-        <p className="eyebrow"><Icon name="gift" size={16} /> Оймс дүүрэн ерөөл</p>
+        <p className="eyebrow"><Icon name="gift" size={16} /> 07 / Оймс дүүрэн ерөөл</p>
         <h2 id="wish-title">Шинэ жилийн<br /><em>ерөөлөө нээгээрэй</em></h2>
         {days && !days.started && <p className="wish-days"><Icon name="snowflake" /> Шинэ жил хүртэл <strong>{days.days}</strong> хоног</p>}
         <p className="wish-lead">Оймсыг товшоод Red Socks-ийн баярын ерөөлөөс нэгийг нээгээрэй.</p>

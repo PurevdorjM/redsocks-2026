@@ -390,3 +390,23 @@ test("the raffle notice sits between the programme and the safety notes, and the
   expect(order[1]).toBeLessThan(order[2]);
   await expect(page.locator('footer a[href="#lottery"]')).toHaveCount(1);
 });
+
+test("phone: sticky bar appears after the cover, jumps to the form, and hides there", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the bar is phone-only");
+  await mockRsvp(page);
+  await page.goto("/");
+  const bar = page.locator(".sticky-rsvp");
+  await expect(bar).not.toHaveClass(/is-visible/);
+  await page.locator("#event-details").scrollIntoViewIfNeeded();
+  await expect(bar).toHaveClass(/is-visible/);
+  await bar.click();
+  await expect(page.locator("#rsvp")).toBeInViewport();
+  await expect(bar).not.toHaveClass(/is-visible/);
+});
+
+test("section numbers run 01 to 08 without gaps", async ({ page }) => {
+  await mockRsvp(page);
+  await page.goto("/");
+  const numbers = await page.locator(".eyebrow").evaluateAll(list => list.map(e => (e.textContent.match(/^\s*(\d\d) \//) ?? [])[1]).filter(Boolean));
+  expect(numbers).toEqual(["01", "02", "03", "04", "05", "06", "07", "08"]);
+});
