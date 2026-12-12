@@ -102,3 +102,9 @@
 | Speed Index | 4.3 s | 3.0–3.4 s |
 
 Туршилтын ажиллуулалтын хооронд ±20 оноо хэлбэлзэл байгаа тул дунджаар үнэлнэ. Үлдсэн main thread зардал: style/layout (~1.9 s throttle-тэй) — доод хэсгүүдийн deco/animation давхарга. Desktop өөрчлөгдөөгүй.
+
+## Update 7 — Mobile motion budget for the lower sections
+
+≤700px дээр scroll-driven drift/leave/settle, deco (garland, berries, frost, ornament, stars, helmet), scene/countdown/footer цас, хонх, wish-sock sway-г унтраасан (`polish.css`). Marquee, scroll-progress, truck-roll хэвээр.
+
+Lighthouse mobile (4 ажиллуулалт): Performance **92 / 98 / 95 / 98** (өмнө 84–88), LCP 2.0 s (нэг хүйтэн 3.3 s), TBT 70–220 ms, CLS 0.001, Speed Index ~2.0 s. e2e 63 ногоон, 1 skip.

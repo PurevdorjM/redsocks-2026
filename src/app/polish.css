@@ -102,3 +102,13 @@ html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transfo
   .hero-logo img { filter: none; }
   .hero-logo-float { filter: drop-shadow(0 14px 18px #19040a66); }
 }
+
+/* Phone budget for the sections below the cover: still, not scrolling-linked. */
+@media (max-width: 700px) {
+  .deco-layer, .wish-section > .deco-layer, .hero-copy, .dress-card { animation: none; }   /* scroll-driven drift/leave/settle */
+  .deco-garland, .deco-berries, .deco-frost, .deco-ornament, .deco-stars,
+  .dress-helmet, .dress-ornament, .wish-section .deco-berries { animation: none; }
+  .scene-snow, .countdown-snow, .site-footer-snow { display: none; }
+  .programme-pending > svg.bell-swing { animation: none; }
+  .wish-sock img { animation: none; }
+}
