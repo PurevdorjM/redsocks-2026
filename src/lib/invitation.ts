@@ -39,8 +39,8 @@ export const invitation: {
     { id: "tsagaan-khad", name: "Цагаан хад", venue: "Цагаан хадны Галерей кемп", lat: 42.58748025333173, lng: 107.4891279254096 },
   ],
   sessions: [
-    { id: "ukhaa-khudag-24", venueId: "ukhaa-khudag", startsAt: "2026-12-24T19:00:00+08:00", location: "Ухаа худаг", venue: "Галерей кемпийн спорт заал", mapUrl: "https://www.google.com/maps/search/?api=1&query=43.71709316395676%2C105.56230668716213", mapStatus: "confirmed" },
-    { id: "ukhaa-khudag-25", venueId: "ukhaa-khudag", startsAt: "2026-12-25T19:00:00+08:00", location: "Ухаа худаг", venue: "Галерей кемпийн спорт заал", mapUrl: "https://www.google.com/maps/search/?api=1&query=43.71709316395676%2C105.56230668716213", mapStatus: "confirmed" },
-    { id: "tsagaan-khad-24", venueId: "tsagaan-khad", startsAt: "2026-12-25T19:00:00+08:00", location: "Цагаан хад", venue: "Цагаан хадны Галерей кемп", mapUrl: "https://www.google.com/maps/search/?api=1&query=42.58748025333173%2C107.4891279254096", mapStatus: "confirmed" },
+    { id: "ukhaa-khudag-24", venueId: "ukhaa-khudag", startsAt: "2026-12-24T18:00:00+08:00", location: "Ухаа худаг", venue: "Галерей кемпийн спорт заал", mapUrl: "https://www.google.com/maps/search/?api=1&query=43.71709316395676%2C105.56230668716213", mapStatus: "confirmed" },
+    { id: "ukhaa-khudag-25", venueId: "ukhaa-khudag", startsAt: "2026-12-25T18:00:00+08:00", location: "Ухаа худаг", venue: "Галерей кемпийн спорт заал", mapUrl: "https://www.google.com/maps/search/?api=1&query=43.71709316395676%2C105.56230668716213", mapStatus: "confirmed" },
+    { id: "tsagaan-khad-24", venueId: "tsagaan-khad", startsAt: "2026-12-25T18:00:00+08:00", location: "Цагаан хад", venue: "Цагаан хадны Галерей кемп", mapUrl: "https://www.google.com/maps/search/?api=1&query=42.58748025333173%2C107.4891279254096", mapStatus: "confirmed" },
   ],
 };

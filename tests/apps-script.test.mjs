@@ -43,8 +43,8 @@ function fixture({ open = true, closes = "2026-12-24T16:00:00+08:00", employees 
     "Ажилтнууд": makeSheet(RS_HEADERS.employees, emp),
     "Бүртгэл": makeSheet(RS_HEADERS.registrations, []),
     "Арга хэмжээ": makeSheet(RS_HEADERS.events, [
-      ["ukhaa-khudag-24", new Date("2026-12-24T19:00:00+08:00"), "Ухаа худаг", "Заал", new Date(closes), open],
-      ["ukhaa-khudag-25", new Date("2026-12-25T19:00:00+08:00"), "Ухаа худаг", "Заал", new Date(closes), open],
+      ["ukhaa-khudag-24", new Date("2026-12-24T18:00:00+08:00"), "Ухаа худаг", "Заал", new Date(closes), open],
+      ["ukhaa-khudag-25", new Date("2026-12-25T18:00:00+08:00"), "Ухаа худаг", "Заал", new Date(closes), open],
     ]),
   };
   const book = { getSheetByName: n => sheets[n] ?? null };

@@ -54,9 +54,9 @@ try {
       assert.equal(result.http, 409); assert.equal(result.code, "already_registered");
     });
   }
-  await run("White Rock calendar starts on December 25 at 19:00 UTC+08", async () => {
+  await run("White Rock calendar starts on December 25 at 18:00 UTC+08", async () => {
     const text = await (await fetch(`${base}/api/calendar/tsagaan-khad-24`)).text();
-    assert.ok(text.includes("DTSTART:20261225T110000Z"));
+    assert.ok(text.includes("DTSTART:20261225T100000Z"));
   });
   report.completed = true;
 } catch (error) {

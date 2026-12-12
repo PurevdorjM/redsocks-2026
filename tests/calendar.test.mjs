@@ -8,7 +8,7 @@ test("calendar uses each confirmed session and UTC conversion without inventing 
     const ics = buildCalendar(event, "2026-12-03T10:00:00Z");
     const unfolded = ics.replaceAll("\r\n ", "");
     assert.ok(unfolded.includes(`UID:${event.id}@red-socks-invitation`));
-    assert.ok(unfolded.includes(event.id === "ukhaa-khudag-24" ? "DTSTART:20261224T110000Z" : "DTSTART:20261225T110000Z"));
+    assert.ok(unfolded.includes(event.id === "ukhaa-khudag-24" ? "DTSTART:20261224T100000Z" : "DTSTART:20261225T100000Z"));
     assert.ok(!ics.includes("DTEND:"));
     assert.ok(ics.endsWith("END:VCALENDAR\r\n"));
     for (const line of ics.split("\r\n")) assert.ok(Buffer.byteLength(line, "utf8") <= 75);
