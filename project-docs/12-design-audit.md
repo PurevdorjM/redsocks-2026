@@ -88,3 +88,17 @@
 - CLS 0, хүртээмж 100 — өмнөх засварууд баталгаажлаа.
 
 Дараагийн боломжит алхам: cover дээрх animation/filter/particles-ийг mobile-д багасгаж style/layout зардлыг хэмжих (animation toggle-той хамт шийднэ). Raw JSON: `docs/design-audit/lh/` (gitignored).
+
+## Update 6 — Mobile cover motion budget (Lighthouse mobile, 4× CPU)
+
+Өөрчлөлт (≤700px, `polish.css`): cover-ийн feTurbulence noise, logo shine mask, snowfall, sparkle/garland/ornament animation, scroll-driven drift унтраасан; logo-in fade-ийг арилгасан (LCP элемент); `.hero-description`-д 3 мөрийн min-height (font swap CLS); sparkle видеог phone өргөнд ачаалахгүй; cover-ийн лого `unoptimized` (178 KB) байсныг `sizes` + `quality=90`-тэй оновчилсон.
+
+| | Өмнө | Дараа (3 ажиллуулалт) |
+|---|---|---|
+| Performance | 68 | 84–88 (нэг хүйтэн ажиллуулалт 66, машины шуугиан) |
+| LCP | 3.5 s | 2.1 s |
+| TBT | 890 ms | 430–520 ms |
+| CLS | 0 | 0 |
+| Speed Index | 4.3 s | 3.0–3.4 s |
+
+Туршилтын ажиллуулалтын хооронд ±20 оноо хэлбэлзэл байгаа тул дунджаар үнэлнэ. Үлдсэн main thread зардал: style/layout (~1.9 s throttle-тэй) — доод хэсгүүдийн deco/animation давхарга. Desktop өөрчлөгдөөгүй.

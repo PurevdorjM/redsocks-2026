@@ -7,7 +7,7 @@ type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 function allowed() {
   const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
   const slow = !!connection?.saveData || /(^|-)(2g|3g)$/.test(connection?.effectiveType ?? "");
-  return !slow && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return !slow && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !window.matchMedia("(max-width: 700px)").matches;
 }
 function subscribe(onChange: () => void) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -17,7 +17,7 @@ function subscribe(onChange: () => void) {
 
 /**
  * A soft golden sparkle loop over the hero. It is only fetched when it will not hurt: no reduced motion,
- * no data-saver, no 2G/3G link. It plays only while the hero is on screen and the tab is visible.
+ * no data-saver, no 2G/3G link, and not on a phone-width screen. It plays only while the hero is on screen and the tab is visible.
  */
 export function HeroParticles() {
   const enabled = useSyncExternalStore(subscribe, allowed, () => false);

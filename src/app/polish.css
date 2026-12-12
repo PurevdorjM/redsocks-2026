@@ -88,3 +88,17 @@ html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transfo
 .intro-copy { color: #695a5d; }
 /* these two sit on the dark wine dress section: the light-surface gold above would be unreadable there */
 .dress-layout .eyebrow, .dress-card .eyebrow { color: #e0c597; }
+
+/* Phone cover budget: keep the logo float + halo, drop the costly extras (measured with Lighthouse, 4x CPU). */
+@media (max-width: 700px) {
+  .cover::after { display: none; }                       /* feTurbulence noise raster */
+  .hero-logo-shine { display: none; }                    /* masked, repainting gradient */
+  .snowfall { display: none; }
+  .art-spark { animation: none; opacity: .8; }
+  .cover-deco .deco-garland, .cover-deco .deco-stars, .cover-deco .deco-ornament { animation: none; }
+  .cover-deco { animation: none; }                       /* scroll-driven drift */
+  .hero-logo { animation: none; }                       /* LCP element: paint it at full strength at once */
+  .hero-description { min-height: 5.2em; }              /* reserve 3 lines so the font swap cannot shift layout */
+  .hero-logo img { filter: none; }
+  .hero-logo-float { filter: drop-shadow(0 14px 18px #19040a66); }
+}

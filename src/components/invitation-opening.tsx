@@ -111,7 +111,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
               <h1 id="cover-title" className="hero-logo">
                 <span className="hero-logo-float">
                   {/* unoptimized: the shine below masks itself with the very same file, so it downloads once */}
-                  <Image src="/images/brand-white.webp" alt="Red Socks" width={1600} height={613} unoptimized preload loading="eager" fetchPriority="high" />
+                  <Image src="/images/brand-white.webp" alt="Red Socks" width={1600} height={613} sizes="(max-width: 700px) 92vw, 640px" quality={90} preload loading="eager" fetchPriority="high" />
                   <span className="hero-logo-shine" aria-hidden="true" />
                 </span>
               </h1>
