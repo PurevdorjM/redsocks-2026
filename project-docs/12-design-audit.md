@@ -66,3 +66,25 @@
 - Өөрийн өмнөх засварын регресс олдсон: eyebrow-ийн шинэ цайвар-дэвсгэрийн өнгө хар ягаан «Хувцаслалт» хэсэгт 2.3:1 болсон байсан → тэр хэсэгт тусад нь цайвар өнгө.
 - `npm run check:contrast` (`scripts/check-contrast-images.mjs`): axe-ийн шалгаж чадахгүй градиент/зурган дэвсгэр дээрх бичвэрийг бодит пиксел дээр хэмждэг (бүх бичвэрийг нууж, scroll-ийн слайс бүрийг зураглан, бичвэрийн хайрцгийн 15-р перцентил контрастыг тооцно). Үр дүн: 0 зөрчил (decorative `aria-hidden` хасагдсан).
 - Дутуу: дэлгэц уншигч (NVDA) болон keyboard-ээр гараар шалгаагүй; axe-ийн «need review» 1 зүйл нь дээрх зураг дэвсгэртэй контраст, пикселийн шалгалтаар хаагдсан.
+
+## Update 5 — Lighthouse (production build, localhost, 2026-12-12)
+
+| Хэмжүүр | Mobile (4× CPU throttle) | Desktop |
+|---|---|---|
+| Performance | 68 | 97 |
+| Accessibility | 100 | 100 |
+| Best practices | 100 | 100 |
+| SEO | 66 | 66 |
+| LCP | 3.5 s | 1.1 s |
+| CLS | 0 | 0 |
+| TBT | 890 ms | 10 ms |
+| FCP | 1.4 s | 0.5 s |
+| Speed Index | 4.3 s | 1.4 s |
+| Нийт хэмжээ | 1,075 KiB | 1,008 KiB |
+
+- **SEO 66** нь «Page is blocked from indexing» гэсэн нэг дүрмээс. Локал орчинд `isPreview` асаалттай (`robots: index:false`) тул энэ нь санаатай; production-д `isPreview` унтарсан эсэхийг deploy-ийн өмнө шалгана.
+- **LCP элемент** нь cover-ийн лого зураг (`.hero-logo-float img`). `fetchpriority=high` тавигдсан, eager, анхны HTML-д байгаа. TTFB 26 ms, ачаалалт ~150 ms, харин **element render delay ≈ 850 ms**. Иймд зургийн хэмжээ/`sizes` биш, main thread завгүй байгаа нь шалтгаан.
+- **Main thread (mobile)**: style/layout ≈ 4.8 s, paint/composite ≈ 3.1 s, script evaluation ≈ 1.0 s (throttle-тэй). JS-ээс илүү CSS (олон animation, filter, deco давхарга) нөлөөтэй.
+- CLS 0, хүртээмж 100 — өмнөх засварууд баталгаажлаа.
+
+Дараагийн боломжит алхам: cover дээрх animation/filter/particles-ийг mobile-д багасгаж style/layout зардлыг хэмжих (animation toggle-той хамт шийднэ). Raw JSON: `docs/design-audit/lh/` (gitignored).
