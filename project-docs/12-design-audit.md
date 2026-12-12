@@ -116,3 +116,9 @@ Lighthouse mobile (4 ажиллуулалт): Performance **92 / 98 / 95 / 98** 
 ## Update 9 — Keyboard script + manual checklist
 
 `npm run check:keyboard` (`scripts/check-keyboard.mjs`) Tab-аар хуудсыг бүтнээр туулж, нуугдсан элемент дээр фокус орох, фокусын индикаторгүй элемент, урхи, scroll-д ороогүй фокусыг шалгана. Үр дүн: mobile 44, desktop 45 зогсоц, 0 асуудал. NVDA/гар шалгалтын жагсаалт: [13-a11y-manual-checklist.md](13-a11y-manual-checklist.md).
+
+## Update 10 — Shorter phone page (first pass)
+
+Phone (≤700px) page height 14,423 → 13,851 px (−4%), контент хасалгүй: countdown tile-ийг нарийн зурвас болгосон (3 карт), footer-ийн «Байршил» багана (карт/газрын зургийн линктэй давхардсан) нуусан, safety картын icon багана арилгаж нягтруулсан, сугалааны stub-ийн padding багасгасан. axe 0, пиксел контраст 0, keyboard 0 асуудал, e2e 63 ногоон.
+
+Хамгийн урт хэсгүүд (phone): safety 2,308 · welcome 1,516 · rsvp 1,554 · location 1,418 · footer 1,193 · lottery 1,220 · events 1,777 px. Цаашид том хэмжээгээр богиносгох бол (брэндийн/агуулгын шийдвэр): safety-г accordion болгох, welcome-ийн winter-scene-ийг phone-д нуух, countdown-ыг карт тус бүр биш нэг удаа үзүүлэх.

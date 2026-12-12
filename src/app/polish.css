@@ -110,3 +110,21 @@ html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transfo
   .programme-pending > svg.bell-swing { animation: none; }
   .wish-sock img { animation: none; }
 }
+
+/* Shorter phone page: same content, less repeated chrome. */
+@media (max-width: 700px) {
+  /* the three event cards each carry a countdown tile row: keep it, but as a slim strip */
+  .countdown-wrap { min-height: 0; padding: 12px 0 14px; }
+  .countdown-title { margin-bottom: 8px; }
+  .countdown-unit { min-height: 52px; padding: 6px 2px; gap: 2px; }
+  .countdown-unit strong { font-size: 24px; }
+  /* footer map links repeat the "Байршил харах" links on the cards and the map tabs */
+  .footer-col-places { display: none; }
+  .site-footer-cols { padding-block: 24px; gap: 20px; }
+  /* safety and raffle: tighter cards, no icon column */
+  .safety-grid { gap: 12px; }
+  .safety-card { grid-template-columns: 1fr; padding: 20px 20px 18px; }
+  .safety-card .safety-icon { display: none; }
+  .safety-card ul { grid-column: 1; margin-top: 10px; gap: 6px; }
+  .lottery-stub { padding-block: 20px; }
+}

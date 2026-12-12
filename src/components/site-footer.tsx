@@ -60,7 +60,7 @@ export function SiteFooter() {
             <h2>Шууд холбоос</h2>
             <ul>{quickLinks.map(l => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>
           </div>
-          <div>
+          <div className="footer-col-places">
             <h2>Байршил</h2>
             <ul>
               {places.map(s => (
