@@ -33,7 +33,7 @@ const NOW = Date.parse("2026-12-10T12:00:00+08:00");
 const U1 = "74037bb4-48aa-428b-869d-7607112c98b2";
 const U2 = "5b0e6a64-0e5c-4c3b-9a57-0f7a9d5d3b11";
 
-function fixture({ open = true, closes = "2026-12-24T16:00:00+08:00", employees } = {}) {
+function fixture({ open = true, closes = "2026-12-24T17:00:00+08:00", employees } = {}) {
   const { rsProcess, RS_HEADERS } = load();
   const emp = employees ?? [
     ["000123", "АБ12345678", "Бат", "Болд", "Инженер", "Засвар"],
@@ -56,7 +56,7 @@ function fixture({ open = true, closes = "2026-12-24T16:00:00+08:00", employees 
 test("status is ready only while a checkbox is on and the deadline has not passed", () => {
   assert.equal(fixture().call("status").ready, true);
   assert.equal(fixture({ open: false }).call("status").ready, false);
-  assert.equal(fixture().call("status", undefined, Date.parse("2026-12-24T16:00:00+08:00")).ready, false);
+  assert.equal(fixture().call("status", undefined, Date.parse("2026-12-24T17:00:00+08:00")).ready, false);
 });
 
 test("saves one row, keeps leading zero in employee ID, and takes names from the roster", () => {
@@ -94,7 +94,7 @@ test("closed checkbox, passed deadline and unknown session never write", () => {
   const closed = fixture({ open: false });
   assert.equal(closed.call("register", closed.reg()).code, "closed");
   const late = fixture();
-  assert.equal(late.call("register", late.reg(), Date.parse("2026-12-24T16:00:01+08:00")).code, "closed");
+  assert.equal(late.call("register", late.reg(), Date.parse("2026-12-24T17:00:01+08:00")).code, "closed");
   const unknown = fixture();
   assert.equal(unknown.call("register", unknown.reg({ sessionId: "nope" })).code, "invalid");
   assert.equal(closed.regs.length + late.regs.length + unknown.regs.length, 0);

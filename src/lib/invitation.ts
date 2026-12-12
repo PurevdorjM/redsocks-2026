@@ -20,7 +20,7 @@ export const invitation: {
   dressColors: "Улаан, цагаан өнгө орсон байх",
   timeZone: "Asia/Ulaanbaatar",
   media: { introVideoSrc: null, musicSrc: "/media/suld-modnii-duu.mp3" },
-  rsvp: { closesAt: "2026-12-24T16:00:00+08:00" },
+  rsvp: { closesAt: "2026-12-24T17:00:00+08:00" },
   programme: [
     { time: "17:30–18:00", title: "Зочид, ажилтнуудыг хүлээн авах" },
     { time: "18:00–18:30", title: "Нээлтийн арга хэмжээ" },

@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { invitation } from "../src/lib/invitation.ts";
 
-test("RSVP closes 16:00 Ulaanbaatar on 2026-12-24, before every session starts", () => {
-  assert.equal(invitation.rsvp.closesAt, "2026-12-24T16:00:00+08:00");
+test("RSVP closes 17:00 Ulaanbaatar on 2026-12-24, before every session starts", () => {
+  assert.equal(invitation.rsvp.closesAt, "2026-12-24T17:00:00+08:00");
   const closes = Date.parse(invitation.rsvp.closesAt);
   for (const s of invitation.sessions) assert.ok(Date.parse(s.startsAt) > closes, s.id);
 });

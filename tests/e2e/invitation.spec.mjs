@@ -35,7 +35,7 @@ test("loads without console errors or hydration mismatches", async ({ page }) =>
   await mockRsvp(page);
   await page.goto("/");
   await expect(page.locator("#rsvp-session")).toBeVisible();
-  await expect(page.locator(".rsvp-deadline")).toHaveText("Бүртгэлийн эцсийн хугацаа: 2026 оны 12 дугаар сарын 24-ний 16:00");
+  await expect(page.locator(".rsvp-deadline")).toHaveText("Бүртгэлийн эцсийн хугацаа: 2026 оны 12 дугаар сарын 24-ний 17:00");
   expect(problems).toEqual([]);
 });
 
