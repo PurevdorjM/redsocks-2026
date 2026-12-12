@@ -410,3 +410,27 @@ test("section numbers run 01 to 08 without gaps", async ({ page }) => {
   const numbers = await page.locator(".eyebrow").evaluateAll(list => list.map(e => (e.textContent.match(/^\s*(\d\d) \//) ?? [])[1]).filter(Boolean));
   expect(numbers).toEqual(["01", "02", "03", "04", "05", "06", "07", "08"]);
 });
+
+test("phone: safety notes fold into an accordion, emphasised ones start open; wide screens show all", async ({ page }, testInfo) => {
+  await mockRsvp(page);
+  await page.goto("/");
+  const cards = page.locator("#safety .safety-card");
+  await expect(cards).toHaveCount(8);
+  if (testInfo.project.name.startsWith("desktop")) {
+    await expect(page.locator("#safety .safety-toggle")).toHaveCount(0);
+    await expect(page.locator("#safety .safety-card ul:visible")).toHaveCount(8);
+    return;
+  }
+  const toggles = page.locator("#safety .safety-toggle");
+  await expect(toggles).toHaveCount(8);
+  await expect(page.locator('#safety .safety-card[data-emphasis="true"] .safety-toggle[aria-expanded="true"]')).toHaveCount(2);
+  const first = toggles.first();
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+  await first.scrollIntoViewIfNeeded();
+  await first.click();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(cards.first().locator("ul")).toBeVisible();
+  await first.press("Enter");
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+  await expect(cards.first().locator("ul")).toBeHidden();
+});

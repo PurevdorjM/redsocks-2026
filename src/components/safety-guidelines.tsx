@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { Icon } from "@/components/icon";
+import { SafetyCard } from "@/components/safety-card";
 import { safety } from "@/lib/safety";
 
-/** Conduct and safety notes. Static content: no client JS. */
+/** Conduct and safety notes. Static content; each card is a small client island so it can fold on phones. */
 export function SafetyGuidelines() {
   return (
     <section className="safety-section" id="safety" aria-labelledby="safety-title">
@@ -13,13 +14,7 @@ export function SafetyGuidelines() {
           <p className="section-description">{safety.lead}</p>
         </div>
         <ul className="safety-grid">
-          {safety.groups.map(group => (
-            <li className="safety-card" data-emphasis={group.emphasis ? "true" : undefined} key={group.id} data-reveal>
-              <span className="safety-icon" aria-hidden="true"><Icon name={group.icon} size={22} /></span>
-              <h3>{group.title}</h3>
-              <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
-            </li>
-          ))}
+          {safety.groups.map(group => <SafetyCard key={group.id} group={group} />)}
         </ul>
         <p className="safety-closing" data-reveal><Icon name="spark" size={16} /><span>{safety.closing}</span></p>
       </div>

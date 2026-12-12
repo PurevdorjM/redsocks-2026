@@ -122,3 +122,9 @@ Lighthouse mobile (4 ажиллуулалт): Performance **92 / 98 / 95 / 98** 
 Phone (≤700px) page height 14,423 → 13,851 px (−4%), контент хасалгүй: countdown tile-ийг нарийн зурвас болгосон (3 карт), footer-ийн «Байршил» багана (карт/газрын зургийн линктэй давхардсан) нуусан, safety картын icon багана арилгаж нягтруулсан, сугалааны stub-ийн padding багасгасан. axe 0, пиксел контраст 0, keyboard 0 асуудал, e2e 63 ногоон.
 
 Хамгийн урт хэсгүүд (phone): safety 2,308 · welcome 1,516 · rsvp 1,554 · location 1,418 · footer 1,193 · lottery 1,220 · events 1,777 px. Цаашид том хэмжээгээр богиносгох бол (брэндийн/агуулгын шийдвэр): safety-г accordion болгох, welcome-ийн winter-scene-ийг phone-д нуух, countdown-ыг карт тус бүр биш нэг удаа үзүүлэх.
+
+## Update 11 — Safety accordion (phones)
+
+`SafetyCard` (`src/components/safety-card.tsx`, client): ≤700px дээр safety картын гарчиг нь `button[aria-expanded][aria-controls]` болж жагсаалтыг эвхэнэ; «Архи…», «Тээвэр» гэсэн 2 онцлох карт нээлттэй эхэлнэ. Өргөн дэлгэц болон hydration-ээс өмнө (JS-гүй) бүх агуулга нээлттэй, гарчиг энгийн текст. Phone хуудасны өндөр 13,851 → 13,154 px (анхны 14,423-аас −9%). axe 0, пиксел контраст 0, keyboard 0 асуудал (phone 50 зогсоц), e2e 65 ногоон + шинэ accordion тест.
+
+Анхаарах: phone дээр hydration-ийн дараа картууд эвхэгдэх тул доор байгаа хэсэг нэг удаа дээш шилжинэ (viewport-оос гадна учир CLS 0 хэвээр байх ёстой; Lighthouse-аар дахин хэмжинэ).

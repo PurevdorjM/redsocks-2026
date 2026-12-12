@@ -128,3 +128,15 @@ html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transfo
   .safety-card ul { grid-column: 1; margin-top: 10px; gap: 6px; }
   .lottery-stub { padding-block: 20px; }
 }
+
+/* Safety accordion (phones): the heading is a full-width button, the chevron turns when open. */
+.safety-toggle { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: var(--tap-min); cursor: pointer; border-radius: 8px; }
+.safety-toggle svg { transition: transform .25s var(--ease-out); }
+.safety-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.safety-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .safety-card[data-folded="true"] { padding-block: 8px 8px; }
+  .safety-card .safety-toggle { color: inherit; }
+  .safety-card[data-emphasis="true"] .safety-toggle { color: var(--gold-200); }
+}
+@media (prefers-reduced-motion: reduce) { .safety-toggle svg { transition: none; } }
