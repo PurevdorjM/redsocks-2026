@@ -108,3 +108,7 @@
 ≤700px дээр scroll-driven drift/leave/settle, deco (garland, berries, frost, ornament, stars, helmet), scene/countdown/footer цас, хонх, wish-sock sway-г унтраасан (`polish.css`). Marquee, scroll-progress, truck-roll хэвээр.
 
 Lighthouse mobile (4 ажиллуулалт): Performance **92 / 98 / 95 / 98** (өмнө 84–88), LCP 2.0 s (нэг хүйтэн 3.3 s), TBT 70–220 ms, CLS 0.001, Speed Index ~2.0 s. e2e 63 ногоон, 1 skip.
+
+## Update 8 — Token consolidation
+
+`polish.css`-ийн hardcode өнгө/хэмжээг `globals.css :root` дахь нэрлэсэн токен болгон нэгтгэсэн: `--muted` (#645458, override устсан), `--gold-text`, `--gold-text-soft`, `--gold-text-on-dark`, `--ink-warm`, `--ink-deep-warm`, `--ink-copy`, `--ink-coords`, `--focus-ring`, `--tap-min`. Давхардсан `.intro-copy` override-г устгасан. Харагдах өөрчлөлтгүй: axe 0 зөрчил, пиксел контраст 0, lint 0 алдаа. Шинэ өнгө нэмэхдээ эдгээр токеныг ашиглана.

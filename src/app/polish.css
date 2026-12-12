@@ -26,9 +26,9 @@ body:has(.rsvp-panel:focus-within) .sock-companion { opacity: 0; transform: tran
 }
 
 /* P1: touch targets of at least 44px. */
-.brand-link { min-height: 44px; }
-.nav-links .nav-rsvp { min-height: 44px; }
-.calendar-link { min-width: 44px; min-height: 44px; }
+.brand-link { min-height: var(--tap-min); }
+.nav-links .nav-rsvp { min-height: var(--tap-min); }
+.calendar-link { min-width: 44px; min-height: var(--tap-min); }
 .back-to-top { min-width: 44px; }
 
 /* P1: RSVP. One clear message per state instead of repeating the whole form. */
@@ -41,7 +41,7 @@ body:has(.rsvp-panel:focus-within) .sock-companion { opacity: 0; transform: tran
 .rsvp-form .feedback-saved { padding: 22px 18px; font-size: 17px; text-align: center; border-radius: 14px; }
 .rsvp-form .feedback-saved::before { content: "✓"; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 50%; background: #2f5a3b; color: #fff; font-size: 22px; }
 .rsvp-form .rsvp-receipt { overflow-wrap: anywhere; font-size: 12px; text-align: center; color: var(--muted); }
-.rsvp-form .connection-retry { min-height: 44px; font-size: 14px; }
+.rsvp-form .connection-retry { min-height: var(--tap-min); font-size: 14px; }
 
 /* P0: three event cards squeezed at tablet width pushed the page 46px wide. Let the grid shrink, and stack the cards below 900px. */
 .detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -61,7 +61,7 @@ body:has(.rsvp-panel:focus-within) .sock-companion { opacity: 0; transform: tran
 }
 @media print { .sticky-rsvp { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sticky-rsvp { transition: none; } }
-.cover-bottom a { min-height: 44px; display: inline-flex; align-items: center; }
+.cover-bottom a { min-height: var(--tap-min); display: inline-flex; align-items: center; }
 
 /* Regression fix + spacing found in the second review pass. */
 .rsvp-form fieldset fieldset { margin-top: 22px; }
@@ -74,20 +74,18 @@ html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transfo
 /* RSVP error summary: just the names of the fields to fix, as tappable chips; the reason sits under each field. */
 .rsvp-form .error-summary ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin-top: 10px; }
 .rsvp-form .error-summary li { margin: 0; }
-.rsvp-form .error-summary li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rose-200); border-radius: var(--radius-pill); background: #fff; text-decoration: none; }
+.rsvp-form .error-summary li a { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 14px; border: 1px solid var(--rose-200); border-radius: var(--radius-pill); background: #fff; text-decoration: none; }
 .rsvp-form .error-summary li a:hover { background: var(--blush-50); }
 
 /* Contrast: small gold/grey text on light surfaces now reaches 4.5:1 (checked with a script, see the audit). */
-:root { --muted: #645458; }
-.section .eyebrow, .location-section .eyebrow, .venue-info .eyebrow { color: #7a5427; }
-.card-number { color: #8f6d44; }
-.venue-poster-venue { color: #5d4a40; }
-.venue-poster-coords { color: #7a5427; }
-.timezone-note, .programme-pending > span, .attendance-copy > p:not(.eyebrow), .deadline-badge span, .rsvp-deadline, .field-hint { color: #65504a; }
-.venue-info [class*="coords"], .venue-coords { color: #6f5f61; }
-.intro-copy { color: #695a5d; }
+.section .eyebrow, .location-section .eyebrow, .venue-info .eyebrow { color: var(--gold-text); }
+.card-number { color: var(--gold-text-soft); }
+.venue-poster-venue { color: var(--ink-deep-warm); }
+.venue-poster-coords { color: var(--gold-text); }
+.timezone-note, .programme-pending > span, .attendance-copy > p:not(.eyebrow), .deadline-badge span, .rsvp-deadline, .field-hint { color: var(--ink-warm); }
+.venue-info [class*="coords"], .venue-coords { color: var(--ink-coords); }
 /* these two sit on the dark wine dress section: the light-surface gold above would be unreadable there */
-.dress-layout .eyebrow, .dress-card .eyebrow { color: #e0c597; }
+.dress-layout .eyebrow, .dress-card .eyebrow { color: var(--gold-text-on-dark); }
 
 /* Phone cover budget: keep the logo float + halo, drop the costly extras (measured with Lighthouse, 4x CPU). */
 @media (max-width: 700px) {
