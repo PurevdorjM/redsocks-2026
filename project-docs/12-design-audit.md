@@ -35,3 +35,11 @@
 
 ## Дараагийн алхам
 `C:\Users\purevdorj.m\.claude\plans\…md` төлөвлөгөөний Phase 3-ыг дээрх эрэмбээр хэрэгжүүлнэ; дууссаны дараа `OUT=docs/design-audit/after` гаргаж харьцуулна.
+
+## Шинэчлэл — CSS/layout засвар (src/app/polish.css)
+- Tablet 768px хэвтээ overflow 46px → 0 (3 картын grid `minmax(0,1fr)`, 900px-ээс доош нэг багана).
+- Mobile: хөгжмийн товч дүрс-only, "journey" chip нуугдсан, sock жижигэрсэн; RSVP талбарт focus хийхэд хөвөгч удирдлагууд бүдгэрнэ.
+- Бичвэр: хамгийн бага 12px (hero тайлбар mobile-д wrap, 14px), eyebrow 12px.
+- Tap target: brand, nav-rsvp, calendar-link, back-to-top, footer линк ≥44px (үлдсэн: 2 жижиг линк — шалгана).
+- RSVP: амжилтын төлөвт зөвхөн баталгаа + ✓, UUID wrap; хаалттай үед форм нуугдана; алдааны хураангуйтай үед давхар мессеж нуугдана.
+- Шалгалт: lint (0 error), unit, e2e 60/60 ногоон. "After" зураг: `docs/design-audit/after/`.
