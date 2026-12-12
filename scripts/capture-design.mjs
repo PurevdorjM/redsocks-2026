@@ -96,6 +96,49 @@ for (const vp of viewports) {
   await closed.locator("#rsvp").screenshot({ path: path.join(dir, "10e-rsvp-closed.png") }).catch(() => {});
   await context.close();
 }
+
+// Extra states: gift opening, map loaded, reduced motion, forced colours, print.
+for (const vp of [viewports[1], viewports[3]]) {
+  const dir = path.join(out, vp.name);
+  const open = async (opts = {}) => {
+    const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.mobile, hasTouch: vp.mobile, deviceScaleFactor: 1, ...opts });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date("2026-12-10T12:00:00+08:00"));
+    await mockRsvp(page);
+    await page.goto(base, { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    return { context, page };
+  };
+  let { context, page } = await open();
+  await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: path.join(dir, "13-opening-mid.png") });
+  await page.waitForTimeout(6000);
+  await page.screenshot({ path: path.join(dir, "14-after-opening.png") });
+  await context.close();
+
+  ({ context, page } = await open());
+  await page.getByRole("link", { name: "Урилгыг үзэх" }).click();
+  await page.waitForTimeout(500);
+  const load = page.getByRole("button", { name: /Газрын зургийг нээх/ }).first();
+  await page.locator("#location").scrollIntoViewIfNeeded();
+  if (await load.count()) { await load.click().catch(() => {}); await page.waitForTimeout(1500); }
+  await page.locator("#location").screenshot({ path: path.join(dir, "15-map-loaded.png") });
+  await page.emulateMedia({ media: "print" });
+  await page.screenshot({ path: path.join(dir, "18-print.png"), fullPage: true });
+  await context.close();
+
+  ({ context, page } = await open({ reducedMotion: "reduce" }));
+  await page.screenshot({ path: path.join(dir, "16-reduced-motion-cover.png") });
+  await context.close();
+
+  ({ context, page } = await open({ forcedColors: "active" }));
+  await page.getByRole("link", { name: "Урилгыг үзэх" }).click();
+  await page.waitForTimeout(500);
+  await page.locator("#rsvp").scrollIntoViewIfNeeded();
+  await page.locator("#rsvp").screenshot({ path: path.join(dir, "17-forced-colors-rsvp.png") });
+  await context.close();
+}
 await writeFile(path.join(out, "metrics.json"), JSON.stringify(report, null, 2));
 await browser.close();
 console.log(`saved to ${out}`);

@@ -30,7 +30,6 @@ body:has(.rsvp-panel:focus-within) .sock-companion { opacity: 0; transform: tran
 .nav-links .nav-rsvp { min-height: 44px; }
 .calendar-link { min-width: 44px; min-height: 44px; }
 .back-to-top { min-width: 44px; }
-.site-footer-cols a { display: inline-block; padding-block: 11px; }
 
 /* P1: RSVP. One clear message per state instead of repeating the whole form. */
 .rsvp-form:has(.error-summary) .form-feedback.tone-error { display: none; }
@@ -63,3 +62,26 @@ body:has(.rsvp-panel:focus-within) .sock-companion { opacity: 0; transform: tran
 @media print { .sticky-rsvp { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sticky-rsvp { transition: none; } }
 .cover-bottom a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Regression fix + spacing found in the second review pass. */
+.rsvp-form fieldset fieldset { margin-top: 22px; }
+.cover-bottom { position: relative; z-index: 6; }
+.event-venue { min-height: 0; }
+@media (min-width: 701px) { .event-venue { min-height: 56px; } }
+/* the tour button would sit on top of the footer copyright text */
+html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transform: translateY(12px); }
+
+/* RSVP error summary: just the names of the fields to fix, as tappable chips; the reason sits under each field. */
+.rsvp-form .error-summary ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin-top: 10px; }
+.rsvp-form .error-summary li { margin: 0; }
+.rsvp-form .error-summary li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rose-200); border-radius: var(--radius-pill); background: #fff; text-decoration: none; }
+.rsvp-form .error-summary li a:hover { background: var(--blush-50); }
+
+/* Contrast: small gold/grey text on light surfaces now reaches 4.5:1 (checked with a script, see the audit). */
+:root { --muted: #645458; }
+.section .eyebrow, .location-section .eyebrow, .venue-info .eyebrow { color: #7a5427; }
+.card-number { color: #8f6d44; }
+.venue-poster-venue { color: #5d4a40; }
+.venue-poster-coords { color: #7a5427; }
+.timezone-note, .programme-pending > span, .attendance-copy > p:not(.eyebrow), .deadline-badge span, .rsvp-deadline, .field-hint { color: #65504a; }
+.venue-info [class*="coords"], .venue-coords { color: #6f5f61; }

@@ -205,7 +205,7 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
       {summaryFields.length > 0 && (
         <div className="error-summary">
           <p role="alert"><span className="field-icon" aria-hidden="true">!</span>Доорх мэдээллээ засаад «Бүртгүүлэх» товчийг дахин дараарай:</p>
-          <ul>{summaryFields.map(field => <li key={field}><a href={`#${FIELD_IDS[field]}`} onClick={event => { event.preventDefault(); focusField(field); }}>{FIELD_NAMES[field]}</a> — {issues[field]}</li>)}</ul>
+          <ul>{summaryFields.map(field => <li key={field}><a href={`#${FIELD_IDS[field]}`} onClick={event => { event.preventDefault(); focusField(field); }}>{FIELD_NAMES[field]}</a><span className="sr-only"> — {issues[field]}</span></li>)}</ul>
         </div>
       )}
       <fieldset disabled={locked}>

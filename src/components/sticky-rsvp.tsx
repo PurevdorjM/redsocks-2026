@@ -12,12 +12,20 @@ export function StickyRsvp() {
     if (!cover || !form || !("IntersectionObserver" in window)) return;
     const inView = new Set<Element>();
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) entry.isIntersecting ? inView.add(entry.target) : inView.delete(entry.target);
+      for (const entry of entries) { if (entry.isIntersecting) inView.add(entry.target); else inView.delete(entry.target); }
       setVisible(inView.size === 0);
     }, { threshold: 0.05 });
     observer.observe(cover);
     observer.observe(form);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const footer = document.querySelector(".site-footer");
+    if (!footer || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => document.documentElement.classList.toggle("footer-in-view", entry.isIntersecting), { threshold: 0.2 });
+    observer.observe(footer);
+    return () => { observer.disconnect(); document.documentElement.classList.remove("footer-in-view"); };
   }, []);
 
   useEffect(() => {
