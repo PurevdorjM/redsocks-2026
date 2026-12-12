@@ -28,7 +28,7 @@ test("confirmed map coordinates stay exactly as supplied", () => {
   assert.equal(new URL(invitation.sessions[2].mapUrl).searchParams.get("query"), "42.58748025333173,107.4891279254096");
   assert.equal(invitation.sessions[2].mapStatus, "confirmed");
   assert.equal(invitation.dressCode, "Ёслолын хувцас");
-  assert.equal(invitation.programme.length, 0);
+  assert.equal(invitation.programme.length, 11);
 });
 
 test("provisional calendar warning is preserved for a future unconfirmed location", () => {

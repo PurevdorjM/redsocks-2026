@@ -89,7 +89,7 @@ export default function Home() {
         <div className="deco-layer" aria-hidden="true"><Image className="deco deco-frost" src="/images/deco/branch-frost.webp" alt="" width={480} height={508} sizes="180px" /></div>
         <section className="section programme-section" id="programme" aria-labelledby="programme-title">
           <div className="programme-heading" data-reveal><p className="eyebrow">04 / Үдшийн хөтөлбөр</p><h2 id="programme-title">Хамтдаа бүтээх<br /><em>сайхан дурсамж</em></h2></div>
-          {invitation.programme.length > 0 ? <ol className="programme-list">{invitation.programme.map(item => <li key={item.time + item.title} data-reveal><span>{item.time}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol> : <div className="programme-pending" data-reveal><Icon className="bell-swing" name="bell" size={30} /><p>Үдшийн хөтөлбөрийг<br /><strong>удахгүй танилцуулна.</strong></p><span>Сайхан мөчүүд биднийг хүлээж байна.</span></div>}
+          {invitation.programme.length > 0 ? <ol className="programme-list">{invitation.programme.map(item => <li key={item.time + item.title} data-reveal><span>{item.time}</span><div><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div></li>)}</ol> : <div className="programme-pending" data-reveal><Icon className="bell-swing" name="bell" size={30} /><p>Үдшийн хөтөлбөрийг<br /><strong>удахгүй танилцуулна.</strong></p><span>Сайхан мөчүүд биднийг хүлээж байна.</span></div>}
         </section>
         </div>
 

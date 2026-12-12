@@ -146,3 +146,9 @@ html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transfo
 .dress-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ead1a8aa; flex: none; }
 .dress-swatch.is-red { background: #c8233b; }
 .dress-swatch.is-white { background: #fffaf0; margin-inline-end: 4px; }
+
+/* Programme timetable: fixed time column, one line per slot */
+.programme-list li { align-items: baseline; padding: 18px 0; }
+.programme-list li > span { flex: 0 0 8.5em; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--gold-text); }
+.programme-list li:last-child h3 { font-weight: 600; color: var(--red); }
+@media (max-width: 700px) { .programme-list li { gap: 14px; } .programme-list li > span { flex-basis: 7.6em; font-size: 13px; } }
