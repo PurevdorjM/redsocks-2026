@@ -80,8 +80,8 @@ export default function Home() {
           <Image className="dress-deco dress-helmet" src="/images/deco/helmet.webp" alt="" width={360} height={243} sizes="110px" />
           <Image className="dress-deco dress-ornament" src="/images/deco/ornament-gold.webp" alt="" width={300} height={202} sizes="72px" />
           <div className="section dress-layout">
-            <div data-reveal><p className="eyebrow">03 / Үдшийн өнгө төрх</p><h2 id="dress-title">Баярын гоёлоо<br /><em>өмсөөрэй</em></h2><p className="dress-description">Ёслолын хувцсаа өмсөж, өөрийн хэв маягаар баярын үдшээ чимээрэй.</p></div>
-            <div className="dress-card" data-reveal><div className="bow-tie" aria-hidden="true"><i /><span /><i /></div><p className="eyebrow">Хувцаслалт</p><h3>{invitation.dressCode}</h3><span className="dress-card-line" /><p>Өөрийнхөөрөө гоёж,<br />инээмсэглэлээ авчраарай.</p><div className="dress-icons" aria-hidden="true"><Icon name="hanger" /><Icon name="bowtie" /><Icon name="star" /></div></div>
+            <div data-reveal><p className="eyebrow">03 / Үдшийн өнгө төрх</p><h2 id="dress-title">Баярын гоёлоо<br /><em>өмсөөрэй</em></h2><p className="dress-description">Ёслолын хувцсаа өмсөж, улаан, цагаан өнгөөр баярын үдшээ чимээрэй.</p></div>
+            <div className="dress-card" data-reveal><div className="bow-tie" aria-hidden="true"><i /><span /><i /></div><p className="eyebrow">Хувцаслалт</p><h3>{invitation.dressCode}</h3>{invitation.dressColors && <p className="dress-colors"><span className="dress-swatch is-red" aria-hidden="true" /><span className="dress-swatch is-white" aria-hidden="true" />{invitation.dressColors}</p>}<span className="dress-card-line" /><p>Өөрийнхөөрөө гоёж,<br />инээмсэглэлээ авчраарай.</p><div className="dress-icons" aria-hidden="true"><Icon name="hanger" /><Icon name="bowtie" /><Icon name="star" /></div></div>
           </div>
         </section>
 

@@ -140,3 +140,9 @@ html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transfo
   .safety-card[data-emphasis="true"] .safety-toggle { color: var(--gold-200); }
 }
 @media (prefers-reduced-motion: reduce) { .safety-toggle svg { transition: none; } }
+
+/* Dress code colour note: red and white swatches before the text */
+.dress-colors { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--ivory-100); }
+.dress-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ead1a8aa; flex: none; }
+.dress-swatch.is-red { background: #c8233b; }
+.dress-swatch.is-white { background: #fffaf0; margin-inline-end: 4px; }

@@ -4,6 +4,7 @@ export const invitation: {
   greeting: string;
   greetingEvent: string;
   dressCode: string | null;
+  dressColors: string | null;
   timeZone: string;
   media: { introVideoSrc: string | null; musicSrc: string | null };
   rsvp: { closesAt: string };
@@ -16,6 +17,7 @@ export const invitation: {
   greeting: "Хамтын зүтгэлээр бүтээсэн амжилтаа алдаршуулж, сэтгэлд хоногшсон дурсамжаа хуваалцан, ирэх оны хүсэл мөрөөдлөө хамтдаа угтах Red Socks шинэ жилийн баярт Таныг хүрэлцэн ирэхийг хүндэтгэн урьж байна.",
   greetingEvent: "Баярын арга хэмжээ 2026 оны 12 дугаар сарын 24–25-ны өдрүүдэд Ухаа худгийн Галерей кемпийн спорт зааланд, 12 дугаар сарын 25-ны өдөр Цагаан хадны Галерей кемпэд болно.",
   dressCode: "Ёслолын хувцас",
+  dressColors: "Улаан, цагаан өнгө орсон байх",
   timeZone: "Asia/Ulaanbaatar",
   media: { introVideoSrc: null, musicSrc: "/media/suld-modnii-duu.mp3" },
   rsvp: { closesAt: "2026-12-24T16:00:00+08:00" },
