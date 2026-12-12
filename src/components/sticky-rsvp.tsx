@@ -34,8 +34,10 @@ export function StickyRsvp() {
   }, [visible]);
 
   return (
-    <a className={`sticky-rsvp${visible ? " is-visible" : ""}`} href="#rsvp" tabIndex={visible ? 0 : -1} aria-hidden={!visible}>
-      Ирэхээ мэдэгдэх <Icon name="arrow" size={16} />
-    </a>
+    <nav aria-label="Бүртгэл рүү шилжих" aria-hidden={!visible}>
+      <a className={`sticky-rsvp${visible ? " is-visible" : ""}`} href="#rsvp" tabIndex={visible ? 0 : -1}>
+        Ирэхээ мэдэгдэх <Icon name="arrow" size={16} />
+      </a>
+    </nav>
   );
 }

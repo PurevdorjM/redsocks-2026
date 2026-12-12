@@ -49,7 +49,7 @@ export function SiteFooter() {
             <ul>
               {invitation.sessions.map(s => (
                 <li key={s.id}>
-                  <a href={`/api/calendar/${s.id}`} aria-label={`${s.location}, ${s.startsAt.slice(5, 7)}-р сарын ${s.startsAt.slice(8, 10)}, ${s.startsAt.slice(11, 16)} цагт хуанлид нэмэх`}>
+                  <a href={`/api/calendar/${s.id}`} aria-label={`${s.startsAt.slice(5, 7)}.${s.startsAt.slice(8, 10)} · ${s.startsAt.slice(11, 16)} ${s.location}, хуанлид нэмэх`}>
                     <span>{s.startsAt.slice(5, 7)}.{s.startsAt.slice(8, 10)} · {s.startsAt.slice(11, 16)}</span> {s.location} <Icon name="calendar" />
                   </a>
                 </li>

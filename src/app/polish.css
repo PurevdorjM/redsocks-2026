@@ -85,3 +85,6 @@ html.footer-in-view .journey-control { opacity: 0; pointer-events: none; transfo
 .venue-poster-coords { color: #7a5427; }
 .timezone-note, .programme-pending > span, .attendance-copy > p:not(.eyebrow), .deadline-badge span, .rsvp-deadline, .field-hint { color: #65504a; }
 .venue-info [class*="coords"], .venue-coords { color: #6f5f61; }
+.intro-copy { color: #695a5d; }
+/* these two sit on the dark wine dress section: the light-surface gold above would be unreadable there */
+.dress-layout .eyebrow, .dress-card .eyebrow { color: #e0c597; }

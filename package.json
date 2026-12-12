@@ -14,7 +14,9 @@
     "assets:music": "node scripts/create-soundtrack.mjs",
     "package:release": "node scripts/package-release.mjs",
     "check:release": "node scripts/check-release.mjs",
-    "check:employee-connection": "node scripts/check-employee-connection.mjs"
+    "check:employee-connection": "node scripts/check-employee-connection.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:contrast": "node scripts/check-contrast-images.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
@@ -29,6 +31,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.10.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",

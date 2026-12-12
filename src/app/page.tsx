@@ -59,7 +59,7 @@ export default function Home() {
                 <div className="event-date"><span className="event-month">{Number(session.startsAt.slice(5, 7))} дугаар сар</span><time dateTime={session.startsAt}><span className="event-day">{session.startsAt.slice(8, 10)}</span><span className="event-time"><Icon className="event-time-icon" name="clock" size={15} />{session.startsAt.slice(11, 16)} <span>цагт</span></span></time></div>
                 <div className="event-venue"><Icon name="map" /><div><h3>{session.venue}</h3>{session.mapStatus === "provisional" && <p className="provisional-label">Түр байршил · Дараа нь шинэчилнэ</p>}</div></div>
                 <EventCountdown startsAt={session.startsAt} />
-                <div className="event-card-actions"><a className="text-link" href={`#location-${session.venueId}`} aria-label={`${session.location}, ${session.venue}${session.mapStatus === "provisional" ? ", түр байршил" : ""} газрын зургийг доор харах`}>Байршил харах <Icon name="arrow" /></a><a className="calendar-link" href={`/api/calendar/${session.id}`} aria-label={`${session.location} ${session.startsAt.slice(0, 10)} арга хэмжээг хуанлид нэмэх`}><Icon name="calendar" /></a></div>
+                <div className="event-card-actions"><a className="text-link" href={`#location-${session.venueId}`} aria-label={`Байршил харах: ${session.location}, ${session.venue}${session.mapStatus === "provisional" ? ", түр байршил" : ""}, газрын зураг доор`}>Байршил харах <Icon name="arrow" /></a><a className="calendar-link" href={`/api/calendar/${session.id}`} aria-label={`${session.location} ${session.startsAt.slice(0, 10)} арга хэмжээг хуанлид нэмэх`}><Icon name="calendar" /></a></div>
               </article>
             ))}
           </div>
