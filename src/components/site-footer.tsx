@@ -43,7 +43,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <nav className="site-footer-cols" aria-label="Footer цэс">
+        <nav className="site-footer-cols" aria-label="Хуудасны төгсгөлийн цэс">
           <div>
             <h2>Баярын тов</h2>
             <ul>
@@ -57,7 +57,7 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h2>Хурдан холбоос</h2>
+            <h2>Шууд холбоос</h2>
             <ul>{quickLinks.map(l => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>
           </div>
           <div>
@@ -65,7 +65,7 @@ export function SiteFooter() {
             <ul>
               {places.map(s => (
                 <li key={s.id}>
-                  <a href={`#location-${s.id}`} aria-label={`${s.name} газрын зургийг сайтаас харах`}>{s.name} <Icon name="map" /></a>
+                  <a href={`#location-${s.id}`} aria-label={`${s.name} байршлын газрын зургийг харах`}>{s.name} <Icon name="map" /></a>
                 </li>
               ))}
             </ul>
@@ -73,7 +73,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="site-footer-bottom">
-          <p>© Red Socks Шинэ жилийн зохион байгуулах комисс 2026 он</p>
+          <p>© 2026 · Red Socks шинэ жилийн баярыг зохион байгуулах комисс</p>
           <a className="back-to-top" href="#home" aria-label="Дээш буцах"><Icon name="down" /></a>
         </div>
       </div>

@@ -13,7 +13,7 @@ const FIELD_ORDER: FormField[] = ["sessionId", "registerLetters", "registerDigit
 const FIELD_IDS: Record<FormField, string> = { sessionId: "rsvp-session", registerLetters: "rsvp-letters", registerDigits: "rsvp-digits", employeeId: "rsvp-employee" };
 const FIELD_NAMES: Record<FormField, string> = { sessionId: "Өдөр, байршил", registerLetters: "Регистрийн үсэг", registerDigits: "Регистрийн цифр", employeeId: "Ажилтны ID" };
 const RATE_LIMIT_SECONDS = 60;
-const MISMATCH_FIELD_NOTE = "Регистрийн дугаар, ажилтны ID хоёр ажилтны жагсаалттай таарсангүй. Мэдээллээ шалгаад дахин оролдоорой.";
+const MISMATCH_FIELD_NOTE = "Регистрийн дугаар болон ажилтны ID нь ажилтны жагсаалтын мэдээлэлтэй тохирохгүй байна. Мэдээллээ шалгаад дахин оролдоорой.";
 const EMPTY_VALUES: FormValues = { registerLetters: "", registerDigits: "", employeeId: "", sessionId: "" };
 
 function FieldError({ id, children }: { id: string; children: string }) {
@@ -200,7 +200,7 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
   return (
     <form className="rsvp-form" action="/api/rsvp" method="post" onSubmit={submit} noValidate aria-busy={status === "sending"}>
       <ViewTransition default="rsvp-swap"><p ref={feedback} tabIndex={-1} className={`form-feedback feedback-${shownStatus} tone-${shownTone}`} role="status">{shownMessage}</p></ViewTransition>
-      {(status === "unavailable" || status === "closed") && <button className="text-link connection-retry" type="button" onClick={() => { setStatus("loading"); setTone("info"); setMessage("Бүртгэлийн төлөвийг шалгаж байна…"); setStatusCheck(value => value + 1); }}>Төлөв дахин шалгах</button>}
+      {(status === "unavailable" || status === "closed") && <button className="text-link connection-retry" type="button" onClick={() => { setStatus("loading"); setTone("info"); setMessage("Бүртгэлийн төлөвийг шалгаж байна…"); setStatusCheck(value => value + 1); }}>Бүртгэлийн төлөвийг дахин шалгах</button>}
       <p className="rsvp-deadline">Бүртгэлийн эцсийн хугацаа: {`${closesAt.slice(0, 4)} оны ${Number(closesAt.slice(5, 7))} дугаар сарын ${Number(closesAt.slice(8, 10))}-ний ${closesAt.slice(11, 16)}`}</p>
       {summaryFields.length > 0 && (
         <div className="error-summary">
@@ -225,10 +225,10 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
             <input className="reg-digits" id="rsvp-digits" ref={element => { fieldRefs.current.registerDigits = element; }} placeholder="12345678" inputMode="numeric" autoComplete="off" required value={values.registerDigits} onChange={event => update("registerDigits", event.target.value)} onBlur={() => touch("registerDigits")} onPaste={paste} aria-invalid={!!digitsError || registerInvalid} aria-describedby={registerDescribedBy(digitsError, "digits-error")} />
             <Counter length={values.registerLetters.length + values.registerDigits.length} max={10} valid={isValid("registerLetters") && isValid("registerDigits")} />
           </div>
-          {letterNotice && !lettersError && <p className="field-hint field-hint-warn" role="status">Кирилл гарын тохиргоогоор бичээрэй. Кириллээс бусад тэмдэгтийг оруулаагүй.</p>}
+          {letterNotice && !lettersError && <p className="field-hint field-hint-warn" role="status">Гарын хэлээ монгол болгож бичээрэй. Кириллээс бусад тэмдэгтийг хаслаа.</p>}
           {lettersError && <FieldError id="letters-error">{lettersError}</FieldError>}
           {digitsError && <FieldError id="digits-error">{digitsError}</FieldError>}
-          {registerHint && <p id="register-hint" className="field-hint">Жишээ: АБ12345678 · бүтнээр нь хуулж тавьж болно.</p>}
+          {registerHint && <p id="register-hint" className="field-hint">Жишээ: АБ12345678 · Бүтнээр нь хуулж тавьж болно.</p>}
           {registerServerError && <FieldError id="register-error">{registerServerError}</FieldError>}
         </fieldset>
         <label htmlFor="rsvp-employee">Ажилтны ID</label>
@@ -243,7 +243,7 @@ export function RsvpForm({ sessions, closesAt }: { sessions: RsvpSession[]; clos
       {serverErrors.submissionId && <FieldError id="submission-error">{serverErrors.submissionId}</FieldError>}
       {needsReload && <button className="text-link" type="button" onClick={() => window.location.reload()}>Хуудсыг дахин ачаалах</button>}
       <button className="button button-cream" type="submit" disabled={!canSubmit}>
-        {cooldown > 0 ? `Дахин оролдох: ${cooldown} секунд` : status === "sending" ? "Бүртгэж байна…" : status === "uncertain" ? "Бүртгэлийг дахин шалгах" : status === "saved" ? "Бүртгэл амжилттай" : status === "duplicate" ? "Өмнө бүртгүүлсэн" : status === "unavailable" ? "Холбогдож чадсангүй" : status === "closed" ? "Бүртгэл хаалттай" : status === "loading" ? "Бүртгэлийг шалгаж байна…" : "Бүртгүүлэх"}
+        {cooldown > 0 ? `Дахин оролдох: ${cooldown} секунд` : status === "sending" ? "Бүртгэж байна…" : status === "uncertain" ? "Бүртгэлийг дахин шалгах" : status === "saved" ? "Бүртгэл амжилттай" : status === "duplicate" ? "Өмнө нь бүртгүүлсэн" : status === "unavailable" ? "Холбогдож чадсангүй" : status === "closed" ? "Бүртгэл хаалттай" : status === "loading" ? "Бүртгэлийг шалгаж байна…" : "Бүртгүүлэх"}
       </button>
       {shownReceipt && <ViewTransition enter="rsvp-pop" exit="rsvp-out" default="none"><p className="rsvp-receipt">Бүртгэлийн дугаар: {shownReceipt}</p></ViewTransition>}
       <noscript><p>Бүртгүүлэхийн тулд хөтчийн тохиргооноос JavaScript-ийг идэвхжүүлээрэй.</p></noscript>

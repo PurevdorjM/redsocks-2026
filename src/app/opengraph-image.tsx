@@ -21,7 +21,7 @@ export default async function OpenGraphImage() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`data:image/png;base64,${logo.toString("base64")}`} width={250} height={96} alt="" style={{ position: "absolute", left: 64, top: 34 }} />
       <div style={{ position: "absolute", left: 70, top: 170, display: "flex", flexDirection: "column", fontFamily: "CormorantCyrillic, CormorantExtended, CormorantLatin", fontSize: 92, lineHeight: .98, letterSpacing: -3 }}>
-        <span>Хамтдаа</span><span style={{ color: "#e4bd83" }}>гэрэлтэх</span><span>үдэш.</span>
+        <span>Хамтдаа</span><span style={{ color: "#e4bd83" }}>гэрэлтэх</span><span>үдэш</span>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`data:image/png;base64,${sock.toString("base64")}`} width={300} height={439} alt="" style={{ position: "absolute", right: 98, top: 83, transform: "rotate(12deg)" }} />

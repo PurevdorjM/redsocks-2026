@@ -77,7 +77,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
 
   function toggleMusic() {
     if (!audio.current) return;
-    if (narrationOwnsSound()) { setMediaMessage("Урилгыг уншиж байх хооронд хөгжим түр намжсан. Дууссаны дараа буцна."); return; }
+    if (narrationOwnsSound()) { setMediaMessage("Урилгыг уншиж байх үед хөгжмийн дууг түр багасгасан. Уншлага дуусахад хэвийн түвшинд орно."); return; }
     if (musicPlaying) { audio.current.pause(); setSfxMuted(true); } // an explicit "stop" silences the little effects too
     else void audio.current.play().then(() => setMediaMessage("")).catch(() => setMediaMessage("Хөгжим тоглуулж чадсангүй. Дахин оролдоорой."));
   }
@@ -99,7 +99,7 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
           <Image className="deco deco-stars" src="/images/deco/stars.webp" alt="" width={640} height={300} sizes="130px" />
         </div>
         <nav className="topbar" aria-label="Урилгын цэс">
-          <a href="#home" className="brand-link" aria-label="Energy Resources · нүүр">
+          <a href="#home" className="brand-link" aria-label="Energy Resources · Нүүр рүү очих">
             <Image src="/images/company-white.webp" alt="Energy Resources" width={428} height={89} sizes="170px" />
           </a>
           <div className="nav-links"><a href="#event-details">Хэзээ, хаана</a><a href="#rsvp" className="nav-rsvp">Бүртгүүлэх <Icon name="arrow" /></a></div>

@@ -35,5 +35,5 @@ test("provisional calendar warning is preserved for a future unconfirmed locatio
   const event = { ...invitation.sessions[2], mapStatus: "provisional" };
   const ics = buildCalendar(event, "2026-12-03T10:00:00Z").replaceAll("\r\n ", "");
   assert.ok(ics.includes("Түр байршил"));
-  assert.ok(ics.includes("дараа шинэчлэгдэнэ"));
+  assert.ok(ics.includes("дараа нь шинэчилнэ"));
 });

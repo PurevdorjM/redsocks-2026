@@ -21,6 +21,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function fill(page) {
+  await expect(page.getByRole("button", { name: "Бүртгүүлэх" })).toBeEnabled();
   await page.getByLabel("Өдөр, байршил").selectOption("ukhaa-khudag-24");
   await page.getByLabel("Эхний 2 кирилл үсэг").fill("аб");
   await page.getByLabel("Дараагийн 8 цифр").fill("12345678");
@@ -84,7 +85,7 @@ test("venue map: tap-to-load, tabs, hash links, copy and fallback", async ({ pag
   expect(googleRequests).toEqual([]); // nothing is fetched from Google until the guest asks
   await page.getByRole("button", { name: "Газрын зургийг нээх" }).click();
   await expect(page.locator(".venue-iframe")).toHaveAttribute("src", /q=42\.58748/);
-  await page.getByRole("button", { name: "Дагуул" }).click();
+  await page.getByRole("button", { name: "Хиймэл дагуул" }).click();
   await expect(page.locator(".venue-iframe")).toHaveAttribute("src", /t=k/);
   await tab("Ухаа худаг").click();
   await expect(page.locator(".venue-sessions li")).toHaveCount(2);
@@ -124,12 +125,12 @@ test("errors are specific, appear after blur and clear live", async ({ page }) =
   await expect(page.locator("#employee-error")).toHaveCount(0);
   await id.blur();
   await expect(id).toHaveValue("123");
-  await expect(page.locator("#employee-error")).toContainText("6 цифр оруулна. Одоогоор 3 цифр байна. 3 цифр дутуу байна.");
+  await expect(page.locator("#employee-error")).toContainText("6 цифр оруулаарай. Одоогоор 3 цифр байна. 3 цифр дутуу байна.");
   await id.fill("000123");
   await expect(page.locator("#employee-error")).toHaveCount(0);
   await page.getByLabel("Эхний 2 кирилл үсэг").fill("ab");
   await expect(page.getByLabel("Эхний 2 кирилл үсэг")).toHaveValue("");
-  await expect(page.getByText("Кириллээс бусад тэмдэгтийг оруулаагүй")).toBeVisible();
+  await expect(page.getByText("Кириллээс бусад тэмдэгтийг хаслаа")).toBeVisible();
   await page.getByLabel("Эхний 2 кирилл үсэг").blur();
   await expect(page.locator("#letters-error")).toBeVisible();
   await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
@@ -142,7 +143,7 @@ test("mismatch marks the register fields and keeps focus on them", async ({ page
   await page.goto("/");
   await fill(page);
   await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
-  await expect(page.locator("#register-error")).toContainText("таарсангүй");
+  await expect(page.locator("#register-error")).toContainText("мэдээлэлтэй тохирохгүй байна");
   await expect(page.getByLabel("Ажилтны ID")).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByLabel("Эхний 2 кирилл үсэг")).toBeFocused();
   await page.getByLabel("Ажилтны ID").fill("000124");
@@ -201,7 +202,7 @@ test("closed registration disables the form without an error tone", async ({ pag
 test("service outage offers a status re-check", async ({ page }) => {
   await mockRsvp(page, { availability: "unavailable" });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Төлөв дахин шалгах" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Бүртгэлийн төлөвийг дахин шалгах" })).toBeVisible();
 });
 
 test.describe("without JavaScript", () => {
@@ -369,7 +370,7 @@ test("safety guidelines sit between the programme and the RSVP, and the footer l
   await mockRsvp(page);
   await page.goto("/");
   const section = page.locator("#safety");
-  await expect(section.getByRole("heading", { level: 2 })).toContainText("Баярыг аюулгүй");
+  await expect(section.getByRole("heading", { level: 2 })).toContainText("Баяраа аюулгүй");
   await expect(section.getByRole("heading", { level: 3 })).toHaveCount(8);
   const order = await page.evaluate(() => ["programme", "safety", "rsvp"].map(id => document.getElementById(id).getBoundingClientRect().top + scrollY));
   expect(order[0]).toBeLessThan(order[1]);

@@ -11,11 +11,11 @@ export type FormIssues = Partial<Record<FormField, string>>;
 
 const LATIN = /[A-Za-z]/;
 const countMessage = (needed: number, length: number) =>
-  length < needed ? `${needed} цифр оруулна. Одоогоор ${length} цифр байна. ${needed - length} цифр дутуу байна.` : `${needed} цифр оруулна. Одоогоор ${length} цифр байна. ${length - needed} цифр илүү байна.`;
+  length < needed ? `${needed} цифр оруулаарай. Одоогоор ${length} цифр байна. ${needed - length} цифр дутуу байна.` : `${needed} цифр оруулаарай. Одоогоор ${length} цифр байна. ${length - needed} цифр илүү байна.`;
 
 export function registerLettersIssue(letters: string): string | undefined {
   if (!letters) return "Регистрийн эхний 2 үсгийг оруулаарай.";
-  if (LATIN.test(letters)) return "Латин үсэг орсон байна. Кирилл гарын тохиргоогоор бичээрэй. Жишээ: У, Б, Ө.";
+  if (LATIN.test(letters)) return "Латин үсэг орсон байна. Гарын хэлээ монгол болгож бичээрэй. Жишээ: У, Б, Ө.";
   if (!/^[А-ЯӨҮ]+$/.test(letters)) return "Зөвхөн кирилл үсэг оруулаарай.";
   if (letters.length !== 2) return `2 кирилл үсэг оруулаарай. Одоогоор ${letters.length} үсэг байна.`;
 }

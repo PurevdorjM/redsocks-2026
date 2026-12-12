@@ -92,7 +92,7 @@ export function VenueMap({ venues }: { venues: VenueMapVenue[] }) {
     const text = formatCoordinates(venue);
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(`Координат хуулагдлаа: ${text}`); playSfx("sparkle");
+      setCopied(`Координатыг хууллаа: ${text}`); playSfx("sparkle");
     } catch {
       setCopied(`Координат: ${text}`);
     }
@@ -131,18 +131,18 @@ export function VenueMap({ venues }: { venues: VenueMapVenue[] }) {
               {!loaded && !offline && !slow && <div className="venue-loading" role="status"><i /><span>Газрын зураг ачаалж байна…</span></div>}
               {(offline || (slow && !loaded)) && (
                 <div className="venue-fallback" role="alert">
-                  <p>{offline ? "Интернэт холболт алга байна." : "Газрын зураг удаан ачаалж байна."}</p>
+                  <p>{offline ? "Интернэтэд холбогдоогүй байна. Холболтоо шалгаарай." : "Газрын зураг удаан ачаалж байна."}</p>
                   <a className="venue-btn is-gold" href={mapOpenUrl(venue)} target="_blank" rel="noopener noreferrer">Google Maps-д нээх <Icon name="arrow" size={16} /></a>
                 </div>
               )}
               {loaded && !engaged && (
                 <button type="button" className="venue-engage" onClick={() => setEngaged(true)} aria-label="Газрын зургийг хөдөлгөх горимд оруулах">
-                  <span>Зургийг хөдөлгөх бол товшино уу</span>
+                  <span>Газрын зургийг хөдөлгөхийн тулд товшоорой</span>
                 </button>
               )}
-              <div className="venue-kind" role="group" aria-label="Зургийн төрөл">
+              <div className="venue-kind" role="group" aria-label="Газрын зургийн төрөл">
                 <button type="button" aria-pressed={kind === "roadmap"} onClick={() => { setKind("roadmap"); setEngaged(false); }}>Зам</button>
-                <button type="button" aria-pressed={kind === "satellite"} onClick={() => { setKind("satellite"); setEngaged(false); }}>Дагуул</button>
+                <button type="button" aria-pressed={kind === "satellite"} onClick={() => { setKind("satellite"); setEngaged(false); }}>Хиймэл дагуул</button>
               </div>
             </>
           ) : (
@@ -171,11 +171,11 @@ export function VenueMap({ venues }: { venues: VenueMapVenue[] }) {
         <h3>{venue.name}</h3>
         <p className="venue-venue">{venue.venue}</p>
         {venue.provisional && <p className="provisional-label">Түр байршил · Дараа нь шинэчилнэ</p>}
-        <ul className="venue-sessions" aria-label={`${venue.name}-д болох өдрүүд`}>
+        <ul className="venue-sessions" aria-label={`${venue.name} байршилд болох баярын өдрүүд`}>
           {venue.sessions.map(s => (
             <li key={s.id}>
               <time dateTime={s.startsAt}><strong>{s.startsAt.slice(5, 7)}.{s.startsAt.slice(8, 10)}</strong><span>{s.startsAt.slice(11, 16)} цагт</span></time>
-              <a href={`/api/calendar/${s.id}`} aria-label={`${s.startsAt.slice(5, 7)}-р сарын ${s.startsAt.slice(8, 10)}-ны арга хэмжээг хуанлид нэмэх`}><Icon name="calendar" size={18} /></a>
+              <a href={`/api/calendar/${s.id}`} aria-label={`${Number(s.startsAt.slice(5, 7))} дугаар сарын ${Number(s.startsAt.slice(8, 10))}-ний арга хэмжээг хуанлид нэмэх`}><Icon name="calendar" size={18} /></a>
             </li>
           ))}
         </ul>

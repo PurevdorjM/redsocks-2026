@@ -43,7 +43,7 @@ export function EventCountdown({ startsAt }: { startsAt: string }) {
   }
 
   const urgency = countdown.days === 0 ? "today" : countdown.days <= 7 ? "soon" : "calm";
-  const title = urgency === "today" ? "Өнөөдөр эхэлнэ — бэлдээрэй!" : urgency === "soon" ? "Долоо хоногоос бага үлдлээ" : "Баяр эхлэх хүртэл";
+  const title = urgency === "today" ? "Өнөөдөр эхэлнэ — Бэлдээрэй!" : urgency === "soon" ? "Долоо хоногоос бага үлдлээ" : "Баяр эхлэх хүртэл";
   const values = [countdown.days, countdown.hours, countdown.minutes, countdown.seconds];
 
   return (

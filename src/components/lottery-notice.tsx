@@ -7,7 +7,7 @@ export function LotteryNotice() {
     <section className="lottery-section" id="lottery" aria-labelledby="lottery-title">
       <div className="section">
         <div className="section-heading" data-reveal>
-          <div><p className="eyebrow">05 / Сугалаа</p><h2 id="lottery-title">Сугалаанд<br /><em>оролцогчдын анхааралд.</em></h2></div>
+          <div><p className="eyebrow">05 / Сугалаа</p><h2 id="lottery-title">Сугалаанд<br /><em>оролцогчдын анхааралд</em></h2></div>
           <p className="section-description">{lottery.lead}</p>
         </div>
         <div className="lottery-ticket" data-reveal>
