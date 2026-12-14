@@ -295,6 +295,31 @@ test.describe("automatic tour", () => {
   });
 });
 
+// ── Winter world picture ────────────────────────────────────────────────────
+test("the winter world opens full screen, zooms and closes back to where the guest was", async ({ page }) => {
+  await mockRsvp(page);
+  await page.goto("/");
+  await page.getByRole("link", { name: "Урилгыг үзэх" }).click();
+  const trigger = page.getByRole("button", { name: /Томруулж үзэх/ });
+  const viewer = page.getByRole("dialog", { name: "Өвлийн ертөнцийн зураг" });
+  const width = () => page.locator(".world-picture").evaluate(element => element.offsetWidth);
+  await trigger.click();
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole("button", { name: "Хаах" })).toBeFocused();
+  const before = await width();
+  const y = await page.evaluate(() => scrollY);
+  await viewer.getByRole("button", { name: "Томруулах" }).click();
+  expect(await width()).toBeGreaterThan(before);
+  await page.waitForTimeout(3000); // longer than the tour's resume delay: the page behind must not move
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await viewer.getByRole("button", { name: "Хаах" }).click();
+  await expect(viewer).toBeHidden();
+});
+
 // ── Narrated invitation ──────────────────────────────────────────────────────
 const voice = page => page.locator(".narration-control audio");
 const MUSIC = 'audio[src="/media/red-socks-main-theme.mp3"]';

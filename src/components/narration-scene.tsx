@@ -70,7 +70,7 @@ export function NarrationScene() {
       words.forEach((word, i) => { word.dataset.state = i < index ? "past" : i === index ? (inside ? "active" : "past") : "next"; });
     };
     const follow = (word: HTMLElement) => {
-      if (performance.now() < quietUntil || !tall()) return;
+      if (performance.now() < quietUntil || !tall() || document.querySelector("dialog[open]")) return;
       const { top, bottom } = word.getBoundingClientRect();
       const height = window.innerHeight;
       if (reduced) { if (top < height * 0.1 || bottom > height * 0.9) window.scrollBy({ top: top - height * 0.4, behavior: "auto" }); return; }
@@ -94,7 +94,7 @@ export function NarrationScene() {
     };
 
     // Bring the text into view once, gently; on a phone that is taller than the screen, start at its top.
-    if (phase === "playing") {
+    if (phase === "playing" && !document.querySelector("dialog[open]")) {
       const { top, bottom } = copy.getBoundingClientRect();
       if (top < 0 || bottom > window.innerHeight) {
         if (tall()) window.scrollBy({ top: top - 24, behavior: reduced ? "auto" : "smooth" });

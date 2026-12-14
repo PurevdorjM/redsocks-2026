@@ -35,6 +35,9 @@ const paths = {
   tent: <path d="M12 4 2.5 20h19L12 4ZM12 11l-3.2 9M12 11l3.2 9" />,
   recycle: <path d="M7 4h10l3 5-3 5M17 20H7l-3-5 3-5M9 7 7 4l3-2M15 17l2 3-3 2" />,
   heart: <path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20Z" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
+  expand: <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 } satisfies Record<string, ReactNode>;
 

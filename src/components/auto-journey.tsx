@@ -66,7 +66,7 @@ export function AutoJourney() {
     }
 
     function begin() {
-      if (isRunning || document.hidden) return;
+      if (isRunning || document.hidden || document.querySelector("dialog[open]")) return;
       if (narrationHoldsJourney()) { waitingForNarration = true; return; } // the invitation is being read aloud
       position = readY(); wrote = position;
       if (position >= maxY() - 1) return;
@@ -113,7 +113,7 @@ export function AutoJourney() {
     const onInteract = (event: Event) => {
       const target = event.target instanceof Element ? event.target : null;
       if (target?.closest(".journey-control")) return;
-      if (target?.closest(FORM_SELECTOR)) { stop(); return; } // filling in the form: never move the page
+      if (target?.closest(`${FORM_SELECTOR}, .winter-world`)) { stop(); return; } // filling in the form or studying the picture: never move the page
       nudge();
     };
     const onFocusIn = (event: FocusEvent) => { if (event.target instanceof Element && event.target.closest(FORM_SELECTOR)) stop(); };

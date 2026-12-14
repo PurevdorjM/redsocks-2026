@@ -145,8 +145,8 @@
   /* hero lifts and softens while the cover leaves */
   .hero-copy { animation: copy-leave linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
 
-  /* the truck rolls into its arch as the scene arrives */
-  .winter-truck { animation: truck-roll linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+  /* the winter world rises into its dome as the scene arrives */
+  .world-island { animation: world-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
 
   /* the dress card straightens as it reaches the middle of the screen */
   .dress-card { animation: card-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
@@ -156,7 +156,7 @@
 @keyframes drift-layer { from { --drift: -26px; } to { --drift: 54px; } }
 @keyframes drift-hero { from { --drift: 0px; } to { --drift: 90px; } }
 @keyframes copy-leave { to { translate: 0 -28px; opacity: .2; } }
-@keyframes truck-roll { from { translate: -9% 0; } to { translate: 0 0; } }
+@keyframes world-rise { from { translate: 0 44px; scale: .94; } to { translate: 0 0; scale: 1; } }
 @keyframes card-settle { from { rotate: 3deg; translate: 0 36px; opacity: .35; } to { rotate: 0deg; translate: 0 0; opacity: 1; } }
 
 /* ── pointer / tilt depth (--px, --py from hero-parallax.tsx, -1 to 1) ──
@@ -171,5 +171,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display: none; }
-  .deco-layer, .cover-deco, .hero-copy, .winter-truck, .dress-card { animation: none; }
+  .deco-layer, .cover-deco, .hero-copy, .world-island, .dress-card { animation: none; }
 }

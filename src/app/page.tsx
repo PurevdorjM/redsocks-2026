@@ -16,6 +16,7 @@ import { SafetyGuidelines } from "@/components/safety-guidelines";
 import { VenueMap } from "@/components/venue-map";
 import { StickyRsvp } from "@/components/sticky-rsvp";
 import { LotteryNotice } from "@/components/lottery-notice";
+import { WinterWorld } from "@/components/winter-world";
 
 export default function Home() {
   const text = narratedWelcome();
@@ -40,11 +41,7 @@ export default function Home() {
             <p className="welcome-note">{text.note}</p>
             <div className="signature"><span>{text.signature}</span><Image src="/images/red-socks-logo.webp" alt="Red Socks" width={240} height={135} sizes="200px" /></div>
           </div>
-          <div className="winter-scene" data-reveal data-motion-surface>
-            <div className="scene-arch"><span className="scene-caption">Бидний өвөл. Бидний баяр.</span><span className="scene-number" aria-hidden="true">27</span><div className="scene-snow" aria-hidden="true" /></div>
-            <Image className="winter-truck" src="/images/winter-truck.webp" alt="Цасан малгайтай уурхайн машин" width={1200} height={827} sizes="(max-width: 700px) 95vw, 580px" />
-            <span className="scene-star" aria-hidden="true"><Icon name="spark" size={56} /></span>
-          </div>
+          <WinterWorld />
         </section>
         </div>
 

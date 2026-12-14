@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 await mkdir("public/images", { recursive: true });
 for (const [source, target, width, quality] of [
   ["socks.png", "festive-sock.webp", 700, 86],
-  ["dump snow 3.png", "winter-truck.webp", 1200, 86],
+  ["energyinfo.png", "energy-world.webp", 1536, 86], // the winter world next to the invitation text
   ["red socks logo wight.png", "brand-white.webp", 1600, 88],
   ["logo.png", "company-white.webp", 480, 100], // company logo, white; the source is only 466px wide, so it is never enlarged
 ]) {
