@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 /** One stroke style for every icon: 24px grid, 1.5 stroke, round caps. No glyph fonts, so it looks the same on every phone. */
 const paths = {
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 7 8.5 6 8.5-6" /></>,
   arrow: <path d="M5 12h14M12 5l7 7-7 7" />,
   down: <path d="M12 4v16M5 13l7 7 7-7" />,
   map: <><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,

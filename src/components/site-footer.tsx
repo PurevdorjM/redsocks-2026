@@ -72,6 +72,15 @@ export function SiteFooter() {
           </div>
         </nav>
 
+        <section className="footer-contact" aria-labelledby="footer-contact-title">
+          <span className="footer-contact-icon" aria-hidden="true"><Icon name="mail" /></span>
+          <div className="footer-contact-text">
+            <h2 id="footer-contact-title">Холбоо барих</h2>
+            <p>Асуух зүйл байвал бидэнтэй холбогдоорой.</p>
+          </div>
+          <a className="footer-contact-mail" href="mailto:newyear2026@mmc.mn">newyear2026@mmc.mn <Icon name="arrow" /></a>
+        </section>
+
         <div className="site-footer-bottom">
           <p>© 2026 · Red Socks шинэ жилийн баярыг зохион байгуулах комисс</p>
           <a className="back-to-top" href="#home" aria-label="Дээш буцах"><Icon name="down" /></a>
