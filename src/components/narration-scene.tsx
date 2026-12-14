@@ -76,7 +76,10 @@ export function NarrationScene() {
       if (reduced) { if (top < height * 0.1 || bottom > height * 0.9) window.scrollBy({ top: top - height * 0.4, behavior: "auto" }); return; }
       if (top < height * 0.3 || bottom > height * 0.64) window.scrollBy({ top: top - height * 0.4, behavior: "smooth" });
     };
+    let disposed = false;
     const tick = () => {
+      if (disposed) return;
+      cancelAnimationFrame(frame); // `seeked` calls tick directly: never leave a second loop running
       const t = narrationTime();
       const position = findPosition(narrationTimings, t);
       if (position.index !== shown) {
@@ -114,7 +117,7 @@ export function NarrationScene() {
     });
     watcher.observe(copy);
     return () => {
-      cancelAnimationFrame(frame); clearTimeout(awayTimer); watcher.disconnect();
+      disposed = true; cancelAnimationFrame(frame); clearTimeout(awayTimer); watcher.disconnect();
       element?.removeEventListener("seeked", tick);
       hand.forEach(type => window.removeEventListener(type, onHand));
       window.removeEventListener("keydown", onKey);

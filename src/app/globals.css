@@ -68,8 +68,9 @@ em { font-weight: 400; }
 .opening-veil > span { font-size: 160px; color: #fff9e7; animation: opening-spark 2.6s ease-in forwards; }
 .cover-opening .hero-logo-float { animation: logo-open 2.6s ease-in forwards; }
 .intro-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--deep); opacity: 0; pointer-events: none; z-index: 125; }.cover-opening .intro-video { opacity: 1; }
-.music-control { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 150; }
+.music-control { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 150; }
 .music-toggle { display: flex; align-items: center; gap: 11px; padding: 13px 17px; min-height: 46px; border: 1px solid #d4b88d55; border-radius: 40px; background: #3e1120e8; backdrop-filter: blur(14px); color: var(--sand-50); box-shadow: 0 4px 24px #19040a18; font-size: 12px; }
+.sound-on { display: flex; align-items: center; gap: 10px; padding: 13px 20px; min-height: 48px; border: 0; border-radius: 40px; background: var(--sand-50); color: var(--deep); font-size: 13px; font-weight: 700; box-shadow: 0 6px 28px #19040a40; animation: sound-on-in .4s var(--ease-out) both; }.sound-on svg { width: 18px; }@keyframes sound-on-in { from { opacity: 0; transform: translateY(8px); } }
 .music-toggle svg { width: 17px; }.equalizer { display: flex; align-items: center; gap: 2px; height: 15px; }.equalizer b { display: block; width: 2px; height: 11px; background: var(--gold); animation: equalize 1s ease-in-out infinite alternate; }.equalizer b:nth-child(2) { animation-delay: -.4s; height: 5px; }.equalizer b:nth-child(3) { animation-delay: -.7s; height: 8px; }
 .media-message { position: absolute; bottom: 56px; right: 0; padding: 12px; background: var(--paper); color: var(--deep); width: 220px; border-radius: 10px; font-size: 12px; line-height: 1.8; }
 

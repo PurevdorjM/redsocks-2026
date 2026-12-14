@@ -288,15 +288,16 @@ test.describe("automatic tour", () => {
     await expect(page.locator(".sock-companion")).toBeVisible();
   });
 
-  test("the opening button plays the new soundtrack", async ({ page }) => {
+  test("the opening button plays the main theme", async ({ page }) => {
     await mockRsvp(page);
     await page.goto("/");
-    await expect(page.locator('audio[src="/media/suld-modnii-duu.mp3"]')).toHaveCount(1);
+    await expect(page.locator('audio[src="/media/red-socks-main-theme.mp3"]')).toHaveCount(1);
   });
 });
 
 // ── Narrated invitation ──────────────────────────────────────────────────────
 const voice = page => page.locator(".narration-control audio");
+const MUSIC = 'audio[src="/media/red-socks-main-theme.mp3"]';
 const wordsSpoken = page => page.locator('.nw[data-state="past"], .nw[data-state="active"]').count();
 
 test("welcome text is plain readable words before anything happens", async ({ page }) => {
@@ -316,8 +317,8 @@ test("opening the gift reads the invitation word by word, then the tour carries 
   await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
   await expect(page.locator("#welcome .narration-control")).toHaveAttribute("data-phase", "playing", { timeout: 15000 });
   await expect(page.locator('.nw[data-state="active"]')).toHaveCount(1, { timeout: 10000 });
-  // Background music steps aside and the page holds still while the voice reads.
-  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll("audio")].filter(a => !a.closest(".narration-control") && !a.paused).length), { timeout: 5000 }).toBe(0);
+  // The one background tune keeps playing, only quieter; the page holds still while the voice reads.
+  await expect.poll(() => page.evaluate(sel => { const m = document.querySelector(sel); return !m.paused && Number(m.dataset.level) < 0.3; }, MUSIC), { timeout: 5000 }).toBe(true);
   if (!isMobile) {
     await page.waitForTimeout(1500); // the text is first eased into view
     const y = await page.evaluate(() => scrollY);
@@ -330,7 +331,7 @@ test("opening the gift reads the invitation word by word, then the tour carries 
   await expect(page.getByRole("button", { name: "Дахин сонсох" })).toBeVisible();
   await expect(page.locator(".nw[data-state]")).toHaveCount(0);
   await expect(page.locator(".journey-toggle")).toHaveAttribute("aria-pressed", "true", { timeout: 10000 });
-  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll("audio")].filter(a => !a.closest(".narration-control") && !a.paused).length), { timeout: 5000 }).toBe(1);
+  await expect.poll(() => page.evaluate(sel => { const m = document.querySelector(sel); return !m.paused && Number(m.dataset.level) === 1; }, MUSIC), { timeout: 5000 }).toBe(true);
 });
 
 test("highlight follows the audio clock, can pause, skip and replay", async ({ page }) => {
@@ -433,4 +434,110 @@ test("phone: safety notes fold into an accordion, emphasised ones start open; wi
   await first.press("Enter");
   await expect(first).toHaveAttribute("aria-expanded", "false");
   await expect(cards.first().locator("ul")).toBeHidden();
+});
+
+// ── Automatic gift opening and one continuous soundtrack ─────────────────────
+const countOpens = page => page.addInitScript(() => { window.__opens = 0; window.addEventListener("invitation:open", () => { window.__opens++; }); });
+const opens = page => page.evaluate(() => window.__opens);
+
+test.describe("automatic opening", () => {
+  test("opens by itself after 3 s, exactly once", async ({ page }) => {
+    test.setTimeout(60000);
+    await countOpens(page);
+    await page.addInitScript(() => sessionStorage.setItem("red-socks:narration", "off"));
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.waitForTimeout(2300);
+    await expect(page.locator(".cover")).toHaveClass(/cover-closed/);
+    await expect(page.locator(".cover")).toHaveClass(/cover-opening|cover-opened/, { timeout: 2500 }); // 3 s mark
+    await expect(page.locator("#invitation")).toBeFocused({ timeout: 8000 });
+    await page.waitForTimeout(1500);
+    expect(await opens(page)).toBe(1);
+  });
+
+  test("a tap before 3 s opens at once and the timer never opens a second time", async ({ page }) => {
+    test.setTimeout(60000);
+    await countOpens(page);
+    await page.addInitScript(() => sessionStorage.setItem("red-socks:narration", "off"));
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+    await expect(page.locator(".cover")).toHaveClass(/cover-opening/);
+    await expect(page.locator("#invitation")).toBeFocused({ timeout: 6000 });
+    await page.waitForTimeout(4000);
+    expect(await opens(page)).toBe(1);
+  });
+
+  test("a guest already typing in the form is not pulled away by the timer", async ({ page }) => {
+    test.setTimeout(30000);
+    await countOpens(page);
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.locator("#rsvp form input").first().focus();
+    await page.waitForTimeout(4000);
+    expect(await opens(page)).toBe(0);
+    await expect(page.locator("#rsvp form input").first()).toBeFocused();
+  });
+
+  test("the skip link also cancels the timer", async ({ page }) => {
+    test.setTimeout(30000);
+    await countOpens(page);
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.getByRole("link", { name: "Урилгыг үзэх" }).click();
+    await page.waitForTimeout(4000);
+    expect(await opens(page)).toBe(1);
+  });
+});
+
+test.describe("one continuous soundtrack", () => {
+  test("music is never paused or restarted by the reading and returns to full level; a stopped music stays stopped", async ({ page }) => {
+    test.setTimeout(90000);
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.evaluate(sel => {
+      const m = document.querySelector(sel);
+      window.__m = { pauses: 0, seeks: 0, last: 0, backwards: 0 };
+      m.addEventListener("pause", () => window.__m.pauses++);
+      m.addEventListener("seeking", () => window.__m.seeks++);
+      m.addEventListener("timeupdate", () => { if (m.currentTime + 0.3 < window.__m.last) window.__m.backwards++; window.__m.last = m.currentTime; });
+    }, MUSIC);
+    await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+    await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "playing", { timeout: 15000 });
+    const t1 = await page.evaluate(sel => document.querySelector(sel).currentTime, MUSIC);
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(sel => document.querySelector(sel).currentTime, MUSIC)).toBeGreaterThan(t1 + 1);
+    await voice(page).evaluate(a => { a.currentTime = a.duration - 1.2; });
+    await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "done", { timeout: 10000 });
+    await expect.poll(() => page.evaluate(sel => Number(document.querySelector(sel).dataset.level), MUSIC), { timeout: 5000 }).toBe(1);
+    const m = await page.evaluate(() => window.__m);
+    expect(m).toMatchObject({ pauses: 0, seeks: 0, backwards: 0 });
+  });
+
+  test("music the guest switched off is not switched on again when the reading ends", async ({ page }) => {
+    test.setTimeout(90000);
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+    await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "playing", { timeout: 15000 });
+    await page.getByRole("button", { name: "Хөгжим түр зогсоох" }).click();
+    await expect.poll(() => page.evaluate(sel => document.querySelector(sel).paused, MUSIC)).toBe(true);
+    await page.getByRole("button", { name: "Алгасах" }).click();
+    await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "done");
+    await page.waitForTimeout(2200);
+    expect(await page.evaluate(sel => document.querySelector(sel).paused, MUSIC)).toBe(true);
+  });
+
+  test("skipping eases the music back up from where it is, and a replay ducks it again", async ({ page }) => {
+    test.setTimeout(90000);
+    await mockRsvp(page);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Бэлгээ нээх" }).click();
+    await expect(page.locator(".narration-control")).toHaveAttribute("data-phase", "playing", { timeout: 15000 });
+    await page.getByRole("button", { name: "Алгасах" }).click();
+    await expect.poll(() => page.evaluate(sel => Number(document.querySelector(sel).dataset.level), MUSIC), { timeout: 4000 }).toBe(1);
+    await page.getByRole("button", { name: "Дахин сонсох" }).click();
+    await expect.poll(() => page.evaluate(sel => Number(document.querySelector(sel).dataset.level), MUSIC), { timeout: 4000 }).toBeLessThan(0.3);
+    expect(await page.evaluate(sel => document.querySelector(sel).paused, MUSIC)).toBe(false);
+  });
 });

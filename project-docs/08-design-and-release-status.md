@@ -35,7 +35,7 @@
 
 ## Хөгжим ба эх материал
 
-Хөгжим: [suld-modnii-duu.mp3](../public/media/suld-modnii-duu.mp3) (эх файл `project-docs/Red Socks/audio/suld modnii duu.mp3`, 320 kbps-ээс 112 kbps болгож 2.2 МБ болгосон). Зочин «Бэлгээ нээх» эсвэл дуу асаах товч дарсны дараа тоглоно, `preload="none"`, tab нуугдахад түр зогсоно. Хуучин синтезлэсэн [winter-lights.mp3](../public/media/winter-lights.mp3) болон [create-soundtrack.mjs](../scripts/create-soundtrack.mjs) ашиглагдахаа больсон. **Нийтлэхийн өмнө дууны зохиогчийн эрх/лицензийг баталгаажуулах шаардлагатай.**
+Хөгжим: [red-socks-main-theme.mp3](../public/media/red-socks-main-theme.mp3) (эх файл `project-docs/Red Socks/audio/bg sound new.mp3`, 128 kbps, төгсгөлийн чимээгүй 3.4 секундийг тайрсан; хуучин suld-modnii-duu.mp3 public-аас хасагдсан). Зочин «Бэлгээ нээх» эсвэл дуу асаах товч дарсны дараа тоглоно, `preload="none"`, tab нуугдахад түр зогсоно. Хуучин синтезлэсэн [winter-lights.mp3](../public/media/winter-lights.mp3) болон [create-soundtrack.mjs](../scripts/create-soundtrack.mjs) ашиглагдахаа больсон. **Нийтлэхийн өмнө дууны зохиогчийн эрх/лицензийг баталгаажуулах шаардлагатай.**
 
 Авто гүйлгэлт ([auto-journey.tsx](../src/components/auto-journey.tsx)): урилга нээгдсэнээс 1 сек хойш ~100 px/сек хурдтай гүйлгэнэ, хэсэг бүр дээр 1.4 сек амсхийж, ирцийн маягт дээр зогсоно. Хуудсанд хүрэх/гүйлгэх үед түр зогсоод 2.5 сек-ийн дараа үргэлжилнэ, маягт дотор хүрвэл бүр зогсоно. Зүүн доод «Авто гүйлгэх / Түр зогсоох» товч ба «2/5 · Баярын тов» заагч байна. Хөдөлгөөн багасгасан горимд ажиллахгүй.
 

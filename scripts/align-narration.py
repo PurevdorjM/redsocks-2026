@@ -1,6 +1,10 @@
 """Dev-only: derive per-word timings for the narrated invitation.
 
-    python scripts/align-narration.py [--voice "<voice.mp3>"] [--mixed "<mixed.mp3>"]
+    python scripts/align-narration.py [--voice "<voice.mp3>"] [--check-against "<old mixed.mp3>"]
+
+The site plays the clean voice recording over the shared background music, so timings are in the
+clock of the voice file itself (offset 0). --check-against only reports where the voice sits inside
+an older voice+music mix (a sanity check that both files carry the same reading).
 
 Speech recognition is unreliable for Mongolian (Whisper medium recognised 9 of 89 words), so the
 timing is built from what the audio itself shows reliably:
@@ -9,8 +13,7 @@ timing is built from what the audio itself shows reliably:
    voice-only recording) read from the pauses in the voice track.
 2. Inside a phrase, word boundaries are placed by syllable count and snapped to the short
    silences that ffmpeg detects between words.
-3. The voice-only recording is located inside the mixed (voice + music) track by
-   cross-correlation, and that offset is added.
+3. Optionally the voice-only recording is located inside an older mixed track by cross-correlation.
 
 Result: src/lib/narration-timings.json. Fine-tune by ear at /dev/narration-sync.
 Needs: numpy, scipy and ffmpeg on PATH. Nothing here ships to the browser.
@@ -117,18 +120,21 @@ def place(words, quiet):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--voice", default=str(AUDIO / "urilga text.mp3"))
-    parser.add_argument("--mixed", default=str(AUDIO / "Red_Socks_invitation_with_music.mp3"))
+    parser.add_argument("--check-against", default=None)
     args = parser.parse_args()
 
     words = script_words()
     covered = sorted(i for first, last, *_ in SEGMENTS for i in range(first, last + 1))
     if covered != list(range(len(words))):
         sys.exit(f"SEGMENTS must cover words 0..{len(words) - 1} exactly once (script has {len(words)} words)")
-    offset, quality = find_offset(args.voice, args.mixed)
+    if args.check_against:
+        old, quality = find_offset(args.voice, args.check_against)
+        print(f"voice sits {old:.3f}s into {Path(args.check_against).name} (corr {quality:.2f})")
+    offset = 0.0
     times = place(words, silences(args.voice))
     print(f"words: {len(words)}, offset: {offset:.3f}s (corr {quality:.2f})")
     result = [{"w": w, "start": round(s + offset, 3), "end": round(e + offset, 3)} for w, (s, e) in zip(words, times)]
-    OUT.write_text(json.dumps({"duration": round(duration(args.mixed), 3), "offset": round(offset, 3), "words": result}, ensure_ascii=False, indent=1), encoding="utf-8")
+    OUT.write_text(json.dumps({"duration": round(duration(args.voice), 3), "offset": round(offset, 3), "words": result}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote", OUT.relative_to(ROOT))
 
 

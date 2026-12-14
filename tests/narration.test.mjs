@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { invitation } from "../src/lib/invitation.ts";
-import { findPosition, narrationDuration, narrationParagraphs, narrationTimings, scriptWords } from "../src/lib/narration.ts";
+import timingFile from "../src/lib/narration-timings.json" with { type: "json" };
+import { findPosition, narrationAudioSrc, narrationDuration, narrationParagraphs, narrationTimings, scriptWords } from "../src/lib/narration.ts";
 
 test("every script word has exactly one timing, in the same order", () => {
   const words = scriptWords();
@@ -33,4 +34,11 @@ test("findPosition: before, inside, in a gap, and after the last word", () => {
   assert.deepEqual(findPosition(words, 2.2), { index: 0, inside: false, progress: 1 });
   assert.deepEqual(findPosition(words, 2.5), { index: 1, inside: true, progress: 0 });
   assert.deepEqual(findPosition(words, 9), { index: 1, inside: false, progress: 1 });
+});
+
+test("timings are in the clock of the clean voice recording (no leading music, no offset)", () => {
+  assert.equal(timingFile.offset, 0);
+  assert.ok(narrationTimings[0].start < 0.3, "first word starts almost at once");
+  assert.ok(Math.abs(narrationDuration - 45.714) < 0.01, "duration of urilga text.mp3");
+  assert.equal(narrationAudioSrc, "/media/urilga-voice.mp3");
 });
