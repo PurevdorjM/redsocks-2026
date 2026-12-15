@@ -11,12 +11,13 @@ import { INVITATION_OPEN_EVENT } from "@/lib/journey";
 import { enableSound, markSoundBlocked, primeNarration, registerMusic, unlockAudio, useNarrationState } from "@/lib/audio-director";
 import { playSfx, primeSfx, setSfxMuted } from "@/lib/sfx";
 
-const AUTO_OPEN_AFTER = 3000; // ms after the cover is ready: the gift opens by itself if the guest has not tapped
+const AUTO_OPEN_AFTER = 6000; // ms the guest has to choose "Дуутай нээх"; after that the gift opens by itself, silently
 
 export function InvitationOpening({ media }: { media: { introVideoSrc: string | null; musicSrc: string | null } }) {
   const [state, setState] = useState<"closed" | "opening" | "opened">("closed");
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [mediaMessage, setMediaMessage] = useState("");
+  const [silent, setSilent] = useState(true); // the element is muted (silent autoplay): do not look "on" yet
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
@@ -57,6 +58,26 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
     };
   }, []);
 
+  // Music starts "on": try right away; browsers usually refuse until a gesture, so the first tap/key anywhere starts it.
+  useEffect(() => {
+    const element = audio.current;
+    if (!element) return;
+    const events = ["pointerdown", "keydown", "touchend", "click"] as const;
+    let cancelled = false;
+    const detach = () => events.forEach(name => window.removeEventListener(name, onGesture));
+    function onGesture(event: Event) {
+      if ((event.target as Element | null)?.closest?.("[data-silent]")) return; // "Дуугүй үзэх" must stay silent
+      unlockAudio();
+      element!.muted = false;
+      void element!.play().then(detach).catch(() => {});
+    }
+    // Silent (muted) autoplay is always allowed, so the music is "on" from the first moment; the first gesture gives it sound.
+    element.muted = true;
+    element.play().then(() => { if (!cancelled) events.forEach(name => window.addEventListener(name, onGesture, { passive: true })); })
+      .catch(() => { if (!cancelled) { element.muted = false; events.forEach(name => window.addEventListener(name, onGesture, { passive: true })); } });
+    return () => { cancelled = true; detach(); };
+  }, []);
+
   function cancelAutoOpen() { if (autoTimer.current) clearTimeout(autoTimer.current); autoTimer.current = null; }
 
   function showInvitation() {
@@ -89,6 +110,8 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
     unlockAudio();
     if (source === "tap") { primeSfx(); primeNarration(); } // inside the tap, so the voice may start later without another tap
     if (media.musicSrc && audio.current) {
+      if (source === "tap") audio.current.muted = false;
+      else if (audio.current.muted) markSoundBlocked(); // still silent: no gesture yet
       void audio.current.play().catch(() => {
         if (source === "auto") markSoundBlocked(); // offer the "Дууг асаах" button instead of waiting for sound
         else setMediaMessage("«Хөгжим тоглуулах» товчийг дарж баярын хөгжмөө сонсоорой.");
@@ -107,9 +130,12 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
   function toggleMusic() {
     if (!audio.current) return;
     unlockAudio();
+    if (musicPlaying && audio.current.muted) { audio.current.muted = false; return; } // silent autoplay: the tap gives it sound
     if (musicPlaying) { audio.current.pause(); setSfxMuted(true); } // an explicit "stop" silences the little effects too
     else void audio.current.play().then(() => setMediaMessage("")).catch(() => setMediaMessage("Хөгжим тоглуулж чадсангүй. Дахин оролдоорой."));
   }
+
+  const on = musicPlaying && !silent;
 
   return (
     <>
@@ -148,8 +174,8 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
             </div>
             <p className="hero-description">Хамтдаа бүтээсэн бүхнээ дурсаж, ирэх оноо хамтдаа угтъя.</p>
             <div className="hero-actions">
-              <button className="button button-cream" onClick={() => openGift("tap")} disabled={state === "opening"}>{state === "opening" ? "Урилга нээгдэж байна…" : "Бэлгээ нээх"}<Icon name="arrow" /></button>
-              <a className="cover-skip" href="#invitation" onClick={event => { event.preventDefault(); showInvitation(); }}>Урилгыг үзэх <Icon name="down" /></a>
+              <button className="button button-cream" onClick={() => openGift("tap")} disabled={state === "opening"}>{state === "opening" ? "Урилга нээгдэж байна…" : "Дуутай нээх"}<Icon name={state === "opening" ? "arrow" : "sound"} /></button>
+              <a className="cover-skip" href="#invitation" data-silent onClick={event => { event.preventDefault(); showInvitation(); }}>Дуугүй үзэх <Icon name="down" /></a>
             </div>
             <span className="sr-only" role="status">{state === "opening" ? "Урилгыг нээж байна…" : ""}</span>
           </div>
@@ -159,8 +185,8 @@ export function InvitationOpening({ media }: { media: { introVideoSrc: string | 
         {media.introVideoSrc && <video ref={video} className="intro-video" src={media.introVideoSrc} preload="none" muted playsInline aria-hidden="true" onEnded={showInvitation} onError={() => { if (state === "opening") showInvitation(); }} />}
       </section>
       {media.musicSrc && <>
-        <audio ref={audio} src={media.musicSrc} preload="none" loop onPlay={() => { setMusicPlaying(true); setSfxMuted(false); }} onPause={() => setMusicPlaying(false)} onError={() => { setMusicPlaying(false); setMediaMessage("Хөгжмийг одоогоор тоглуулах боломжгүй байна."); }} />
-        <div className="music-control">{blocked && <button type="button" className="sound-on" onClick={() => { void enableSound(); }}><Icon name="sound" /><span>Дууг асаах</span></button>}<button type="button" className="music-toggle" onClick={toggleMusic} aria-label={musicPlaying ? "Хөгжим түр зогсоох" : "Хөгжим тоглуулах"} aria-pressed={musicPlaying}><Icon name={musicPlaying ? "sound" : "muted"} /><span>{musicPlaying ? "Хөгжим түр зогсоох" : "Хөгжим тоглуулах"}</span>{musicPlaying && <i className="equalizer" aria-hidden="true"><b /><b /><b /></i>}</button>{mediaMessage && <p className="media-message" role="status">{mediaMessage}</p>}</div>
+        <audio ref={audio} src={media.musicSrc} preload="none" loop onPlay={() => { setMusicPlaying(true); setSilent(!!audio.current?.muted); setSfxMuted(false); }} onVolumeChange={() => setSilent(!!audio.current?.muted)} onPause={() => setMusicPlaying(false)} onError={() => { setMusicPlaying(false); setMediaMessage("Хөгжмийг одоогоор тоглуулах боломжгүй байна."); }} />
+        <div className="music-control">{blocked && <button type="button" className="sound-on" onClick={() => { void enableSound(); }}><Icon name="sound" /><span>Дууг асаах</span></button>}<button type="button" className="music-toggle" onClick={toggleMusic} aria-label={on ? "Хөгжим түр зогсоох" : "Хөгжим тоглуулах"} aria-pressed={on}><Icon name={on ? "sound" : "muted"} /><span>{on ? "Хөгжим түр зогсоох" : "Хөгжим тоглуулах"}</span>{on && <i className="equalizer" aria-hidden="true"><b /><b /><b /></i>}</button>{mediaMessage && <p className="media-message" role="status">{mediaMessage}</p>}</div>
       </>}
     </>
   );
