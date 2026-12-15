@@ -409,7 +409,7 @@ test("the raffle notice sits between the programme and the safety notes, and the
   await page.goto("/");
   const section = page.locator("#lottery");
   await expect(section.getByRole("heading", { level: 2 })).toContainText("Сугалаанд");
-  await expect(section.locator("time")).toHaveText(["17:30", "20:00"]);
+  await expect(section.locator("time")).toHaveText(["17:30", "19:00"]);
   await expect(section.getByRole("listitem")).toHaveCount(6);
   const order = await page.evaluate(() => ["programme", "lottery", "safety"].map(id => document.getElementById(id).getBoundingClientRect().top + scrollY));
   expect(order[0]).toBeLessThan(order[1]);

@@ -5,6 +5,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icon";
 import { getCountdown } from "@/lib/countdown";
+import { invitation } from "@/lib/invitation";
 import { NEW_YEAR_AT, wishes } from "@/lib/wishes";
 import { playSfx, primeSfx } from "@/lib/sfx";
 
@@ -23,7 +24,8 @@ export function WishSock() {
   const [burst, setBurst] = useState(0);
   const last = useRef(-1);
   const now = useSyncExternalStore(subscribe, hourSnapshot, serverSnapshot);
-  const days = now === null ? null : getCountdown(NEW_YEAR_AT, now * 60_000);
+  const days = now === null ? null : getCountdown(invitation.sessions[0].startsAt, now * 60_000);
+  const newYear = now === null ? null : getCountdown(NEW_YEAR_AT, now * 60_000);
 
   function draw() {
     primeSfx();
@@ -45,7 +47,8 @@ export function WishSock() {
       <div className="wish-inner">
         <p className="eyebrow"><Icon name="gift" size={16} /> 07 / Оймс дүүрэн ерөөл</p>
         <h2 id="wish-title">Шинэ жилийн<br /><em>ерөөлөө нээгээрэй</em></h2>
-        {days && !days.started && <p className="wish-days"><Icon name="snowflake" /> Шинэ жил хүртэл <strong>{days.days}</strong> хоног</p>}
+        {days && !days.started && <p className="wish-days"><Icon name="snowflake" /> Байгууллагын шинэ жил болтол <strong>{days.days}</strong> хоног</p>}
+        {newYear && !newYear.started && <p className="wish-newyear"><Icon name="spark" /><span>Шинэ он гартал <strong>{newYear.days}</strong> хоног</span><Icon name="spark" /></p>}
         <p className="wish-lead">Оймсыг товшоод Red Socks-ийн баярын ерөөлөөс нэгийг нээгээрэй.</p>
         <button type="button" className="wish-sock" onClick={draw} aria-label="Оймсноос шинэ жилийн ерөөл гаргах">
           <Image src="/images/festive-sock.webp" alt="" width={700} height={1025} sizes="150px" />
